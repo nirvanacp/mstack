@@ -5,3 +5,5 @@ Use Session.open with generated Bindings. Mount each context once per activity. 
 In Compose key LazyColumn rows by item identity. Keep selection local. Start animated scrolls in a scope with a frame clock. If the starter includes Kit.kt, extend its existing controls. Attach the first ComposeView before opening the session and use DisposeOnViewTreeLifecycleDestroyed to preserve state through mount.
 
 For WebsiteSheet use session.showWebsite(context, sheet) or session.openLink(context, url, sheet). Observe SessionSignal.Website. Await session.showWebsite(context, false) to hide. Cancel the calling coroutine to abandon an open and propagate CancellationException.
+
+For a [keyed feed](../../data/feeds.md), locate the generated query and its projection. Supply the exact published feedKey in the arguments. Observe only the visible window. On a query change close the previous observation and compare the active key before rendering delayed rows. Distinguish an unpublished window from a confirmed empty result.

@@ -17,6 +17,7 @@ The verified transition sequence and proof-loss behavior.
 
 ## Consult as needed
 
+- [Installed API and toolkit](../../references/foundations/sdk-discovery.md)
 - [identity](../../references/website/identity.md)
 - [authentication](../../references/website/authentication.md)
 - [website handoff](../../references/website/website-handoff.md)

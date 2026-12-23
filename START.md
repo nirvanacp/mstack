@@ -13,8 +13,8 @@ For a single task open one skill below. For a larger request choose one workflow
 | Learn a site or scope a change | [Discover](skills/mstack-discover/SKILL.md) or [plan](skills/mstack-plan/SKILL.md) |
 | Scaffold a known target | [Create](skills/mstack-create/SKILL.md) |
 | Visual language, one screen, Back | [Design](skills/mstack-design/SKILL.md), [screen](skills/mstack-screen/SKILL.md) or [navigation](skills/mstack-navigation/SKILL.md) |
-| Missing rows, sign-in, stale results | [Adapter](skills/mstack-adapter/SKILL.md), [auth](skills/mstack-auth/SKILL.md) or [data](skills/mstack-data/SKILL.md) |
-| Send, pick files, add local storage logic | [Action](skills/mstack-action/SKILL.md), [media](skills/mstack-media/SKILL.md) or [servelet](skills/mstack-servelet/SKILL.md) |
+| Missing rows, sign-in, keyed feeds or stale results | [Adapter](skills/mstack-adapter/SKILL.md), [auth](skills/mstack-auth/SKILL.md) or [data](skills/mstack-data/SKILL.md) |
+| Send or recover a lost reply, pick files, add local storage logic | [Action](skills/mstack-action/SKILL.md), [media](skills/mstack-media/SKILL.md) or [servelet](skills/mstack-servelet/SKILL.md) |
 | Unknown failure or latency | [Debug](skills/mstack-debug/SKILL.md) or [performance](skills/mstack-performance/SKILL.md) |
 | Inspect changes or exercise a journey | [Review](skills/mstack-review/SKILL.md) or [verify](skills/mstack-verify/SKILL.md) |
 | Change SDK or prepare builds | [Upgrade](skills/mstack-upgrade/SKILL.md) or [distribute](skills/mstack-distribute/SKILL.md) |

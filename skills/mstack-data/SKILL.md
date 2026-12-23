@@ -17,6 +17,7 @@ A field ownership table and freshness checks.
 
 ## Consult as needed
 
+- [Installed API and toolkit](../../references/foundations/sdk-discovery.md)
 - [ownership](../../references/data/ownership.md)
 - [feeds](../../references/data/feeds.md)
 - [freshness](../../references/data/freshness.md)

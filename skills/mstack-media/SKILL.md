@@ -17,5 +17,6 @@ Resource lifetime, cancellation behavior and upload evidence if applicable.
 
 ## Consult as needed
 
+- [Installed API and toolkit](../../references/foundations/sdk-discovery.md)
 - [files and media](../../references/interactions/files-and-media.md)
 - [confirmation](../../references/interactions/confirmation.md)

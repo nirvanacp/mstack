@@ -17,6 +17,7 @@ A field map, extraction limits and fixture outcomes.
 
 ## Consult as needed
 
+- [Installed API and toolkit](../../references/foundations/sdk-discovery.md)
 - [inspection](../../references/website/inspection.md)
 - [page lifecycle](../../references/website/page-lifecycle.md)
 - [extraction](../../references/website/extraction.md)

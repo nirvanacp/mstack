@@ -1,8 +1,8 @@
-# New feature
+# Add a feature
 
-1. [Define acceptance criteria](../skills/mstack-plan/SKILL.md).
-2. [If the site supplies new fields, inspect its reader](../skills/mstack-adapter/SKILL.md).
-3. [For changed ownership or caching decide data lifetime](../skills/mstack-data/SKILL.md).
-4. [Build the affected screen](../skills/mstack-screen/SKILL.md).
-5. [For effects establish confirmation before dispatch](../skills/mstack-action/SKILL.md).
-6. [Exercise success and interruption](../skills/mstack-verify/SKILL.md).
+1. [Define the user outcome and acceptance cases](../skills/mstack-plan/SKILL.md). Skip steps for layers the change leaves alone.
+2. For new site fields [inspect the reader](../skills/mstack-adapter/SKILL.md). For private fields [establish identity](../skills/mstack-auth/SKILL.md) before subscribing.
+3. [Choose the data lifetime](../skills/mstack-data/SKILL.md). If the feature needs bounded local operations across tables, [evaluate a servelet](../skills/mstack-servelet/SKILL.md).
+4. [Build the screen](../skills/mstack-screen/SKILL.md). If it adds a destination, [define Back and restoration](../skills/mstack-navigation/SKILL.md).
+5. For an effect [establish confirmation and recovery](../skills/mstack-action/SKILL.md). For attachments [check handle lifetime](../skills/mstack-media/SKILL.md).
+6. [Exercise success and interruption](../skills/mstack-verify/SKILL.md) against the original acceptance cases.

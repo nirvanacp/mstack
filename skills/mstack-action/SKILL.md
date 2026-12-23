@@ -17,6 +17,7 @@ Each observed outcome and how the user can recover.
 
 ## Consult as needed
 
+- [Installed API and toolkit](../../references/foundations/sdk-discovery.md)
 - [commands](../../references/interactions/commands.md)
 - [confirmation](../../references/interactions/confirmation.md)
 - [recovery](../../references/interactions/recovery.md)
