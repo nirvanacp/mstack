@@ -1,0 +1,22 @@
+---
+name: mstack-upgrade
+description: Assess or migrate an existing project to an approved SDK revision.
+---
+
+# Assess or migrate an existing project to an approved SDK revision
+
+Follow the owner's instructions and [safety rules](../../references/foundations/safety.md).
+
+1. Record the baseline build, manifest, package pins and current API. Compare the requested revision against bindings in use. Identify removed calls and local changes to generated files.
+2. With approval update related dependencies together, regenerate bindings and inspect the diff. Verify existing data, interrupted actions and Back on the upgraded build.
+3. For implementation changes run the [applicable checks](../../references/quality/verification.md) and report anything unverified.
+
+## Expected result
+
+Compatibility findings, exact changes and recovery plan.
+
+## Consult as needed
+
+- [upgrades](../../references/distribution/upgrades.md)
+- [sdk discovery](../../references/foundations/sdk-discovery.md)
+- [COMPATIBILITY](../../COMPATIBILITY.md)

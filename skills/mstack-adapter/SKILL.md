@@ -1,0 +1,25 @@
+---
+name: mstack-adapter
+description: Read website state or repair extraction when markup changes.
+---
+
+# Read website state or repair extraction when markup changes
+
+Follow the owner's instructions and [safety rules](../../references/foundations/safety.md).
+
+1. Compare a known-good fixture with the failing page. Identify the first missing field and its owning context. Separate a changed selector from a signed-out or pending document.
+2. Change the smallest bounded reader. Publish stable row keys and declared fields. Replace the document during a pending read and replay duplicates and an empty page.
+3. For implementation changes run the [applicable checks](../../references/quality/verification.md) and report anything unverified.
+
+## Expected result
+
+A field map, extraction limits and fixture outcomes.
+
+## Consult as needed
+
+- [Installed API and toolkit](../../references/foundations/sdk-discovery.md)
+- [inspection](../../references/website/inspection.md)
+- [page lifecycle](../../references/website/page-lifecycle.md)
+- [extraction](../../references/website/extraction.md)
+- [feeds](../../references/data/feeds.md)
+- [fixtures](../../references/quality/fixtures.md)
