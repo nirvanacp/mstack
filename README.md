@@ -4,7 +4,9 @@ MStack stands for Moksha Stack. It gives coding agents task-specific guidance fo
 
 ## Use it in an applet
 
-From your repository root choose one installation.
+If you used `create-moksha-app`, check for `mstack/START.md` first. The generator can install MStack as a submodule in the initial commit or as an ignored local clone when app version control is off. If the app already declares the submodule, run `git submodule update --init -- mstack` to restore it.
+
+For an app without MStack, choose one installation from the repository root.
 
 ```sh
 git submodule add https://github.com/nirvanacp/mstack.git mstack
