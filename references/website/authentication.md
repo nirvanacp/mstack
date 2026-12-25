@@ -1,8 +1,12 @@
 # Authentication
 
-Use one `accountReader` for a context's commands and private feeds. For example, `accountReader: "account"` selects the page module's `readers.account`. Keep it cheap, synchronous and free of side effects. The page checks every second, every 250 ms while a known owner is missing and before each press.
+Use one `accountReader` for a context's commands and private feeds. For example, `accountReader: "account"` selects the page module's `readers.account`. Keep it cheap, synchronous and free of side effects. The page checks before each granted input and once a second even when idle.
 
-Return a stable, nonblank name for the current account. Return `false` only on positive evidence of sign-out. That ends proof immediately. For a missing account menu during redraw, return `null`. Moksha tolerates `null`, `undefined` or an exception for three seconds before ending proof. Public feeds can continue after sign-out.
+Return a stable, nonblank account name. Return `false` only for a confirmed sign-out. If the site is redrawing the account menu, return `null`.
+
+When a known name disappears, the page checks every 250 ms. It sends no rows and runs no granted steps during this wait. It reports sign-out as soon as it sees `false`. For `null`, `undefined` or an exception, it gives the name three seconds to return before reporting the loss.
+
+Once the page reports a loss, it waits for the host to end proof and acknowledge the report, even if the same name returns sooner. Public feeds can then resume and checks return to once a second. Verify the account again before resuming private work.
 
 Mount the context and call `verifyAccount`. A failure or false result keeps private screens locked and can be inconclusive. Offer retry or visible sign-in. Check the [resource rules](page-lifecycle.md#covered-pages) before sign-in.
 

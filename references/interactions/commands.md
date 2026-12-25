@@ -4,15 +4,19 @@ Map the gesture to a declared command, expected state and stable resource key. U
 
 Capture the verified owner and epoch when queuing a write. Recheck both after each wait and cancel on mismatch. Queue the desired state of a toggle, such as "saved", and compare it with the live state before pressing.
 
-Before every `perform`, even a scroll, save the [receipt key](recovery.md). Block another send of the same draft until recovery settles the first. Offer cancellation only while it can prevent the effect. If `actionRevision` is unavailable before dispatch, retry the revision read under fresh proof. No write has started.
+Before every `perform`, even a scroll, save the [receipt key](recovery.md). Block another send of the same draft until recovery settles the first. Offer cancellation only while it can prevent the effect.
+
+Return `revision` from the evidence reader as an unsigned 64-bit integer in decimal text, such as `"42"`. Omit signs and leading zeros. Moksha discards invalid revisions, so `actionRevision` gets no answer. If the read fails before dispatch, check the format and retry the read under fresh proof. No write has started. To confirm or reject the command, the revision must advance past `beforeRevision`.
 
 ## Pressing a control
 
-A reply can contain rows the site has yet to render. Use the site's reveal control if needed. An estimated scroll position cannot identify a row. Check the nearest associated item data, including framework state when available. Stop if the control is ambiguous, disabled or obscured.
+Check the site's list data. A reply can contain rows the site has yet to draw. Use the site's reveal control if needed. If the list excludes the row, open the row's own page at once. Wait for that page to load until a time limit expires. Counting attempts can cut the wait short.
+
+An estimated scroll position cannot identify a row. Check the nearest associated item data, including framework state when available. Stop if the control is ambiguous, disabled or obscured.
 
 Use `fill` for ordinary inputs and textareas. Use `type` for a `contenteditable` editor. Check the accepted text and validation messages before submitting. Never replace a full document with a shortened preview.
 
-Each granted step needs the [account reader](../website/authentication.md) to name the owner immediately before input. Recheck origin, generation and revision. Match the recipient, conversation, edited item and attachments. Return `false` from `guard` for a wrong target. A refused guard or wrong account gives `PRECONDITION_FAILED`, which Moksha never retries.
+Each granted step needs the [account reader](../website/authentication.md) to name the owner immediately before input. Recheck origin, generation and revision. Match the recipient, conversation, edited item and attachments. Return `false` from `guard` for a wrong target. If the guard refuses or the reader names another account, the page returns `PRECONDITION_FAILED`. Moksha never retries that result. The app may receive `ownerChanged` if the account switch ends the action first.
 
 If the site is redrawing a control, let the locator report it missing. When the first granted step fails before any input, Moksha can restart the command under the same submission and deadline. Only `NOT_FOUND`, `TARGET_NOT_FOUND`, `NOT_ACTIONABLE`, `DEADLINE` and `INVALID_STEPS` qualify. Keep command planning free of side effects. Never add an applet retry.
 
