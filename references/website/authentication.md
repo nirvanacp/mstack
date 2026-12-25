@@ -5,6 +5,7 @@ Mount the declared context and use the configured account reader. A false or fai
 Scope jobs and subscriptions to the verified owner. On logout, epoch change, backgrounding or proof loss, cancel that work and stop playback. Hide private screens, overlays, notices, accessibility nodes, counts and images immediately. Discard old screens and clear feed caches on every owner change, including the first transition from unknown.
 
 Keep [unresolved submissions](../interactions/recovery.md) with their original owner. Keep guest history separate when loading an account's saved state. Resume under fresh [identity](identity.md) only. Offline users need an explanation and a recovery action.
+
 After a [website visit](website-handoff.md), verify who signed in even if the site skipped the expected return address. Discard proof started before an invalidation. Verify only contexts in use. The host needs a visible window and an attached, shown page. A page behind the applet can qualify. Defer checks on detached or unmounted pages until they return.
 
 ## Multiple sign-ins

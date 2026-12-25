@@ -4,7 +4,7 @@ Follow the scaffold's page entry. Call `startAgent` exactly once. Give each feed
 
 The module's `start(page)` runs at document start, before the host binds. To detect an early element, attach a `MutationObserver` to `page.document` there. Use `page.onDocument` for reads that need the parsed document. It runs again after same-document navigation settles. Once the host binds, `verifyAccount` can run as soon as the account reader has evidence. If you start a read earlier, discard it unless you can tie it to the same document and [verified owner](identity.md).
 
-A same-document route change can replace the list without replacing the document. Compare the active route and query as well as generation before publishing. Force navigation during a slow read and ensure the old result disappears.
+A same-document route change can replace the list without replacing the document. Compare the active route and query as well as generation before publishing. Invalidate [proof](identity.md) and stop using old rows and file handles even on an in-place address change. [Reconcile interrupted writes](../interactions/recovery.md) before proceeding. Force navigation during a slow read and ensure the old result disappears.
 
 ## Covered pages
 
@@ -16,7 +16,7 @@ Leave sign-in and account pages unrestricted even while loading. Allow images on
 
 ## Detached images
 
-Blocking images in WebView can leave loads pending. Each pending image can retain its detached subtree. Watch removed subtrees with a `MutationObserver`. Recheck that the elements are still disconnected before trimming them.
+In WebView, `page.net.block({ types: ["image"] })` can leave image loads pending instead of reporting a failure. Each pending image can retain its detached subtree. Watch removed subtrees with a `MutationObserver`. Recheck that the elements are still disconnected before trimming them.
 
 - For incomplete `img` elements, set `loading = "eager"`, remove `srcset` and set `src` to a tiny `data:` image so the load finishes. Clearing `src` alone can leave the load pending.
 - For disconnected `video` elements, set `poster` to the same image, remove `src` and call `load()`.

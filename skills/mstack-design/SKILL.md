@@ -20,4 +20,4 @@ Reusable design decisions and the representative states inspected.
 - [principles](../../references/design/principles.md)
 - [design system](../../references/design/design-system.md)
 - [accessibility](../../references/design/accessibility.md)
-- [design system](../../templates/design-system.md)
+- [design system template](../../templates/design-system.md)

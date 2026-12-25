@@ -9,6 +9,19 @@ Start with a bounded container and a small visible range. Prefer stable site IDs
 Missing required structure is a changed page. A recognized empty marker is an empty result. Keep those outcomes distinct. Coalesce mutation bursts and avoid scanning the full document per event.
 
 With `pierce: true`, a locator visits open shadow roots under the search scope. Each element must match the CSS selector within its own tree. A selector like `item-card button` cannot cross a shadow boundary. Setting `within` to the host also skips its own shadow root. Search from an ancestor and match a unique attribute on the button itself.
-Check the initial document for embedded rows and subscribe before the first request. Compare layouts and match responses to their own query and resource keys. The current address can describe a different page. In a hidden page, read bounded `textContent` when `innerText` is empty. Avoid scrolling the page to read a row.
 
-Compare a full page load with in-page navigation to the same destination. Some sites populate a feed or playback queue only on a full load.
+In a covered page, read bounded `textContent` when `innerText` is empty. Avoid scrolling the page to read a row.
+
+## Missing rows
+
+Compare a full load with in-page navigation. Some sites populate a feed or playback queue only on a full load. A site may embed the first rows in the initial document and send no list response. Check the document and subscribe before the first request. If the reader needs a tapped response, try loading a lightweight page on the same site, proving the account and using [openPath](browser-contexts.md#same-document-moves).
+
+Match the response to its own query and resource keys. The current address may describe a different page. Unwrap the payload and distinguish a pending answer from a final one. A cache hit can produce no new response. Keep only [safe rows](../data/freshness.md) for the same verified owner and query. Merge partial rows by key and profiles by owner ID. Preserve omitted fields and apply explicit clears.
+
+Look for an ID in a secondary link such as the list of reactions. Keep IDs as strings. They can contain letters or exceed JavaScript's safe integer range. Converting a rounded number to text cannot recover the ID.
+
+## Live updates
+
+Register `page.net.tapSocket(patterns, handler)` in `start`. Patterns match substrings of the socket URL without its query. The handler receives `open`, `message` and `close` in order per socket. Only incoming messages carry `data`, a string or an ArrayBuffer. Call the returned function to unsubscribe.
+
+Read visible lists again on reconnect. Messages over 4 MiB are dropped and GeckoView has no socket tap. Keep a separate refresh path.

@@ -1,9 +1,23 @@
 # Browser contexts
 
-Map each declared context to its allowed origins, purpose and lifetime. Prefer one owner for related reads and writes. Add a separate context when two journeys must keep independent documents alive. Mount only what the current task needs.
+Map each context to its allowed origins, purpose and lifetime. Mount only what the current task needs. Use separate contexts when two journeys need independent documents. A context name cannot prove an account. Recheck origin, document and owner after redirects and in each context before acting.
 
-A context name does not establish an account. Recheck origin and document after redirects. A result from a previous context cannot authorize a command in the current one.
+## Same-document moves
 
-When screens share a hidden page, serialize operations that move or use its current view. Release the page between polls. Recheck the owner and route when work resumes.
+Give one coordinator control of a shared page. Serialize operations that depend on its current view. Release it between polls and recheck the route and owner when resuming.
 
-For a mounted single-page site with an account reader, use `openPath` with a root-relative path and optional query. Use `back` only for the expected previous address. True proves the account at the destination. Cancellation, a newer move, a redirect or a replacement document can interrupt proof. On false, check that the destination is still wanted before proceeding. On a direct load, the site can embed the first list in the document and send no list reply. A reader that relies on tapped replies can then wait forever. In that case, load a lightweight page on the same site, prove the account again and call `openPath` for the destination. Use a direct `loadPath` only as a last resort and verify again.
+On a mounted single-page site with an account reader, call `openPath` with a root-relative path and optional query. Omit the origin and fragment. For Back name the expected previous address, for example `openPath(context, "/items/", back = true)` in Kotlin.
+
+A running action finishes first. Only the latest waiting visit survives. A newer visit, cancellation, document replacement or a move away ends the earlier visit. Cancellation cannot undo a move already made.
+
+True means the account was proved at the address reached. The runtime retries proof for about three seconds while the site settles. A rewrite from `/items/` to `/items/42` counts when the browser identifies the same history entry requested as `/items/`. This exception requires a non-root prefix ending in a slash. Check the actual item.
+
+False can mean the site moved without proof. Use `loadPath` only if the destination is still wanted. True here means the load started. Wait for the new document and verify again. Compare [full and in-page reads](extraction.md#missing-rows) before choosing a fallback.
+
+## Desktop pages
+
+A site may choose controls by user agent as well as width. Compare phone and desktop layouts. For occasional desktop work, declare a second context with `lazy: true` and give it an opaque foreground view.
+
+Pass `SiteOptions(desktop = DesktopPage())` in Kotlin or `new SiteOptions(false, new DesktopPage())` in Java between the color and error callback in `mount`. The width defaults to 1280 CSS pixels and accepts 960 to 1600. Verify the intended owner on that page.
+
+Only lazy contexts accept `unmount(context)`. It returns false while the page is in front, placed as `PICTURE` or `TOUCH`, or running an action. Dismiss the website, cover an in-place page with `PagePlace.COVERED` and let the action finish before unmounting. The profile and receipts survive. Verify again after remounting.
