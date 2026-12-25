@@ -8,9 +8,15 @@ For a [keyed feed](../../data/feeds.md), locate the generated query and projecti
 
 Follow [command receipt recovery](../../interactions/recovery.md) for every `perform`. Call the suspending functions `session.lookup(key)` and `session.markReviewed(key)`.
 
+## Mount and session recovery
+
+Attach the first `ComposeView` before opening the session. Use `DisposeOnViewTreeLifecycleDestroyed` to preserve state through mount. Detach the view before passing it to `mount` with an empty container. Once the [opaque foreground](../../quality/performance.md#paint-each-pixel-once) fills the window, remove the window background. Restore it if mounting fails or the session ends.
+
+Collect `Session.failure` for the current session. A non-null value means the session has ended. Closing the runtime window removes the mounted foreground, which may already be gone when the failure arrives. Put the reconnect screen directly in the activity's root. Clear any state that says the website is visible. No closing `SessionSignal.Website` follows.
+
 ## Screens and Back
 
-Attach the first `ComposeView` before opening the session. Use `DisposeOnViewTreeLifecycleDestroyed` to preserve state through mount. If the starter includes `Kit.kt`, extend its existing controls.
+If the starter includes `Kit.kt`, extend its existing controls.
 
 Key `LazyColumn` rows by item identity. Keep selection local. Start animated scrolls in a scope with a frame clock. Pad the list so its last row scrolls above the bottom bar. When stacking screens, clear focus on the old screen and block touches through the new one.
 
