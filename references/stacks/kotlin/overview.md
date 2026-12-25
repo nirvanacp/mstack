@@ -11,3 +11,13 @@ Enable the applet's Back callback only while it has something to dismiss or pop.
 For WebsiteSheet use session.showWebsite(context, sheet) or session.openLink(context, url, sheet). Observe SessionSignal.Website. Await session.showWebsite(context, false) to hide. Cancel the calling coroutine to abandon an open and propagate CancellationException.
 
 For a [keyed feed](../../data/feeds.md), locate the generated query and its projection. Pass the requested key in the query arguments, for example `mapOf("feedKey" to key)`. Compare the active key before rendering delayed rows. For a list that signals completion, check `FeedState.Rows.complete` before treating the first rows as final.
+
+## Page controls
+
+Check the installed SDK first. The Java session and React Native and Flutter toolkits lack these Kotlin controls, placement options and [profile calls](../../website/authentication.md#multiple-sign-ins).
+
+Declare only local playback operations in the page module's `controls`. Call `session.control(context, name, arguments, codec, decoder)` with arguments that encode a JSON object. The handler receives the arguments and document and returns JSON or a promise. It skips account checks and the action log. Use [browser navigation](../../website/browser-contexts.md) to move and a [command](../../interactions/commands.md) to write.
+
+Mount with `SiteOptions(autoplay = true)` only when applet controls need to start media without a page gesture. The default is false. Use `session.place(context, place)` with `PagePlace.COVERED` to cover the page, `PICTURE` for applet input or `TOUCH` for direct website input. Commands are refused in `TOUCH`. A false placement result means the requested layout did not take effect. Covering the page does not pause playback.
+
+Providers without support reject named profiles, profile removal and nondefault mount options as incompatible. Their defaults return false for placement and flushing, null for account scope and an unavailable error to the Kotlin control caller. Never fall back to a shared profile after a refusal.

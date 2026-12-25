@@ -7,3 +7,5 @@ Distinguish offline, sign-in required, permission denied and changed website. Of
 Moksha offers Retry when the main document fails to load offline. If the applet offers its own retry, use `loadPath` for the failed context. Each failed context needs its own reload.
 
 On return to the app, consider one automatic retry of an interrupted list read if the query and verified owner still match. Never replay a write on resume.
+
+If the site disables an action for one item, replace the control with the site's explanation, such as "Comments are closed."

@@ -11,3 +11,6 @@ A reply can contain rows the site has yet to render. Use the site's reveal contr
 Use `fill` for ordinary inputs and textareas. Use `type` for a `contenteditable` editor. Check the accepted text and validation messages before submitting. Never replace a full document with a shortened preview.
 
 Immediately before pressing, recheck the origin, generation, owner and expected revision. Match the recipient, conversation, edited item and attachments to the gesture.
+Match the exact list entry when a resource occurs twice. A repeated step must recognize a press already made. Return `{ satisfied: true }` only with evidence of the desired state. Compare a later toggle against the last settled value.
+
+Run one menu action at a time per page. A late menu can belong to another row, so match the entry's site IDs to the intended row before pressing it. For removal, stop if the entry's own data lacks a required ID. Never supply it from the row.
