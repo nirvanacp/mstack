@@ -6,9 +6,10 @@ Use one pending decision per resource across every control. Before every `perfor
 
 ## Pressing a control
 
-If `actionRevision` is unavailable before dispatch, retry the revision read under fresh proof. No write has started. Guard each press against a changed target. For similar comments compare ID, author, time and text. Refuse two matches even if one is first.
+If `actionRevision` is unavailable before dispatch, retry the revision read under fresh proof. No write has started. Guard each press against a [changed target](../website/page-lifecycle.md), even after the address changes. For similar comments compare ID, author, time and text. Refuse two matches even if one is first.
 
-- Target the innermost control, including `div[role=button]` for icons. Pair `name` with `role` and `exact` with `text`. An SVG title can contribute to text. Read an input's live `value` property separately from its CSS attribute.
+- A hidden copy can come first in document order. Before building the locator, narrow the candidates to visible controls with positive width and height. If none is drawn, throw before pressing anything. The caller can retry the lookup when the control appears.
+- Target the innermost control, including `div[role=button]` for icons. Pair `name` with `role` and `exact` with `text`. An SVG `<title>` contributes to `textContent`, so the visible label alone can fail an exact text match. Read an input's live `value` property separately from its CSS attribute.
 - Set `timeoutMs` for a control that appears late. The default actionability wait is zero. Let the step scroll a clipped target or move it clear of a short fixed bar. Avoid `force` to bypass a covering dialog.
 - For a synthetic click at a point use `at` with `gesture: "mouse"` or `"tap"`. The default click carries no point. Use `focus` when the editor needs it. A synthetic `longPress` also sends touch events where supported.
 - Check whether a menu is already open before pressing its toggle. Look outside the dialog for a popup and verify its target. Keep the panel open until the site answers or the wait expires.

@@ -6,7 +6,7 @@ Missing required structure is a changed page. A recognized empty marker is an em
 
 ## Missing rows
 
-Inspect the site's own responses during in-page navigation. Unwrap the payload and distinguish a pending answer from a final one. A cache hit can produce no new response. Keep the last rows for the same verified owner and query until fresh evidence replaces them. Merge partial rows by key. Preserve known fields when the new row omits them.
+Inspect the site's own responses during in-page navigation. Unwrap the payload and distinguish a pending answer from a final one. A cache hit can produce no new response. Keep the last rows for the same verified owner and query until fresh evidence replaces them. Merge partial rows by key. A socket message may contain only an item ID and a new count. Update the count and preserve the other fields instead of replacing the full row.
 
 Look for an ID in a secondary link such as the list of reactions. Keep IDs as strings. They can contain letters or exceed JavaScript's safe integer range. Converting a rounded number to text cannot recover the ID.
 
