@@ -5,3 +5,5 @@ Decide what observation would distinguish success from a stale optimistic view. 
 Apply a confirmed receipt once. Mark it reviewed only after applying the effect or explicit acknowledgement. On definite rejection revert optimistic state and retain the draft. Route missing evidence to [recovery](recovery.md).
 
 When using network evidence, match the request to the intended operation and target, then require explicit success in its own response. A history change can invalidate proof after the site acted. Keep the submission pending through [recovery](recovery.md) until the outcome is known. Never show an uncertain change as complete.
+
+Before offering a toggle, test both directions against the server. A site may support only adding an item. Confirm each change with a fresh server read that explicitly ties an on or off value to the intended item. A missing value or another item's state leaves the outcome unknown.

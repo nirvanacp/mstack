@@ -10,4 +10,6 @@ Give a persistent player its own context and container so browsing cannot replac
 
 Follow the actual item, mute state and playback state. When the site advances, keep the current player size and update the item. During ads leave the site's controls reachable. Never change account settings or fake visibility to keep playing.
 
+The site's countdown to the next item can keep running behind the native screen. Pause or cancel it when the native screen controls when to advance.
+
 Check site permission before background or picture-in-picture playback. Without permission, block new starts when leaving the foreground, including delayed callbacks. Check that the player paused. If necessary, repeat an explicit pause within a deadline while the same player is active. Never retry a play/pause toggle.
