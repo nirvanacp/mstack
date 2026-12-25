@@ -19,5 +19,6 @@ A route trace covering Back, cancellation and a changed list.
 
 - [navigation](../../references/design/navigation.md)
 - [motion](../../references/design/motion.md)
+- [same-document moves](../../references/website/browser-contexts.md)
 - [website handoff](../../references/website/website-handoff.md)
 - [sdk discovery](../../references/foundations/sdk-discovery.md)
