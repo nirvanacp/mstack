@@ -4,7 +4,7 @@ Before the first publication show a stable shell or placeholders shaped like the
 
 Distinguish offline, sign-in required, permission denied and changed website. Offer the next useful action for each. Preserve drafts on recoverable failures. A detail can open immediately with a safe known title while the rest arrives.
 
-Moksha offers Retry when the main document fails to load offline. If the applet offers its own retry, use `loadPath` for the failed context. Each failed context needs its own reload.
+Moksha offers Retry when the main document fails to load offline. Give each waiting screen its own timeout, error message and "Try again" button. WebView's error page cannot answer commands, so the button must [reload each failed context](../website/browser-contexts.md#same-document-moves) with `loadPath` once online.
 
 On return to the app, consider one automatic retry of an interrupted list read if the query and verified owner still match. Never replay a write on resume.
 

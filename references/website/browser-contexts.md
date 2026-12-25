@@ -6,13 +6,17 @@ Map each context to its allowed origins, purpose and lifetime. Mount only what t
 
 Give one coordinator control of a shared page. Serialize operations that depend on its current view. Release it between polls and recheck the route and owner when resuming.
 
-On a mounted single-page site with an account reader, call `openPath` with a root-relative path and optional query. Omit the origin and fragment. For Back name the expected previous address, for example `openPath(context, "/items/", back = true)` in Kotlin.
+Both `openPath` and `session.loadPath(context, path)` take only a root-relative path and optional query. Pass the page's role in reader arguments.
+
+Use `openPath` on a mounted single-page site with an account reader. For Back name the expected previous address, for example `openPath(context, "/items/", back = true)` in Kotlin.
 
 A running action finishes first. Only the latest waiting visit survives. A newer visit, cancellation, document replacement or a move away ends the earlier visit. Cancellation cannot undo a move already made.
 
 True means the account was proved at the address reached. The runtime retries proof for about three seconds while the site settles. A rewrite from `/items/` to `/items/42` counts when the browser identifies the same history entry requested as `/items/`. This exception requires a non-root prefix ending in a slash. The page agent remembers up to 64 history entries for this check. Verify the actual item.
 
-False can mean the site moved without proof. Use `loadPath` only if the destination is still wanted. True here means the load started. Wait for the new document and verify again. Compare [full and in-page reads](extraction.md#missing-rows) before choosing a fallback.
+False can mean the site moved without proof. Use `loadPath` only if the destination is still wanted.
+
+Check the result of `loadPath` because a `#` fragment makes it return `false` without throwing or loading anything. True means only that the load started. Wait for the new document and verify again. Compare [full and in-page reads](extraction.md#missing-rows) before choosing a fallback.
 
 ## Desktop pages
 
