@@ -6,15 +6,15 @@ Scope jobs and subscriptions to the verified owner. On logout, epoch change, bac
 
 Keep [unresolved submissions](../interactions/recovery.md) with their original owner. Keep guest history separate when loading an account's saved state. Resume under fresh [identity](identity.md) only. Offline users need an explanation and a recovery action.
 
+If the account reader finds a different owner in the same document, `verifyAccount` returns false and Moksha reloads the document to clear page data. Verify again after it loads. Proving the same owner again keeps the page's rows.
+
 After a [website visit](website-handoff.md), verify who signed in even if the site skipped the expected return address. Discard proof started before an invalidation. Verify only contexts in use. The host needs a visible window and an attached, shown page. A page behind the applet can qualify. Defer checks on detached or unmounted pages until they return.
 
 ## Multiple sign-ins
 
 With a supporting Kotlin SDK, keep one browser profile per person. Store 16 random bytes as 32 lowercase hexadecimal digits and reuse that handle in `Session.open(..., profile = handle)`. Never derive it from an account. Call `session.flushProfile()` right after sign-in to request persistence.
 
-A profile can contain several owners. When the account reader finds a different owner in the same document, the runtime reloads it to discard the previous owner's page data. Wait for fresh proof before reopening private screens.
-
-Use `session.accountScope(context)` for a verified storage key. A null result leaves private data locked. Keep preferences and image caches separate by scope. Private launch rows already separate owners within a profile.
+A profile can contain several owners. Use `session.accountScope(context)` for a verified storage key. A null result leaves private data locked. Keep preferences and image caches separate by scope. Private launch rows already separate owners within a profile.
 
 Closing a session cancels pending page actions. Before switching profiles or accounts, give a running change a bounded time to finish. If the outcome is unclear, tell the person the site may not have saved the change. Recheck that the destination account still exists before switching.
 

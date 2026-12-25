@@ -22,20 +22,8 @@ For a `WebsiteSheet` use `session.showWebsite(context, sheet)` or `session.openL
 
 ## Page controls
 
-Check the installed SDK. The Java session and the React Native and Flutter toolkits lack these Kotlin controls, placement calls and [profile calls](../../website/authentication.md#multiple-sign-ins).
-
-Mount with `SiteOptions(autoplay = true)` only when applet controls need to start media without a page gesture. Autoplay defaults to false and applies only while the page is in place.
-
-Call `session.place(context, place)`. A false result means the request failed. An open website sheet takes precedence until it closes.
-
-| Place | Behavior |
-| --- | --- |
-| `PagePlace.COVERED` | The applet covers the page. Playback can continue. |
-| `PagePlace.PICTURE` | The page draws in its container. The applet keeps input and commands work. |
-| `PagePlace.TOUCH` | The person uses the page directly. Account checks work but commands are refused. |
-
-Declare only local playback operations in the page module's `controls`. Call `session.control(context, name, arguments, codec, decoder)` with arguments that encode a JSON object. The handler receives the arguments and document and returns JSON or a promise. It skips account checks and the action log. Use [browser navigation](../../website/browser-contexts.md) to move and a [command](../../interactions/commands.md) to write.
+Use the [placement and playback rules](../../interactions/files-and-media.md#page-controls). For autoplay pass `SiteOptions(autoplay = true)` to `mount`. Call the suspending functions `session.place(context, place)` and `session.control(context, name, arguments, codec, decoder)`. Encode the arguments as a JSON object.
 
 Check proof and background playback permission. Stop recording and any foreground-only playback in the activity's `onStop`. A paused composition may never run the effect that would stop them.
 
-Providers without support reject named profiles, profile removal and nondefault mount options as incompatible. Their defaults return false for placement and flushing, null for account scope and an unavailable error to the Kotlin control caller. Never fall back to a shared profile after a refusal.
+Only Kotlin exposes the [profile calls](../../website/authentication.md#multiple-sign-ins). Providers without support reject named profiles, profile removal and nondefault mount options as incompatible. Their defaults return false for placement and flushing, null for account scope and an unavailable error to the Kotlin control caller. Never fall back to a shared profile after a refusal.

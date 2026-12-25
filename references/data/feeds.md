@@ -6,7 +6,9 @@ Use `feed({ keyed: true, load })` to fetch on demand. The first active watch for
 
 When the last active watch leaves or the page stops, the signal aborts and the handle ignores later writes. Watching again starts a new load even if the previous rows are still available.
 
-If a load fails before publishing, watchers get an error. A resync can restart that load. Keep writes out of `load`. Android reports private feed errors without page text. Keep page text out of custom errors too. If the key already has data, a failed load leaves that result in place.
+If a load fails before publishing, watchers get an error. Moksha retries the first failed load with increasing pauses. An explicit refresh restarts the retry budget. Make `load` safe to repeat and keep writes out of it. If the key already has data, a failed load leaves that result in place.
+
+Android reports private feed errors without page text. Keep page text out of custom errors too.
 
 A keyed feed keeps the 50 most recently used keys. Feed records have no DOM element. To press a control, [locate it on the page](../interactions/commands.md#pressing-a-control).
 

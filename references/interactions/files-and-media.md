@@ -21,7 +21,11 @@ For an edited file call Kotlin `session.offerFiles(context, files)` or Java `ses
 
 Pass live handles from either source in the `files` array of a declared command's `attachFiles` step in that context. The default target is an enabled `<input type="file">`. Check the [image rules](../website/page-lifecycle.md#covered-pages) and accepted formats.
 
-The runtime first describes each file to the page agent by name, MIME type and size. The agent checks the input restrictions and requests permission for the step. Only then does the runtime stream parts of up to 2 MiB. It checks the action and grants before each part. Release, expiry after five minutes or loss of the owning account can stop a transfer in progress.
+Each `attachFiles` step requests the files again. Keep each grant live through the last step that uses it.
+
+The runtime first describes each file to the page agent by name, MIME type and size. The agent checks the input restrictions and requests permission for the step. Only then does the runtime stream parts of up to 2 MiB. It checks the action and grants before each part.
+
+A cancelled or expired command stops the transfer. So does releasing a grant, reaching its five-minute expiry or losing the owning account. Bytes already delivered cannot be recalled.
 
 Confirm the [upload result](confirmation.md) separately. If attachment moves the page, split attachment and save. After `ownerChanged`, verify the original owner again and inspect the destination for the intended file before allowing save. [Reconcile](recovery.md) any missing result.
 
@@ -33,10 +37,24 @@ Bound image caches and count bytes as downloads arrive. Stop at the size limit e
 
 ## Website playback
 
-Give a persistent player its own context and container so browsing cannot replace its document. If the site needs a window-sized layout, clip the container in native code. Keep the page attached and laid out while waiting for its first frame. Check that messages appear above the player and any open sheet. See [Kotlin placement and controls](../stacks/kotlin/overview.md#page-controls).
+Give a persistent player its own context and container so browsing cannot replace its document. If the site needs a window-sized layout, clip the container in native code. Keep the page attached and laid out while waiting for its first frame. Check that messages appear above the player and any open sheet.
 
 Follow the actual item, mute state and playback state. When the site advances, keep the current player size and update the item. During ads leave the site's controls reachable. Never change account settings or fake visibility to keep playing.
 
 The site's countdown to the next item can keep running behind the native screen. Pause or cancel it when the native screen controls when to advance.
 
 Check site permission before background or picture-in-picture playback. Without permission, block new starts when leaving the foreground, including delayed callbacks. Check that the player paused. If necessary, repeat an explicit pause within a deadline while the same player is active. Never retry a play/pause toggle.
+
+## Page controls
+
+[Kotlin](../stacks/kotlin/overview.md#page-controls) and [Java](../stacks/java/overview.md#page-controls) can place a page inside the applet. React Native and Flutter lack these calls. Enable `SiteOptions.autoplay` only when applet controls must start playback without a page gesture. It defaults to false and applies only while the page is in place.
+
+Call `session.place(context, place)` and check the result. False means the request failed. Opening the site or an outside link suspends the current placement. Moksha restores it automatically when the visit closes.
+
+| Place | Behavior |
+| --- | --- |
+| `PagePlace.COVERED` | The applet covers the page. Playback can continue. |
+| `PagePlace.PICTURE` | The page draws in its container. The applet keeps input and commands work. |
+| `PagePlace.TOUCH` | The person uses the page directly. Account checks work but commands are refused. |
+
+Declare only local playback operations in the page module's `controls`. The handler receives an argument object and the document and returns JSON or a promise of JSON. It skips account checks and the action log. Use [browser navigation](../website/browser-contexts.md) to move and a [command](commands.md) to write.
