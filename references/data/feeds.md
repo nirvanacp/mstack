@@ -6,7 +6,9 @@ Use `feed({ keyed: true, load })` to fetch on demand. The first active watch for
 
 When the last active watch leaves or the page stops, the signal aborts and the handle ignores later writes. Watching again starts a new load even if the previous rows are still available.
 
-If a load fails before publishing, watchers get an error. Android reports private feed errors without page text. Keep page text out of custom errors too. If the key already has data, a failed load leaves that result in place. A keyed feed keeps the 50 most recently used keys.
+If a load fails before publishing, watchers get an error. A resync can restart that load. Keep writes out of `load`. Android reports private feed errors without page text. Keep page text out of custom errors too. If the key already has data, a failed load leaves that result in place.
+
+A keyed feed keeps the 50 most recently used keys. Feed records have no DOM element. To press a control, [locate it on the page](../interactions/commands.md#pressing-a-control).
 
 Keep the visible range bounded. Distinguish an initial unpublished window from a confirmed empty result. Retire old subscriptions before switching queries. Compare identity before applying a revision.
 

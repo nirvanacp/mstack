@@ -24,4 +24,4 @@ Look for an ID in a secondary link such as the list of reactions. Keep IDs as st
 
 Register `page.net.tapSocket(patterns, handler)` in `start`. Patterns match substrings of the socket URL without its query. The handler receives `open`, `message` and `close` in order per socket. Only incoming messages carry `data`, a string or an ArrayBuffer. Call the returned function to unsubscribe.
 
-Read visible lists again on reconnect. Messages over 4 MiB are dropped and GeckoView has no socket tap. Keep a separate refresh path.
+Read visible lists again on reconnect. WebView drops messages over 4 MiB and can miss updates during bursts or while a protected field is visible. GeckoView has no socket tap. Keep a separate refresh path.

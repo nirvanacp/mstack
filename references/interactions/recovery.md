@@ -7,7 +7,7 @@ Recover one entry at a time after a lost reply and whenever a context opens with
 | Result | Next step |
 | --- | --- |
 | Lookup failed | Keep the entry for later. If storage is unreadable, keep the draft and show "Not confirmed". |
-| Null receipt | A refusal before grant leaves no receipt. Once the action is no longer in flight, drop that entry and continue without review. |
+| No receipt | A refusal before grant leaves no receipt. Once the action is no longer in flight, drop that entry and continue without review. |
 | `dispatched` | Wait for settlement. The host refuses review. After process death the next receipt request for the applet treats interrupted dispatches as uncertain. |
 | `confirmed` | Apply the [result](confirmation.md) once. |
 | `rejected` or `cancelled` | Revert optimistic state and retain the draft. |

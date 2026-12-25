@@ -6,4 +6,4 @@ Keep the Closeable from session.onSignal. Inspect SessionSignal.Account through 
 
 For [desktop layouts](../../website/browser-contexts.md#desktop-pages) pass the options to `mount` on the main thread. Await `session.unmount(context)` asynchronously. Use `session.getFiles()` to [pick, offer and release files](../../interactions/files-and-media.md#get-grants).
 
-Follow [command receipt recovery](../../interactions/recovery.md) for every `perform`. Chain the futures from `session.lookup(key)` and `session.markReviewed(key)`.
+Follow [command receipt recovery](../../interactions/recovery.md) for every `perform`. Chain the futures from `session.lookup(key)` and `session.markReviewed(key)`. A successful lookup with no receipt returns `Optional.empty()`.
