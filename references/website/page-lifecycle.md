@@ -12,7 +12,9 @@ While offline, refuse website actions immediately. Reloading a hidden page can r
 
 ## Covered pages
 
-A covered WebView keeps running scripts. Moksha hides its accessibility nodes and can skip drawing after the first paint. Wait for the data or control with a deadline. Animation frames and visibility events may never arrive.
+A covered WebView keeps running scripts. Moksha hides its accessibility nodes and can skip drawing after the first paint. After 500 ms without a window redraw, Moksha lets WebView finish a pending frame. Wait for the data or control with a deadline. Animation frames and visibility events may never arrive.
+
+Measure CPU use on a still screen. Hidden animations can run forever. Check `document.getAnimations()` and call `shadowRoot.getAnimations()` on each open shadow root. Pause CSS animations with `animation-play-state: paused` in an adopted stylesheet and scripted animations with `animation.pause()`. When the element reappears, resume only what you paused. The page module gets no signal when the site appears.
 
 When `page.net.supported` is true, use `page.net.block({ types: ["image", "font"], urls: ["https://example.com/media/*"] })` for unused resources. Types are `image`, `media` and `font`. Patterns match the whole URL. WebView throws above 64 patterns, 512 characters per pattern or eight `*` wildcards per pattern. Each call replaces the document's rule. Showing the site suspends it. Clear it with `page.net.block({})`.
 
@@ -27,4 +29,4 @@ In WebView, `page.net.block({ types: ["image"] })` can leave image loads pending
 
 Count nodes after garbage collection during a long scroll. In one Android 11 run with WebView 159, 72 swipes left about 146,000 nodes without cleanup. With cleanup the count peaked near 11,000 and fell to 4,000 after 60 swipes and 6,000 after 72.
 
-Pending images can keep animated placeholders drawing. On the same device an adopted stylesheet that stopped only those animations cut idle page CPU use from 73% to 20% of one core. The page module gets no signal when the site appears. Leave other animations and the site's security scripts alone.
+Pending images can keep animated placeholders drawing. On the same device an adopted stylesheet that stopped only those animations cut idle page CPU use from 73% to 20% of one core. Leave unrelated animations and security scripts alone.

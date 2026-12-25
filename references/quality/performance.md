@@ -10,6 +10,12 @@ Measure the time between account proof and the first live rows before adding a [
 
 For [covered pages](../website/page-lifecycle.md#covered-pages), measure requests per second, CPU and memory. A player can retry blocked video in a tight loop. `page.net.holdMedia(true)` pauses playback without guaranteeing decoder release. If the page needs no video, try `page.net.block({ types: ["media"] })`. WebView delays some blocked video GET fetch results by up to ten seconds while covered. [Check detached images](../website/page-lifecycle.md#detached-images) after a long scroll. Test upload previews separately. Blocking images can also hide `blob:` previews.
 
+## Idle screens
+
+On Android 11, an extra WebView created by the applet can keep requesting frames while `INVISIBLE` because it cannot finish drawing. While idle, keep it `VISIBLE` behind opaque native content, clip it to one pixel and exclude it from focus and accessibility.
+
+Compose a native cover only while it is shown. Setting its host view to `GONE` can leave its animations running.
+
 ## Paint each pixel once
 
 Call `setBackgroundColor` on the foreground view passed to `mount`. Use an opaque page color and update it with the theme. While the applet covers the website, the WebView runtime can skip both full-window background paints.
