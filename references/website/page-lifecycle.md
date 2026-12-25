@@ -6,6 +6,10 @@ The module's `start(page)` runs at document start, before the host binds. To det
 
 A same-document route change can replace the list without replacing the document. Compare the active route and query as well as generation before publishing. Invalidate [proof](identity.md) and stop using old rows and file handles even on an in-place address change. [Reconcile interrupted writes](../interactions/recovery.md) before proceeding. Force navigation during a slow read and ensure the old result disappears.
 
+The address can change several seconds before the old controls disappear. Before reading a value, pressing a control or confirming a result, check that the surrounding row or profile identifies the requested item or person.
+
+While offline, refuse website actions immediately. Reloading a hidden page can replace its document with an error page. Leave it intact. When the connection returns, [reload the destination](browser-contexts.md#same-document-moves) if the user still wants it and verify the account again.
+
 ## Covered pages
 
 A covered WebView keeps running scripts. Moksha hides its accessibility nodes and can skip drawing after the first paint. Wait for the data or control with a deadline. Animation frames and visibility events may never arrive.

@@ -16,7 +16,7 @@ In a covered page, read bounded `textContent` when `innerText` is empty. Avoid s
 
 Compare a full load with in-page navigation. Some sites populate a feed or playback queue only on a full load. A site may embed the first rows in the initial document and send no list response. Check the document and subscribe before the first request. If the reader needs a tapped response, try loading a lightweight page on the same site, proving the account and using [openPath](browser-contexts.md#same-document-moves).
 
-Match the response to its own query and resource keys. The current address may describe a different page. Unwrap the payload and distinguish a pending answer from a final one. A cache hit can produce no new response. Keep only [safe rows](../data/freshness.md) for the same verified owner and query. Merge partial rows by key and profiles by owner ID. Preserve omitted fields and apply explicit clears.
+Match the response to its own query and resource keys. The current address may describe a different page. Unwrap the payload and distinguish a pending answer from a final one. A cache hit can produce no new response. Keep only [safe rows](../data/freshness.md) for the same verified owner and query. Merge partial rows by key and profiles by owner ID. Apply explicit clears but keep omitted fields. If a socket message gives only an item ID and a new count, update just that count.
 
 Look for an ID in a secondary link such as the list of reactions. Keep IDs as strings. They can contain letters or exceed JavaScript's safe integer range. Converting a rounded number to text cannot recover the ID.
 

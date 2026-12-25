@@ -12,7 +12,7 @@ Return `revision` from the evidence reader as an unsigned 64-bit integer in deci
 
 Check the site's list data. A reply can contain rows the site has yet to draw. Use the site's reveal control if needed. If the list excludes the row, open the row's own page at once. Wait for that page to load until a time limit expires. Counting attempts can cut the wait short.
 
-An estimated scroll position cannot identify a row. Check the nearest associated item data, including framework state when available. Stop if the control is ambiguous, disabled or obscured.
+An estimated scroll position cannot identify a row. Check the [surrounding row or profile](../website/page-lifecycle.md), including framework state when available. Stop if the control is ambiguous, disabled or obscured.
 
 Use `fill` for ordinary inputs and textareas. Use `type` for a `contenteditable` editor. Check the accepted text and validation messages before submitting. Never replace a full document with a shortened preview.
 
@@ -24,7 +24,8 @@ Match the exact list entry when a resource occurs twice. A repeated step must re
 
 For similar comments compare ID, author, time and text. Refuse two matches even if one is first.
 
-- Target the innermost control, including `div[role=button]` for icons. Pair `name` with `role` and `exact` with `text`. An SVG title can contribute to text. Read an input's live `value` property separately from its CSS attribute.
+- A hidden copy can come first in document order. Before building a locator, narrow the candidates to visible controls with positive width and height. If none is drawn, throw before issuing any input.
+- Target the innermost control, including `div[role=button]` for icons. Pair `name` with `role` and `exact` with `text`. An SVG `<title>` contributes to `textContent`, so the visible label alone can fail an exact text match. Read an input's live `value` property separately from its CSS attribute.
 - Set `timeoutMs` to wait for a control before the grant. The wait defaults to zero and cannot extend the command deadline. After the grant the control must be ready immediately. Let the step scroll a clipped target or move it clear of a short fixed bar. Avoid `force` to bypass a covering dialog.
 - For a synthetic click at a point use `at` with `gesture: "mouse"` or `"tap"`. The default click carries no point. Use `focus` when the editor needs it. A synthetic `longPress` also sends touch events where supported.
 
