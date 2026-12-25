@@ -15,6 +15,6 @@ Recover one entry at a time after a lost reply and whenever a context opens with
 
 Record review locally before calling `markReviewed(key)` under the same proof. Remove the entry after success. If the reply is lost, retry that exact review call. Lookup after review returns `conflict`.
 
-A dispatched or uncertain receipt blocks new submissions for that owner's command and target. On `conflict`, check the earlier result. Review releases the target without sending input. A harmless scroll can proceed if still needed. Never replay a write automatically. Fresh IDs can duplicate a send or undo a toggle. Require a new decision.
+A dispatched or uncertain receipt blocks new submissions for that owner's command and target. On `conflict`, check the earlier result. Review releases the target without sending input. Never resubmit a `cancelled` or `uncertain` command. A new gesture can start a new submission after review. Explain any uncertainty first. Fresh IDs can duplicate a send or undo a toggle.
 
 The host allows 4,096 unreviewed receipts across all states per applet, profile and account. Each applet can have 64 dispatched receipts and 256 dispatched or uncertain combined across all owners and contexts. Android reports grant failures at these limits as `serviceFailure`. Review remains available. Never mark a result reviewed just to free space.

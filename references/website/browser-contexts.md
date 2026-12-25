@@ -20,6 +20,6 @@ A site may choose controls by user agent as well as width. Compare phone and des
 
 Pass `SiteOptions(desktop = DesktopPage())` in Kotlin or `new SiteOptions(false, new DesktopPage())` in Java between the color and error callback in `mount`. The width defaults to 1280 CSS pixels and accepts 960 to 1600. Verify the intended owner on that page.
 
-Only lazy contexts accept `unmount(context)`. It returns false while the site or a link is opening, in front, closing or showing a failure notice. A running action or an in-place page in `PICTURE` or `TOUCH` also prevents unmounting.
+Only lazy contexts accept `unmount(context)`. It returns false while the site or a link is opening, in front, closing or showing a failure notice. A running action or a visible page in `PICTURE` or `TOUCH` also prevents unmounting. A crashed page can still be covered and unmounted.
 
 Dismiss the visit or notice, wait for any action to finish and [cover the page](../interactions/files-and-media.md#page-controls) before unmounting. The profile and receipts survive. Verify again after remounting.

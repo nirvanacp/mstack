@@ -15,7 +15,7 @@ Both window limits count existing grants from either source. One step accepts at
 
 Moksha reads up to 32 MiB per supported photo source. It samples stills for decoding within 4,096 pixels per edge and 12,600,000 pixels overall, corrects orientation and re-encodes as JPEG or PNG without the original metadata. Other files can retain metadata.
 
-For an edited file call Kotlin `session.offerFiles(context, files)` or Java `session.getFiles().offer(context, files)`. Use regular files under the app's `filesDir` or `cacheDir`. Remove unwanted metadata first. The runtime sends the original bytes under a neutral name with the extension. Keep the files unchanged until the grants end. The applet owns cleanup.
+For an edited file call Kotlin `session.offerFiles(context, files)` or Java `session.getFiles().offer(context, files)`. Use regular files under the app's `filesDir` or `cacheDir`. Remove unwanted metadata first. The runtime sends the original bytes under a neutral name with the extension. An account change during the offer can cancel it. Keep the files unchanged until the grants end. The applet owns cleanup.
 
 ## Attach and confirm
 
