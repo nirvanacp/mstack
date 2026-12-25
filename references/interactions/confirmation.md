@@ -1,6 +1,8 @@
 # Confirmation
 
-Show optimistic changes as pending. A click, HTTP status or changed count alone cannot establish success. For a send, look for the specific submitted result under the verified owner. A command returning `{ satisfied: true }` reports an observed no-op. It cannot confirm a submission.
+Show optimistic changes as pending. A click, HTTP status or changed count alone cannot establish success. For a send, look for the specific submitted result under the verified owner.
+
+If the live state already matches the requested state, skip `perform` when possible. A page plan that returns `{ satisfied: true }` reports a no-op. If no input was possible, the Android host skips the final evidence read and marks the receipt `cancelled`. The no-op cannot confirm a submission.
 
 Test both directions of a toggle before offering it. Some sites allow only adding an item. For a vote, require a fresh server read that ties the selected or unselected state to the exact item. A missing control or value leaves the outcome unknown. If one press changes several settings, compare each value and report unresolved fields separately.
 
