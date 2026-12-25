@@ -1,14 +1,14 @@
 ---
 name: mstack-action
-description: Implement a user gesture that changes local or website state.
+description: Implement a command, recover a lost reply or handle a local edit.
 ---
 
-# Implement a user gesture that changes local or website state
+# Implement a command, recover a lost reply or handle a local edit
 
 Follow the owner's instructions and [safety rules](../../references/foundations/safety.md).
 
-1. Classify the effect as a reversible local edit, website toggle or one-time send. Capture target, owner and expected result at the gesture. Define independent success evidence before dispatch.
-2. Share pending state between controls for the same resource. Reconcile a lost reply before offering any retry. Exercise duplicate taps, rejection and document replacement on controlled fixtures.
+1. Distinguish local edits, navigation commands, website toggles and one-time sends. Capture target, owner and expected result at the gesture. Define independent success evidence before dispatch.
+2. Share pending state between controls for the same resource. Track [receipts](../../references/interactions/recovery.md) for every command. Reconcile a lost reply before offering any retry. Exercise duplicate taps, rejection and document replacement on controlled fixtures.
 3. For implementation changes run the [applicable checks](../../references/quality/verification.md) and report anything unverified.
 
 ## Expected result
@@ -20,5 +20,4 @@ Each observed outcome and how the user can recover.
 - [Installed API and toolkit](../../references/foundations/sdk-discovery.md)
 - [commands](../../references/interactions/commands.md)
 - [confirmation](../../references/interactions/confirmation.md)
-- [recovery](../../references/interactions/recovery.md)
 - [persistence](../../references/data/persistence.md)

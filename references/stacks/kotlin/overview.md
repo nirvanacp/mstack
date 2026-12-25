@@ -11,3 +11,5 @@ For a [keyed feed](../../data/feeds.md), locate the generated query and its proj
 Give a list behind a bottom bar enough padding to scroll its last row above the bar. When stacking screens, clear focus on the old screen and block touches through the new one. Test the last row and the keyboard after rotation.
 
 Gate playback on both foreground state and current proof. Stop recording and playback in the activity's `onStop`. A paused composition may never run the effect that would stop them. Isolate native image caches by owner and reject late downloads before writing to disk.
+
+Follow [command receipt recovery](../../interactions/recovery.md) for every `perform`. Call the suspending functions `session.lookup(key)` and `session.markReviewed(key)`.
