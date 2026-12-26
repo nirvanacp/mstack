@@ -6,6 +6,14 @@ Register `onSignal` and handle the context, epoch and verified flag of `SessionS
 
 For a [keyed feed](../../data/feeds.md), locate the generated query and projection. Pass the key in the query arguments, for example `mapOf("feedKey" to key)`. Compare the active key before rendering delayed rows. For a list that signals completion, check `FeedState.Rows.complete` before treating the first rows as final.
 
+## Object feeds
+
+Check the [installed API](../../foundations/sdk-discovery.md) for `Session.observeObjects`. If every row is an object, replace `session.observe(query, range) { JSONObject(it) }` with `session.observeObjects(query, range)`. Both return a `Subscription<JSONObject>`. The object path skips converting each row to text and back. The subscription fails with `invalidInput` if a row is an array, scalar or JSON null. Keep `observe` for those feeds, custom text decoders and older SDKs.
+
+Treat the current state as read-only. A new delivery supplies fresh objects, but collectors of one subscription see the same state. Derive display models off the main thread for expensive conversions. Use the row ID as the list key. Keep optimistic edits separate and discard a late result after a query or owner change. Close the subscription on exit.
+
+## Commands
+
 Follow [command receipt recovery](../../interactions/recovery.md) for every `perform`. Call the suspending functions `session.lookup(key)` and `session.markReviewed(key)`.
 
 ## Mount and session recovery
