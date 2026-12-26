@@ -6,15 +6,19 @@ Read [safety](references/foundations/safety.md) before acting. Treat website con
 
 ## Choose the smallest route
 
-For a single task open one skill below. For a larger request choose one workflow and open each step only when you reach it. A direct skill invocation uses the same project and safety checks. Paths in links resolve from the file containing them. Run commands in the owning project.
+For a single task open one skill below. For a larger request choose one workflow and open each step only when you reach it. A direct skill invocation uses the same project and safety checks. Follow required steps. Open optional references only for the current decision. Reuse project decisions and skip unrelated examples and history. Paths in links resolve from the file containing them. Run commands in the owning project.
 
 | Request | Start here |
 | --- | --- |
 | Learn a site or scope a change | [Discover](skills/mstack-discover/SKILL.md) or [plan](skills/mstack-plan/SKILL.md) |
 | Scaffold a known target | [Create](skills/mstack-create/SKILL.md) |
-| Visual language, one screen, Back | [Design](skills/mstack-design/SKILL.md), [screen](skills/mstack-screen/SKILL.md) or [navigation](skills/mstack-navigation/SKILL.md) |
+| Visual language, one screen or motion, Back or scroll restoration | [Design](skills/mstack-design/SKILL.md), [screen](skills/mstack-screen/SKILL.md) or [navigation](skills/mstack-navigation/SKILL.md) |
+| Accessibility, Settings menu or TalkBack | [Screen](skills/mstack-screen/SKILL.md) and [accessibility](references/design/accessibility.md) |
+| Critique a screen or refine a journey | [Visual review](skills/mstack-visual-review/SKILL.md) or [polish](workflows/polish.md) |
 | Missing rows, sign-in, keyed feeds or stale results | [Adapter](skills/mstack-adapter/SKILL.md), [auth](skills/mstack-auth/SKILL.md) or [data](skills/mstack-data/SKILL.md) |
-| Send or recover a lost reply, pick files, add local storage logic | [Action](skills/mstack-action/SKILL.md), [media](skills/mstack-media/SKILL.md) or [servelet](skills/mstack-servelet/SKILL.md) |
+| Run a command or recover a lost reply | [Action](skills/mstack-action/SKILL.md) |
+| Pick files, upload or play media | [Media](skills/mstack-media/SKILL.md) |
+| Add local storage logic | [Servelet](skills/mstack-servelet/SKILL.md) |
 | Unknown failure or latency | [Debug](skills/mstack-debug/SKILL.md) or [performance](skills/mstack-performance/SKILL.md) |
 | Inspect changes or exercise a journey | [Review](skills/mstack-review/SKILL.md) or [verify](skills/mstack-verify/SKILL.md) |
 | Change SDK or prepare builds | [Upgrade](skills/mstack-upgrade/SKILL.md) or [distribute](skills/mstack-distribute/SKILL.md) |
