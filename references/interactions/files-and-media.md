@@ -37,7 +37,11 @@ Bound image caches and count bytes as downloads arrive. Stop at the size limit e
 
 ## Website playback
 
-Try protected content in the visible player first. The applet WebView has no handler to grant protected-media requests. A preview or a Pause button does not prove the full item plays. Check the item, advancing position and audible output separately.
+Try protected content in the visible player first. With a Kotlin runtime that supports it, pass `SiteOptions(protectedMedia = true)` when mounting the player. Leave it off elsewhere. This option is separate from file previews and autoplay.
+
+The applet WebView can ask the person to allow one protected media identifier request. Both the requesting origin and the top page must match the context’s HTTPS start origin. A request while the page is covered waits for a visible website visit in a resumed window. Popups, mixed permissions and a second simultaneous request are refused. Navigation cancels the pending request. Covering the page or pausing while the prompt is open cancels it too.
+
+Handle refusal without reopening the prompt in a loop. The website, device and account still determine whether playback is available. A preview or a Pause button does not prove the full item plays. Check the item, advancing position and audible output separately.
 
 When the window stops, the runtime calls `WebView.onPause()` and invalidates account proof. Verify that audio actually paused and check the owner again on return. Activity recreation closes the browser. Test rotation during sign-in and playback. See [Kotlin configuration changes](../stacks/kotlin/overview.md#screens-and-back).
 
