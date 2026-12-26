@@ -10,7 +10,9 @@ For a link inside a row, open it on tap release. Let a long press open the row m
 
 ## In-app menu
 
-The applet chooses which actions to offer. Put an "Accessibility" row in Settings. It opens a list even when only one action is available. TalkBack users can also invoke the actions on the dialog heading.
+The menu is optional and customizable. Keep the full toolbar available to the applet. Do not add a permanent Moksha button or reserve space for one. The menu and its prompts follow the Android system theme independently of the applet palette.
+
+If enabled, put an "Accessibility" row in Settings. It opens a list even when only one action is available. TalkBack users can also invoke the actions on the dialog heading.
 
 The starter calls `DebugControls.install(activity)` once during setup and `DebugControls.showSettings(activity)` when the user selects "Accessibility settings". The defaults are `DEBUG`, `REPORT` and `DELETE`. Report and delete actions appear when a report exists. The timer and stop control appear only during [recording](../quality/debugging.md).
 

@@ -11,3 +11,7 @@ On return to the app, consider one automatic retry of an interrupted list read i
 If the site disables an action for one item, replace the control with the site's explanation, such as "Comments are closed."
 
 Keep the first write available in an empty list. For example, an empty conversation still needs its message editor. Key the draft by owner and recipient.
+
+## Write the recovery message
+
+Name the affected item and the next safe action. Say "No matches" only after a completed search. For an [uncertain send](../interactions/recovery.md), say "We could not confirm delivery" and offer review. Say the draft was saved only if storage succeeded. Keep private details out of notices after proof loss. Localize whole messages with plural forms. Check a long translation with the keyboard open.
