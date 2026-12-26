@@ -1,5 +1,5 @@
-# Building
+# Build the applet
 
-Run `moksha doctor` and use matching local dependencies. Rebuild through the CLI after page or manifest changes. Run `moksha applet build . --json` for Standalone, add `--runtime shared` for Lite or `--runtime all` for both. Inspect the artifacts array and each APK manifest.
+Run `moksha doctor` and use matching local dependencies. In the manifest directory run `moksha applet check .` and `moksha applet build . --json` without a runtime flag. Rebuild after page or manifest changes. If the project wraps the CLI, check that its script builds only the default applet.
 
-Keep diagnostics on implementation and the embedded and shared providers on standaloneRuntimeOnly and liteRuntimeOnly respectively. Verify one provider per APK. Release verification requires both variants and the approved public runtime certificate digest. Never use a development identity for release.
+Expect one Dev APK with the embedded renderer. Check the reported artifact and [application identity](identity.md) against the APK manifest. If the build returns extra packages, stop before installation and resolve the mismatch. Follow the owner's separate release procedure only for a release request. Never use a development identity for release.

@@ -1,6 +1,6 @@
 # Verification report
 
-## Revision, toolkit and provider
+## Revision, toolkit and package ID
 
 [Complete or omit if irrelevant.]
 

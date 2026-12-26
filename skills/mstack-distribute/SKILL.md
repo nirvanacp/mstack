@@ -1,22 +1,22 @@
 ---
 name: mstack-distribute
-description: Prepare Standalone and Lite builds for distribution review.
+description: Prepare an applet for distribution review.
 ---
 
-# Prepare Standalone and Lite builds for distribution review
+# Prepare an applet for distribution review
 
 Follow the owner's instructions and [safety rules](../../references/foundations/safety.md).
 
-1. Confirm requested variants, intended audience and approved identifiers. Check the local toolchain and distinguish development artifacts from release candidates.
-2. Build the authorized variants. Verify package identities, renderer prerequisites and isolation. Record what still requires owner signing or publication. Stop before releasing.
+1. Confirm the audience and approved application ID. Check the local toolchain and distinguish development artifacts from release candidates.
+2. Check the [default build](../../references/distribution/building.md) and verify its identity. A distribution review does not authorize installation. Record what still requires owner signing or publication. Stop before releasing.
 
 ## Expected result
 
-Artifact locations, provider evidence and remaining owner actions.
+Artifact path, package identity and remaining owner actions.
 
 ## Consult as needed
 
-- [standalone and lite](../../references/distribution/standalone-and-lite.md)
+- [Application identity](../../references/distribution/identity.md)
 - [building](../../references/distribution/building.md)
 - [installation](../../references/distribution/installation.md)
 - [verification](../../references/quality/verification.md)

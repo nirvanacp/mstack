@@ -1,6 +1,6 @@
 # Performance
 
-Measure frame times on a profileable, non-debuggable Dev build compiled ahead of time with a profile. A debuggable app can skip that compiled code and overstate jank. Record the compilation state. Keep it, the build type, provider, device, dataset and network conditions fixed. Compare late frames with the official app on the same device and journey when available.
+Measure frame times on a profileable, non-debuggable Dev build compiled ahead of time with a profile. A debuggable app can skip that compiled code and overstate jank. Record the compilation state. Keep it, the build type, device, dataset and network conditions fixed. Compare late frames with the official app on the same device and journey when available.
 
 Repeat cold launch, warm return and cached startup separately. Record first useful row, first live window and input response. Compare typical and slow runs.
 

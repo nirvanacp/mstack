@@ -13,4 +13,4 @@ Use the relevant row. Preserve the applet's existing components and navigation.
 | Player or viewer | Keep playback controls reachable without covering captions. | Leave during playback. Check [page and media lifetime](../../skills/mstack-media/SKILL.md) and sound on return. |
 | Settings or sheet | Group by consequence. Show the current value and a clear exit. | Dismiss with Back. Check focus and the optional [Accessibility menu](accessibility.md#in-app-menu). |
 
-For empty, offline and delayed content use [screen states](screen-states.md). For a failed session in Lite, keep reconnection reachable after the mounted foreground disappears. Check recovery in the [selected toolkit](../foundations/sdk-discovery.md).
+For empty, offline and delayed content use [screen states](screen-states.md). For a failed session, keep reconnection reachable after the mounted foreground disappears. Check recovery in the [selected toolkit](../foundations/sdk-discovery.md).
