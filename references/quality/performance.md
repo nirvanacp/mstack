@@ -10,6 +10,12 @@ Measure the time between account proof and the first live rows before adding a [
 
 For [covered pages](../website/page-lifecycle.md#covered-pages), measure requests per second, CPU and memory. A player can retry blocked video in a tight loop. `page.net.holdMedia(true)` pauses playback without guaranteeing decoder release. If the page needs no video, try `page.net.block({ types: ["media"] })`. WebView delays some blocked video GET fetch results by up to ten seconds while covered. [Check detached images](../website/page-lifecycle.md#detached-images) after a long scroll. Test upload previews separately. Blocking images can also hide `blob:` previews.
 
+## Feed updates
+
+Measure the path between receiving a batch and drawing the first useful row. Compare a full replacement with a small update. Check both the normal window and a long list. Record the row count, payload bytes and allocations when available. A faster decoder alone does not establish faster input or startup.
+
+Project only the fields the screen uses. Keep visible ranges bounded and [subscriptions tied to the active query](../data/feeds.md). For [Kotlin object feeds](../stacks/kotlin/overview.md#object-feeds), avoid decoding the same JSON twice. Keep text when comparing it lets the screen reuse expensive models. Measure both paths on repeated updates.
+
 ## Idle screens
 
 On Android 11, an extra WebView created by the applet can keep requesting frames while `INVISIBLE` because it cannot finish drawing. While idle, keep it `VISIBLE` behind opaque native content, clip it to one pixel and exclude it from focus and accessibility.
