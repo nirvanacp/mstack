@@ -19,3 +19,11 @@
 ## Reference screens
 
 [Complete or omit if irrelevant.]
+
+## Direction and boundaries
+
+What should people notice first? Which recurring visual choice supports it? What should stay quiet? Name one tradeoff and link the existing component that embodies it.
+
+## Cases to revisit
+
+Name a synthetic example that stresses the layout, its expected behavior on return and the slowest interaction worth measuring. Keep only durable decisions here. Put run results in the verification report.

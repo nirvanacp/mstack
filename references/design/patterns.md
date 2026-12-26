@@ -1,0 +1,16 @@
+# Pick the affected screen
+
+Use the relevant row. Preserve the applet's existing components and navigation.
+
+| Screen | Design decision | Stress case |
+| --- | --- | --- |
+| Home or onboarding | Lead with the first useful action. Defer permissions until needed. | Return after declining access. Can the person continue? |
+| Feed or notifications | Align repeated fields and distinguish unread items without relying on color. | Insert rows above the viewport. Keep the anchor and reveal hidden bars on a short list. |
+| Search | Keep the query editable and filters reversible. | Type a second query before the first returns. Retire the old [feed](../data/feeds.md). |
+| Profile or detail | Keep identity and the primary task together. Defer secondary fields. | Replace the document during loading. Hide private fields until [proof](../website/identity.md) returns. |
+| Thread | Limit indentation and expose the parent of deep replies. | Delete the parent and enlarge text. Keep the reply target clear. |
+| Form or composer | Keep errors by their fields and preserve a draft under its owner and target. | Cancel the [picker](../interactions/files-and-media.md), then interrupt a send. Follow [recovery](../interactions/recovery.md). |
+| Player or viewer | Keep playback controls reachable without covering captions. | Leave during playback. Check [page and media lifetime](../../skills/mstack-media/SKILL.md) and sound on return. |
+| Settings or sheet | Group by consequence. Show the current value and a clear exit. | Dismiss with Back. Check focus and the optional [Accessibility menu](accessibility.md#in-app-menu). |
+
+For empty, offline and delayed content use [screen states](screen-states.md). For a failed session, keep reconnection reachable after the mounted foreground disappears. Check recovery in the [selected toolkit](../foundations/sdk-discovery.md).

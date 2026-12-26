@@ -1,5 +1,5 @@
 # Installation
 
-Follow [safety](../foundations/safety.md). Match the assigned emulator serial and intended package before installation. Standalone Dev ends in .dev and Lite Dev in .lite.dev. Lite needs Moksha (Dev) and a consent decision. Explicitly target the serial with --device and the Dev application on every applet device command.
+Follow [safety](../foundations/safety.md). Match the assigned serial and the exact package ID from the [default build](building.md). A name or a .dev suffix alone cannot identify the app. The Dev application argument on device commands selects the development environment. The applet runs on its own.
 
-Prefer an in-place upgrade. Stop on signing conflicts or existing data that would be erased. Verify the installed identity and record any temporary installations. Remove only authorized temporary installs.
+Upgrade the matching package in place. Leave unrelated installs alone. Stop on signing conflicts or possible data loss. For a clean run use an empty disposable emulator. Verify the installed identity and report what remains. Remove temporary installs within permissions and request approval for phone cleanup.
