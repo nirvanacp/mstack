@@ -7,3 +7,21 @@ For a modal sheet in the same Compose tree, apply `Modifier.clearAndSetSemantics
 Walk the screen with a reader and large text. Check traversal order, sheet focus, restored focus after Back and announcements for errors. Hide placeholder rows and inactive content from accessibility.
 
 For a link inside a row, open it on tap release. Let a long press open the row menu and cancel the link tap. Check both gestures on the link text.
+
+## In-app menu
+
+The applet chooses which actions to offer. Put an "Accessibility" row in Settings. It opens a list even when only one action is available. TalkBack users can also invoke the actions on the dialog heading.
+
+The starter calls `DebugControls.install(activity)` once during setup and `DebugControls.showSettings(activity)` when the user selects "Accessibility settings". The defaults are `DEBUG`, `REPORT` and `DELETE`. Report and delete actions appear when a report exists. The timer and stop control appear only during [recording](../quality/debugging.md).
+
+Pass `options` to choose built-in actions and `extra` to add your own. This Kotlin example offers recording and a text size control.
+
+```kotlin
+DebugControls.install(
+    activity,
+    options = setOf(DebugControls.Option.DEBUG),
+    extra = listOf(DebugControls.Choice("Text size") { openTextSize() })
+)
+```
+
+For applet actions alone, pass `options = emptySet()` with `extra`. To omit the menu, remove the installation call and its Settings entry.

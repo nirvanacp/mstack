@@ -18,5 +18,6 @@ The project path, manifest identity, selected toolkit and baseline build result.
 ## Consult as needed
 
 - [project structure](../../references/foundations/project-structure.md)
+- [Choose or omit the in-app Accessibility menu](../../references/design/accessibility.md#in-app-menu)
 - [sdk discovery](../../references/foundations/sdk-discovery.md)
 - [verification](../../references/quality/verification.md)
