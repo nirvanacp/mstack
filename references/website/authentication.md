@@ -26,4 +26,6 @@ A profile can contain several owners. Use `session.accountScope(context)` for a 
 
 Closing a session cancels pending page actions. Before switching profiles or accounts, give a running change a bounded time to finish. If the outcome is unclear, tell the person the site may not have saved the change. Recheck that the destination account still exists before switching.
 
+Before closing the outgoing Kotlin session, request `session.flushProfile()` with a bounded wait. Closing the session directly skips the window's normal stop-time flush. A timeout or false result leaves persistence unconfirmed. Keep profiles separate even if saving fails. Test an immediate switch after sign-in, then restart and return to the first profile.
+
 For removal, persist a pending deletion, close the session and erase applet data for all its scopes. At the next process start, before opening sessions, call `Session.removeProfile(context, configurationHash, moduleHash, handle)`. It removes the site and outside-link profiles, then the saved launch rows. If either profile is busy or WebView lacks profile support, it returns false. Keep the handle blocked until deletion succeeds.
