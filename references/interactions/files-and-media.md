@@ -37,6 +37,10 @@ Bound image caches and count bytes as downloads arrive. Stop at the size limit e
 
 ## Website playback
 
+Try protected content in the visible player first. The applet WebView has no handler to grant protected-media requests. A preview or a Pause button does not prove the full item plays. Check the item, advancing position and audible output separately.
+
+When the window stops, the runtime calls `WebView.onPause()` and invalidates account proof. Verify that audio actually paused and check the owner again on return. Activity recreation closes the browser. Test rotation during sign-in and playback. See [Kotlin configuration changes](../stacks/kotlin/overview.md#screens-and-back).
+
 Give a persistent player its own context and container so browsing cannot replace its document. If the site needs a window-sized layout, clip the container in native code. Keep the page attached and laid out while waiting for its first frame. Check that messages appear above the player and any open sheet.
 
 Follow the actual item, mute state and playback state. When the site advances, keep the current player size and update the item. During ads leave the site's controls reachable. Never change account settings or fake visibility to keep playing.
