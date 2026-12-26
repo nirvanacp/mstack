@@ -24,4 +24,4 @@ Look for an ID in a secondary link such as the list of reactions. Keep IDs as st
 
 Register `page.net.tapSocket(patterns, handler)` in `start`. Patterns match substrings of the socket URL without its query. The handler receives `open`, `message` and `close` in order per socket. Only incoming messages carry `data`, a string or an ArrayBuffer. Call the returned function to unsubscribe.
 
-WebView skips messages over 4 MiB and can miss updates while a protected field is visible. While a blob is being read, up to 16 MiB of copies can wait per socket. WebView logs and drops a copy that would exceed the queue limit. Refresh visible lists on reconnect and after gaps. Keep a separate refresh path for GeckoView, which has no socket tap.
+WebView skips messages over 4 MiB and can miss updates while a protected field is visible. While a blob is being read, each socket can queue up to 1,024 messages totaling at most 16 MiB. WebView drops copies that exceed either limit and logs one warning until the queue drains. Refresh visible lists on reconnect and after gaps. Keep a separate refresh path for GeckoView, which has no socket tap.
