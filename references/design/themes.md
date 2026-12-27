@@ -2,7 +2,9 @@
 
 Use the [theme selection procedure](../../skills/mstack-theme/SKILL.md) first. These are authoring defaults. The applet supplies the resources and components. Keep one screen implementation and resolve its colors, type and shapes by role at the root. Keep browser content, permission prompts and the optional [Accessibility menu](accessibility.md#in-app-menu) under their respective owners.
 
-## moksha-theme
+## Moksha theme
+
+Use "Moksha theme" in questions, option labels and settings. Reserve `moksha-theme` for identifiers and technical references.
 
 This is a single warm, paper-like theme. Reading stays white even in Android dark mode. Reserve dark backgrounds for immersive photos, video and playback. A compact player can sit above navigation as a dark strip.
 
