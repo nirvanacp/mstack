@@ -37,7 +37,7 @@ Bound image caches and count bytes as downloads arrive. Stop at the size limit e
 
 ## Website playback
 
-Try protected content in the visible player first. With a Kotlin runtime that supports it, pass `SiteOptions(protectedMedia = true)` when mounting the player. Leave it off elsewhere. This option is separate from file previews and autoplay.
+Try protected content in the visible player first. With a supporting runtime, mount the player with `SiteOptions(protectedMedia = true)` in Kotlin or `new SiteOptions(false, null, true)` in Java. Leave it off elsewhere. This option is separate from file previews and autoplay.
 
 The applet WebView can ask the person to allow one protected media identifier request. Both the requesting origin and the top page must match the context’s HTTPS start origin. A request while the page is covered waits for a visible website visit in a resumed window. Popups, mixed permissions and a second simultaneous request are refused. Navigation cancels the pending request. Covering the page or pausing while the prompt is open cancels it too.
 
@@ -48,6 +48,8 @@ When the window stops, the runtime calls `WebView.onPause()` and invalidates acc
 Give a persistent player its own context and container so browsing cannot replace its document. If the site needs a window-sized layout, clip the container in native code. Keep the page attached and laid out while waiting for its first frame. Check that messages appear above the player and any open sheet.
 
 Follow the actual item, mute state and playback state. When the site advances, keep the current player size and update the item. During ads leave the site's controls reachable. Never change account settings or fake visibility to keep playing.
+
+An automatic item change can retire [account proof](../website/authentication.md#proof-across-contexts) in the same document. Clear old media metadata and reject late callbacks. Verify the player again before reopening its private observation. If the owner differs or proof fails, explicitly pause and confirm silence. Covering a page or releasing native controls can leave audio running. Check a delayed Play after sign-out and a headset disconnect during navigation.
 
 The site's countdown to the next item can keep running behind the native screen. Pause or cancel it when the native screen controls when to advance.
 

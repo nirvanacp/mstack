@@ -18,14 +18,20 @@ A different name in the same document triggers a reload. Verify again after it l
 
 After a [website visit](website-handoff.md), verify who signed in even if the site skipped the expected return address. Discard proof started before an invalidation. Verify only contexts in use. The host needs a visible window and an attached, shown page. A page behind the applet can qualify. Defer checks on detached or unmounted pages until they return.
 
+## Proof across contexts
+
+Declare a command or private feed with an `accountReader` in each context that needs proof. Opening a website locks that context. Another page in the same profile can still describe the previous owner. Hide shared private UI before a possible switch. Refresh affected documents and wait for evidence that the new pages loaded. Require fresh, matching `accountScope` results before combining their data. Keep the data separate on failure, a Kotlin null or an empty Java Optional. Compare scopes only within one profile.
+
 ## Multiple sign-ins
 
-With a supporting Kotlin SDK, keep one browser profile per person. Store 16 random bytes as 32 lowercase hexadecimal digits and reuse that handle in `Session.open(..., profile = handle)`. Never derive it from an account. Call `session.flushProfile()` right after sign-in to request persistence.
+Check the [installed SDK](../foundations/sdk-discovery.md) for profile support. Keep one browser profile per person. Generate 16 random bytes once per profile and store the handle as 32 lowercase hexadecimal digits. Never derive it from an account.
 
-A profile can contain several owners. Use `session.accountScope(context)` for a verified storage key. A null result leaves private data locked. Keep preferences and image caches separate by scope. Private launch rows already separate owners within a profile.
+Reuse the handle in Kotlin with `Session.open(..., profile = handle)`. In Java call `builder.profile(handle)` before `builder.open(...)`. If the provider refuses the profile, keep the account locked. Retrying without the handle would open the default profile. Call `session.flushProfile()` after sign-in to request persistence.
 
-Closing a session cancels pending page actions. Before switching profiles or accounts, give a running change a bounded time to finish. If the outcome is unclear, tell the person the site may not have saved the change. Recheck that the destination account still exists before switching.
+A profile can contain several owners. Use `session.accountScope(context)` for a verified storage key. Keep private data locked on failure, on `null` in Kotlin or when the Java future returns `Optional.empty()`. Keep preferences and image caches separate by scope. Private launch rows already separate owners within a profile.
 
-Before closing the outgoing Kotlin session, request `session.flushProfile()` with a bounded wait. Closing the session directly skips the window's normal stop-time flush. A timeout or false result leaves persistence unconfirmed. Keep profiles separate even if saving fails. Test an immediate switch after sign-in, then restart and return to the first profile.
+Closing a session cancels pending page actions. Before switching profiles or accounts, give a running change a bounded time to finish. If the outcome is unclear, tell the person the site may not have saved the change. Recheck that the destination account still exists before switching. Invalidate pending reads and close the old session. Discard late callbacks from that session even if the person has switched back to the same profile.
 
-For removal, persist a pending deletion, close the session and erase applet data for all its scopes. At the next process start, before opening sessions, call `Session.removeProfile(context, configurationHash, moduleHash, handle)`. It removes the site and outside-link profiles, then the saved launch rows. If either profile is busy or WebView lacks profile support, it returns false. Keep the handle blocked until deletion succeeds.
+Before closing the outgoing session, request `session.flushProfile()` with a bounded wait. Closing the session directly skips the window's normal stop-time flush. A timeout or false result leaves persistence unconfirmed. Keep profiles separate even if saving fails. Test an immediate switch after sign-in, then restart and return to the first profile.
+
+Only the Kotlin SDK exposes profile removal. Forgetting a handle leaves the browser data on the device. In Kotlin, persist a pending deletion, close the session and erase applet data for all its scopes. At the next process start, before opening sessions, call `Session.removeProfile(context, configurationHash, moduleHash, handle)`. It removes the site and outside-link profiles, then the saved launch rows. If either profile is busy or WebView lacks profile support, it returns false. Keep the handle blocked until deletion succeeds.
