@@ -55,6 +55,8 @@ The site's countdown to the next item can keep running behind the native screen.
 
 Check site permission before background or picture-in-picture playback. Without permission, block new starts when leaving the foreground, including delayed callbacks. Check that the player paused. If necessary, repeat an explicit pause within a deadline while the same player is active. Never retry a play/pause toggle.
 
+In Kotlin and Java, call `session.setAudioMuted(context, true)` to silence local output when a pause cannot reach every player. Check the result. False means the browser could not confirm the change. Muting covers the mounted site, its popup and outside links until unmount or an explicit unmute. Keep a visible way to restore sound. Never restore it automatically on resume. A muted stream can still advance and use data. Request pause separately and never infer remote playback state from this result.
+
 ## Page controls
 
 [Kotlin](../stacks/kotlin/overview.md#page-controls) and [Java](../stacks/java/overview.md#page-controls) can place a page inside the applet. React Native and Flutter lack these calls. Enable `SiteOptions.autoplay` only when applet controls must start playback without a page gesture. It defaults to false and applies only while the page is in place.
