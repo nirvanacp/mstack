@@ -40,4 +40,4 @@ Use the [placement and playback rules](../../interactions/files-and-media.md#pag
 
 Check proof and background playback permission. Stop recording and any foreground-only playback in the activity's `onStop`. A paused composition may never run the effect that would stop them.
 
-Only Kotlin exposes the [profile calls](../../website/authentication.md#multiple-sign-ins). Providers without support reject named profiles, profile removal and nondefault mount options as incompatible. Their defaults return false for placement and flushing, null for account scope and an unavailable error to the Kotlin control caller. Never fall back to a shared profile after a refusal.
+See [multiple sign-ins](../../website/authentication.md#multiple-sign-ins) for profile selection and removal. Providers without support reject named profiles, profile removal and nondefault mount options as incompatible. Their defaults return false for placement and flushing, null for account scope and an unavailable error to the Kotlin control caller. Never fall back to a shared profile after a refusal.
