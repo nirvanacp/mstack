@@ -1,5 +1,9 @@
 # Design system
 
+## Theme choices
+
+Record the supported themes, first launch choice, preference scope, switch location and font fallbacks. Link the shared palette in source.
+
 ## Primary task and density
 
 [Complete or omit if irrelevant.]

@@ -5,4 +5,4 @@
 3. [Choose the data lifetime](../skills/mstack-data/SKILL.md). If the feature needs bounded local operations across tables, [evaluate a servelet](../skills/mstack-servelet/SKILL.md).
 4. [Build the screen](../skills/mstack-screen/SKILL.md). If it adds a destination, [define Back and restoration](../skills/mstack-navigation/SKILL.md).
 5. For an effect [establish confirmation and recovery](../skills/mstack-action/SKILL.md). For attachments [check handle lifetime](../skills/mstack-media/SKILL.md).
-6. [Exercise success and interruption](../skills/mstack-verify/SKILL.md) against the original acceptance cases.
+6. [Exercise success and interruption](../skills/mstack-verify/SKILL.md) against the original acceptance cases. Update the owner's task list under its instructions, including any evidence of existing support and open decisions.

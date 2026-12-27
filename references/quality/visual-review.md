@@ -1,6 +1,6 @@
 # Visual review
 
-For a new applet or redesign, compare the first viewport, main destination and return with the [planned journey](../design/direction.md#specify-the-mobile-journey). Inspect them together before reading code.
+For a new applet or redesign, compare the first viewport, main destination and return with the [planned journey](../design/direction.md#specify-the-mobile-journey). Inspect them together before reading code. Trace [entries and exits](../design/journeys.md) and compare the selected [themes](../design/themes.md#check-the-result). Check a full theme switch only when the applet offers one.
 
 - Can you identify the content, current destination and next action at a glance? If a toolbar of text commands dominates, move infrequent actions into context and give the primary action a clear target.
 - Does each destination fit its task? Compare a populated screen with its missing-image state. If both look like the same stack of labels, check the available imagery, grouping, type hierarchy and controls. A text-led design can succeed through typography and space.
