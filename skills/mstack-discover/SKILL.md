@@ -8,7 +8,7 @@ description: Map an unfamiliar website before deciding what to build.
 Follow the owner's instructions and [safety rules](../../references/foundations/safety.md).
 
 1. Pick one outcome and an approved public or synthetic starting state. Trace the steps in the visible site, including a failure.
-2. Record which context owns each observation and how to distinguish loading from an empty result. Mark unsupported steps for visible website handoff.
+2. Record which context owns each observation and how to distinguish loading from an empty result. Separate confirmed site requirements from gaps in observation. Flag missing fields for the [mobile design](../../references/design/direction.md), including attribution, imagery, state and available actions. A missing reader alone does not establish that the person must visit the website.
 
 ## Expected result
 
