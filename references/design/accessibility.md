@@ -10,11 +10,7 @@ For a link inside a row, open it on tap release. Let a long press open the row m
 
 ## In-app menu
 
-The menu is optional and customizable. Keep the full toolbar available to the applet. Do not add a permanent Moksha button or reserve space for one. The menu and its prompts follow the Android system theme independently of the applet palette.
-
-If enabled, put an "Accessibility" row in Settings. It opens a list even when only one action is available. TalkBack users can also invoke the actions on the dialog heading.
-
-The starter calls `DebugControls.install(activity)` once during setup and `DebugControls.showSettings(activity)` when the user selects "Accessibility settings". The defaults are `DEBUG`, `REPORT` and `DELETE`. Report and delete actions appear when a report exists. The timer and stop control appear only during [recording](../quality/debugging.md).
+Keep [Moksha Settings](../foundations/moksha-settings.md) available without a website session. The panel follows the Android system theme. TalkBack users can invoke the same actions on the heading. The recording timer opens the panel while a run is active.
 
 Pass `options` to choose built-in actions and `extra` to add your own. This Kotlin example offers recording and a text size control.
 
@@ -26,4 +22,4 @@ DebugControls.install(
 )
 ```
 
-For applet actions alone, pass `options = emptySet()` with `extra`. To omit the menu, remove the installation call and its Settings entry.
+An empty option set hides diagnostic actions. Browser selection stays available.

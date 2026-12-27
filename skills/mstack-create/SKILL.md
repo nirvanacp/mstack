@@ -20,6 +20,6 @@ If the request includes a working applet, continue the [new applet workflow](../
 ## Consult as needed
 
 - [project structure](../../references/foundations/project-structure.md)
-- [Choose or omit the in-app Accessibility menu](../../references/design/accessibility.md#in-app-menu)
+- [Keep Moksha Settings and choose applet defaults](../../references/foundations/moksha-settings.md)
 - [sdk discovery](../../references/foundations/sdk-discovery.md)
 - [verification](../../references/quality/verification.md)

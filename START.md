@@ -16,7 +16,7 @@ For a single task open one skill below. For a larger request choose one workflow
 | Choose, add or switch themes | [Theme](skills/mstack-theme/SKILL.md) |
 | Scaffold a known target | [Create](skills/mstack-create/SKILL.md) |
 | Visual language, one screen or motion, Back or scroll restoration | [Design](skills/mstack-design/SKILL.md), [screen](skills/mstack-screen/SKILL.md) or [navigation](skills/mstack-navigation/SKILL.md) |
-| Accessibility, Settings menu or TalkBack | [Screen](skills/mstack-screen/SKILL.md) and [accessibility](references/design/accessibility.md) |
+| Accessibility, Moksha Settings, browser engine, debug mode or TalkBack | [Screen](skills/mstack-screen/SKILL.md) and [accessibility](references/design/accessibility.md) |
 | Critique a screen or refine a journey | [Visual review](skills/mstack-visual-review/SKILL.md) or [polish](workflows/polish.md) |
 | Missing rows, sign-in, keyed feeds or stale results | [Adapter](skills/mstack-adapter/SKILL.md), [auth](skills/mstack-auth/SKILL.md) or [data](skills/mstack-data/SKILL.md) |
 | Run a command or recover a lost reply | [Action](skills/mstack-action/SKILL.md) |

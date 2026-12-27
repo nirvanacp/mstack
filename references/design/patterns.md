@@ -11,6 +11,6 @@ Use the relevant row. Preserve the applet's existing components and navigation.
 | Thread | Limit indentation and expose the parent of deep replies. | Delete the parent and enlarge text. Keep the reply target clear. |
 | Form or composer | Keep errors by their fields and preserve a draft under its owner and target. | Cancel the [picker](../interactions/files-and-media.md), then interrupt a send. Follow [recovery](../interactions/recovery.md). |
 | Player or viewer | Keep playback controls reachable without covering captions. | Leave during playback. Check [page and media lifetime](../../skills/mstack-media/SKILL.md) and sound on return. |
-| Settings or sheet | Group by consequence. Show the current value and a clear exit. | Dismiss with Back. Check focus and the optional [Accessibility menu](accessibility.md#in-app-menu). |
+| Settings or sheet | Group by consequence. Show the current value and a clear exit. | Dismiss with Back. Check focus and the [Moksha Settings panel](accessibility.md#in-app-menu). |
 
 For empty, offline and delayed content use [screen states](screen-states.md). For a failed session, keep reconnection reachable after the mounted foreground disappears. Check recovery in the [selected toolkit](../foundations/sdk-discovery.md).
