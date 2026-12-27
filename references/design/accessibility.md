@@ -10,7 +10,7 @@ For a link inside a row, open it on tap release. Let a long press open the row m
 
 ## In-app menu
 
-Keep [Moksha Settings](../foundations/moksha-settings.md) available without a website session. The panel follows the Android system theme. TalkBack users can invoke the same actions on the heading. The recording timer opens the panel while a run is active.
+Keep [Moksha Settings](../foundations/moksha-settings.md) available without a website session. The panel follows the Android system theme. TalkBack users can invoke recording and report actions on the heading. The recording timer opens the panel while a run is active.
 
 Pass `options` to choose built-in actions and `extra` to add your own. This Kotlin example offers recording and a text size control.
 

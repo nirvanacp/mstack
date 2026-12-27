@@ -1,6 +1,12 @@
 # Moksha Settings
 
-A person signed out of the website still needs to change browsers. Put a labelled "Moksha Settings" entry in the applet's own menu or home screen. Keep it available during startup, sign-in and recovery, even if the site has no settings page. An Accessibility menu can offer a second shortcut. Keep website preferences and account checks separate.
+A person signed out of the website still needs to change browsers. Give the applet its own entry to "Moksha Settings". Keep it available during startup, sign-in and recovery, even if the site has no settings page. An Accessibility menu can offer a second shortcut. Keep website preferences and account checks separate.
+
+## Design the entry and screen
+
+For a signed-out or independent flow, prefer a gear at the trailing edge of the applet header. Give it a 48 dp touch target, a "Moksha Settings" accessibility label and enough contrast in both themes. Keep it clear of the status bar and website controls. The starter demonstrates this pattern. The SDK leaves the layout and icon choice to the applet.
+
+A settings screen should show the current choices at a glance. Group browser choices as radio rows, mark the applet default and explain separate sign-ins before reopening. Put the debug switch and recording controls in their own section. Let people reset one preference without changing the other. Keep Back available and check that long labels wrap at large text sizes.
 
 ## Connect the screen
 
