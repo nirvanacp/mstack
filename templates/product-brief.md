@@ -6,7 +6,7 @@
 
 ## First complete journey
 
-[Complete or omit if irrelevant.]
+Describe the primary tap, destination and return. For a new applet or redesign include the [mobile screen decisions](../references/design/direction.md#specify-the-mobile-journey) and why this layout won.
 
 ## Explicit exclusions
 
@@ -14,8 +14,8 @@
 
 ## Approved origins and handoffs
 
-[Complete or omit if irrelevant.]
+List approved origins. For each visible website visit give the trigger, reason, label and return. List missing native support separately.
 
 ## What proves success?
 
-[Complete or omit if irrelevant.]
+Give separate examples of functional success, visual hierarchy and interaction on a phone. Include a slow response and a return to the same item.

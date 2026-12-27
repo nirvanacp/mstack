@@ -23,3 +23,5 @@
 ## For visual changes
 
 Record the screen, dimensions, text scale, theme and synthetic state. What was hard to see or do? What changed under the same conditions? Separate measured timings from visual observations and list unavailable checks.
+
+For a new applet or redesign, compare the planned and observed first screen, primary action and return. Record any visible website visits and whether they were expected. Report visual and interaction findings separately from functional coverage.

@@ -15,6 +15,8 @@ Follow the owner's instructions and [safety rules](../../references/foundations/
 
 The project path, manifest identity, selected toolkit and baseline build result.
 
+If the request includes a working applet, continue the [new applet workflow](../../workflows/new-applet.md). The starter demonstrates wiring. Establish the mobile design before building on it.
+
 ## Consult as needed
 
 - [project structure](../../references/foundations/project-structure.md)
