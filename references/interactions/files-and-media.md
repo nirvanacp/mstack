@@ -55,7 +55,7 @@ The site's countdown to the next item can keep running behind the native screen.
 
 Check site permission before background or picture-in-picture playback. Without permission, block new starts when leaving the foreground, including delayed callbacks. Check that the player paused. If necessary, repeat an explicit pause within a deadline while the same player is active. Never retry a play/pause toggle.
 
-In Kotlin and Java, call `session.setAudioMuted(context, true)` to silence local output when a pause cannot reach every player. Check the result. False means the browser could not confirm the change. Muting covers the mounted site, its popup and outside links until unmount or an explicit unmute. Keep a visible way to restore sound. Never restore it automatically on resume. A muted stream can still advance and use data. Request pause separately and never infer remote playback state from this result.
+In Kotlin and Java, call `session.setAudioMuted(context, true)` to silence local output when a pause cannot reach every player. Check the result. False means the browser could not confirm the change. Muting covers the mounted site, its popup and outside links until unmount or an explicit unmute. Keep a visible way to restore sound. Never restore it automatically on resume. A new mount starts audible. Keep mute intent in applet state across recreation. If it is set, request mute again after mounting and wait for confirmation before allowing playback. A muted stream can still advance and use data. Request pause separately and never infer remote playback state from this result.
 
 ## Page controls
 
