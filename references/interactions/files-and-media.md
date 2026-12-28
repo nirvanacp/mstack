@@ -2,6 +2,8 @@
 
 For uploads declare `files`. Navigate to the upload form before picking. After `loadPath` returns true, the old document can still answer. Wait for a new document marker at the intended path and verify the owner there. A document change can invalidate grants.
 
+Check [browser support](../foundations/moksha-settings.md#check-both-engines) before offering file transfer. GeckoView lacks binary page file transfer. If the user switches to WebView, verify the sign-in again before requesting files.
+
 ## Get grants
 
 Launch the picker from current user input. Recheck the context and owner on return. The picker filter cannot guarantee type or size. Each grant supplies a handle and expiry. Keep handles local. Never persist device paths or content URIs.

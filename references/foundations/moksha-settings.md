@@ -31,8 +31,16 @@ Place these entries inside the main Android manifest's `application` element. Th
 
 Choose `webview` or `gecko`. Debug mode offers a [recording](../quality/debugging.md) at process startup. A person must confirm each recording. Moksha reads each saved choice first, then the installed default. "Use applet default" removes that override. Keep this state out of website storage and UI state.
 
+## Browser availability
+
+Both builds support Android System WebView. Neither bundles GeckoView. The applet checks the installed Moksha package and certificate before loading GeckoView into its own processes. An existing Standalone applet with the [trust file](../distribution/upgrades.md) can offer GeckoView after the user installs matching Moksha and reopens the applet. Lite always needs Moksha for its renderer.
+
+If Moksha is missing, has the wrong signer or is too old, Settings explains why GeckoView is unavailable. The applet uses WebView and keeps the preference. Reopen the applet once the problem is fixed. A failed engine start also requires a restart before retrying.
+
+GeckoView uses noticeably more memory than WebView. Updating or removing Moksha closes applets running GeckoView. Their data stays in the applet.
+
 ## Check both engines
 
 Switch engines in the same installed applet. The Activity reopens. Save drafts before switching. Check live rows, a visible site visit, Back, process restart and switching back. Expect separate sign-ins. Wait for fresh [account proof](../website/authentication.md) and reconcile any outstanding [receipt](../interactions/recovery.md) before another submission.
 
-Both engines run the page agent. GeckoView lacks socket taps, file transfer, popups, protected media prompts, forced autoplay, explicit audio mute, profile flush and isolated outside links here. Check operation results and offer another path when needed. Never silently switch engines to complete an action. For an existing build follow [upgrades](../distribution/upgrades.md).
+Both engines run the page agent. GeckoView lacks socket taps, binary page file transfer, popups, protected media prompts, forced autoplay, explicit audio mute, profile flush and isolated outside links here. Check operation results and offer another path when needed. Never silently switch engines to complete an action. For an existing build follow [upgrades](../distribution/upgrades.md).
