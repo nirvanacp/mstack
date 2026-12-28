@@ -28,7 +28,7 @@ Draw outline icons on a 24-unit grid with a 1.8 stroke and round caps and joins.
 
 Use Zen Maru Gothic at 400, 500 and 700. Set welcome, screen and section titles at 32, 22 and 18 sp bold. Start body text at 15 sp with 1.5 line height and details at 13 sp. Use IBM Plex Mono Regular for counts, times, code and short labels. For uppercase labels use 11 sp with 0.08 em tracking. Honor font scaling.
 
-The Moksha app uses different fonts. Get [Zen Maru Gothic](https://github.com/google/fonts/tree/main/ofl/zenmarugothic) and [IBM Plex Mono](https://github.com/google/fonts/tree/main/ofl/ibmplexmono) from Google Fonts or their official upstream projects. Bundle the files and each family's license and copyright notice in the applet so the first screen works offline.
+The Moksha app uses different fonts. Get [Zen Maru Gothic](https://github.com/google/fonts/tree/main/ofl/zenmarugothic) and [IBM Plex Mono](https://github.com/google/fonts/tree/main/ofl/ibmplexmono) from Google Fonts or their official upstream projects. Bundle the fonts so the first screen works offline. Include each family's full license and copyright notice in the [format Moksha Settings can display](../foundations/moksha-settings.md#bundled-licenses).
 
 Register each weight in the toolkit and apply it through the theme's text roles. If a family is unavailable, document the rounded sans or monospace substitute.
 

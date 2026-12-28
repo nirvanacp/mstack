@@ -20,6 +20,12 @@ Call `DebugControls.install(activity)` once during Activity setup, before openin
 
 For TalkBack and custom actions see [the in-app menu](../design/accessibility.md#in-app-menu).
 
+## Bundled licenses
+
+If the applet's SDK includes the offline viewer, use the "Licenses" section in Moksha Settings. No custom screen is needed. Package each notice as a UTF-8 `.txt` file directly under `assets/licenses/` in the APK. Choose a readable filename. For example, Settings lists `Example_Font.txt` as "Example Font".
+
+Each file can contain at most 131,072 UTF-16 code units. The viewer shows an error for blank, unreadable or oversized notices. Check the built applet offline and scroll to the end of each notice.
+
 ## Declare defaults
 
 Place these entries inside the main Android manifest's `application` element. The starter uses the platform defaults.
