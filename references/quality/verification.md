@@ -1,6 +1,8 @@
 # Verification
 
-For documentation alone check paths, links and the affected instructions. For implementation use the owner's scripts first. In the applet directory run `moksha applet check .` after source edits and `moksha applet build .` for executable changes. For a manifest change prepare bindings first. Service changes need [module checks](../servelets/verification.md). A successful build establishes compilation only.
+For documentation alone check paths, links and the affected instructions. For implementation use the owner's scripts first. In the applet directory run `moksha applet check .` after source edits and `moksha applet build .` for executable changes. For a manifest change prepare bindings first. Service changes need [module checks](../servelets/verification.md). A successful build leaves device behavior unverified.
+
+For browser changes, check [trust in the APK](../distribution/upgrades.md#browser-trust-in-the-apk) separately from [switching browsers](../foundations/moksha-settings.md#check-both-engines) on the device. Report the result of the affected journey for each engine and explain any gaps.
 
 For page adapter edits the CLI bundles `page.ts` without checking TypeScript types. Run a separate type check, such as `tsc --noEmit` with a project configuration that includes `page.ts` and resolves `@moksha/page`.
 

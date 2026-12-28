@@ -41,6 +41,8 @@ GeckoView uses noticeably more memory than WebView. Updating or removing Moksha 
 
 ## Check both engines
 
-Verify WebView on the [default Dev build](../distribution/building.md). If compatible Moksha is absent, check the unavailable state and report the switch untested. Do not install a companion for this check. When both engines are available, switch in the same applet. The Activity reopens. Save drafts before switching. Check live rows, a visible site visit, Back, process restart and switching back. Expect separate sign-ins. Wait for fresh [account proof](../website/authentication.md) and reconcile any outstanding [receipt](../interactions/recovery.md) before another submission.
+Verify WebView on the [default Dev build](../distribution/building.md). Check whether Moksha Settings enables GeckoView. This requires a matching, compatible Moksha (Dev) installation even when the APK contains the trust file. If the option is disabled, record the reason shown and report the switch untested. Do not install a companion for this check.
+
+When both engines are available, save drafts and switch in the same applet. After the Activity reopens, check which browser Settings marks as active. The saved preference can differ. Check live rows, a visible site visit, Back, process restart and switching back. Expect separate sign-ins. Wait for fresh [account proof](../website/authentication.md) and reconcile any outstanding [receipt](../interactions/recovery.md) before another submission.
 
 Both engines run the page agent. GeckoView lacks socket taps, binary page file transfer, popups, protected media prompts, forced autoplay, explicit audio mute, profile flush and isolated outside links here. Check operation results and offer another path when needed. Never silently switch engines to complete an action. For an existing build follow [upgrades](../distribution/upgrades.md).
