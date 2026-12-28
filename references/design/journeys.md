@@ -20,7 +20,7 @@ For each destination find a real entry and exit. Trace every icon, long press, e
 - Keep up to five peer destinations in bottom navigation. Use top tabs for parallel views with independent positions, chips for reversible filters and a segmented control for mutually exclusive modes. Keep the current selection legible. A full-screen editor or viewer can hide navigation.
 - Fit the layout to the material. Compare several compact story rows with a single photo-led post. Set separate targets for the author, content and actions. Place the reply field above the keyboard. Keep the last row reachable above a mini player or persistent action.
 - Use a short anchored menu for nearby commands, a sheet for choices or longer lists and a focused confirmation for consequential changes. Use a scrim and contain focus for modal content. Restore focus to the opener. Place short feedback above persistent controls. Offer Undo only when reversal is real.
-- A linked article can keep source context in a compact summary, expand for discussion and tuck away for reading. Use this only where the host supports it. Leave the true address and website controls unobstructed. Keep page failures separate from local state. Follow [website handoff](../website/website-handoff.md) for identity, Back and dismissal. Never imitate a site prompt.
+- For an outside article, keep the source in a compact summary that can expand for discussion. Let the person choose [Reader view](../website/website-handoff.md#outside-articles-and-files) in the runtime's page controls when available. Leave the true address and website controls unobstructed. Keep page failures separate from local state. Never imitate a site prompt.
 
 ## Verify one complete path before repeating it
 

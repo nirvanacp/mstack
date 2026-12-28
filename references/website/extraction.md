@@ -6,13 +6,15 @@ Read encrypted or document-only content only where the site renders it for the v
 
 Start with a bounded container and a small visible range. Prefer stable site IDs and semantic attributes over positions or localized text. Validate field types, normalize whitespace and resolve links only against approved origins. Deduplicate by list entry ID when one resource can appear twice.
 
-Missing required structure is a changed page. A recognized empty marker is an empty result. Keep those outcomes distinct. Coalesce mutation bursts and avoid scanning the full document per event.
+Coalesce mutation bursts and avoid scanning the full document per event.
 
 With `pierce: true`, a locator visits open shadow roots under the search scope. Each element must match the CSS selector within its own tree. A selector like `item-card button` cannot cross a shadow boundary. Setting `within` to the host also skips its own shadow root. Search from an ancestor and match a unique attribute on the button itself.
 
 In a covered page, read bounded `textContent` when `innerText` is empty. Avoid scrolling the page to read a row.
 
 ## Missing rows
+
+A blank page or a marketing page does not tell you whether the list is empty. Check the final route, sign-in state and whether the expected list has finished loading. Require an explicit empty marker or a completed response with zero results for the current query. If a settled list page lacks its required structure, report a changed page and offer [recovery](../design/screen-states.md).
 
 Compare a full load with in-page navigation. Some sites populate a feed or playback queue only on a full load. A site may embed the first rows in the initial document and send no list response. Check the document and subscribe before the first request. If the reader needs a tapped response, try loading a lightweight page on the same site, proving the account and using [openPath](browser-contexts.md#same-document-moves).
 

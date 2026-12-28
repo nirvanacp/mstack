@@ -1,6 +1,8 @@
 # Screen states
 
-Before the first publication show a stable shell or placeholders shaped like the missing content. During refresh keep safe content and show progress without blocking navigation. Display empty guidance only after a confirmed empty result.
+Before the first publication show a stable shell or placeholders shaped like the missing content. Keep public navigation, sign-in and [Moksha Settings](../foundations/moksha-settings.md) reachable while account proof is pending or absent. Hide private content and block account actions until proof returns.
+
+During refresh keep safe content and show progress without blocking navigation. Display empty guidance only after a [confirmed empty result](../website/extraction.md#missing-rows).
 
 Distinguish offline, sign-in required, permission denied and changed website. Offer the next useful action for each. Preserve drafts on recoverable failures. A detail can open immediately with a safe known title while the rest arrives.
 
