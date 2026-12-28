@@ -14,6 +14,8 @@ Use approved assets and retain license and attribution. Choose one icon family a
 
 Reserve the final aspect ratio before decoding. Crop a thumbnail around the subject, fit an image whose edges carry information and try a missing image at the same size. Avoid a wall of identical fallback tiles when a text layout works better. Check [bitmap coverage and drawing](../quality/performance.md#paint-each-pixel-once).
 
+Check the painted edges of custom artwork. A Compose `Canvas` can draw beyond its measured bounds. At a screen width of 390 dp, for example, a curve can overlap the title even when the layout boxes fit. Scale the drawing to the available space or clip it at the intended crop.
+
 ## Available space
 
 With the keyboard up, keep the active field and completion action visible above insets. On a narrow screen move secondary metadata below the title. On a wide screen use a second pane if it saves repeated trips to a list. Resize with a selection, draft and scroll anchor. Keep one active detail, preserve focus and check [Back](navigation.md) after resizing.

@@ -2,9 +2,11 @@
 
 Use this for a new identity or a requested redesign. For a local change inherit the applet's current design and nearest working screen.
 
-Name a repeated action, what gets in its way on the website and what the applet can remove. Check the riskiest [capability](../foundations/capabilities.md) before designing around it. Use an approved mobile reference when available. Study what stays in reach, what moves and how people return. Without a reference, start with familiar Android interactions and the product's content. Distinguish observations from your own design choices.
+Name a repeated action, what gets in its way on the website and what the applet can remove. Check the riskiest [capability](../foundations/capabilities.md) before designing around it.
 
-Compare two arrangements with identical synthetic content. Change what dominates, how much fits and where the next action lives. A palette swap proves little. For an approved reference, identify the useful relationship, such as artwork aligned with the title, and adapt it to your own content and controls.
+Pair each distinct journey with its approved mobile reference when available. A compact player and an expanded queue give different controls priority. Identify what draws the eye first, which action stays in reach and how people return. Distinguish observations from your own choices. Without a reference, start with familiar Android interactions and the product's content.
+
+Compare two arrangements with identical synthetic content. Change what dominates, how much fits and where the next action lives. A palette swap proves little.
 
 | Task | Try | Compare against |
 | --- | --- | --- |
