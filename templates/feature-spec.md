@@ -1,5 +1,7 @@
 # Feature spec
 
+Use these prompts in the relevant sections of SPEC.md. Keep only what applies to this applet.
+
 ## User outcome
 
 [Complete or omit if irrelevant.]

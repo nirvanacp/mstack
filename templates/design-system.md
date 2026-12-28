@@ -1,5 +1,7 @@
 # Design system
 
+Use these prompts in the relevant sections of SPEC.md. Keep only what applies to this applet.
+
 ## Theme choices
 
 Record the supported themes, first launch choice, preference scope, switch location and font fallbacks. Link the shared palette in source.

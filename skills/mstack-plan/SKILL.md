@@ -13,7 +13,7 @@ Follow the owner's instructions and [safety rules](../../references/foundations/
 
 ## Expected result
 
-A scoped plan with acceptance cases and unanswered product decisions.
+A scoped plan with acceptance cases and unanswered product decisions. For an authorized documentation update use the [existing spec and checklist](../../references/foundations/project-structure.md). For advice alone return the plan in chat.
 
 ## Consult as needed
 

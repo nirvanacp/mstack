@@ -1,5 +1,7 @@
 # Website map
 
+Use these prompts in the relevant sections of docs/site.md. Keep only what applies to this applet.
+
 ## Approved context and starting state
 
 [Complete or omit if irrelevant.]

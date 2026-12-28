@@ -12,4 +12,4 @@ Follow [command receipt recovery](../../interactions/recovery.md) for every `per
 
 ## Page controls
 
-Follow the [placement and playback rules](../../interactions/files-and-media.md#page-controls). For autoplay pass `new SiteOptions(true)` to `mount`. `session.place(context, place)` returns a `CompletableFuture<Boolean>`. `session.control(context, name, arguments, codec, decoder)` returns a future of the decoded result. Encode the arguments as a JSON object.
+Follow the [placement and playback rules](../../interactions/files-and-media.md#page-controls). For WebView autoplay pass `new SiteOptions(true)` to `mount`. `session.place(context, place)` returns a `CompletableFuture<Boolean>`. `session.control(context, name, arguments, codec, decoder)` returns a future of the decoded result. Encode the arguments as a JSON object.

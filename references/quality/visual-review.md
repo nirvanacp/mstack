@@ -12,7 +12,7 @@ Inspect the running screen with short, long and missing content. Compare launch,
 
 Open [Moksha Settings](../foundations/moksha-settings.md) before signing in and after a failed connection. Switch Android appearance with the applet theme held fixed where possible. Check the settings screen and its prompts follow the system. With TalkBack, find the gear by its label, hear the selected browser and debug state, and check the recording shortcuts on the heading. Cancel an engine change and check the previous choice stays selected. Go back and check where focus returns. During a consented debug run, check that the timer opens the recording controls and disappears when recording stops.
 
-When the menu is omitted, check for a stray entry, launcher or toolbar gap. Screen reader and touch checks still apply.
+When the optional Accessibility shortcut is omitted, check for a stray entry, launcher or toolbar gap. Screen reader and touch checks still apply.
 
 Check SVG icons with several shapes on Android 11. Compose's `PathParser` passes a relative `m` after `z` to Android, which can measure it from the last point drawn. Use an absolute `M` instead. For a shape starting at `M2 3`, write `z M6 4` for `z m4 1`. A newer emulator can miss this error.
 

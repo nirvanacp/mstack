@@ -1,6 +1,6 @@
 # Inspection
 
-If an official app is available, study its layout and motion first. Verify each proposed feature on the website and drop app-only steps.
+If an official app is available, study its layout and motion first. Verify each proposed feature on the website and flag app-only steps as unsupported. Preserve the requested outcome for a product decision.
 
 Trace an approved journey through loading, ready, empty, signed-out and unavailable states. Record a stable indication for each transition and the minimum fields needed by the screen. Compare two different items to distinguish a durable identifier from a position.
 

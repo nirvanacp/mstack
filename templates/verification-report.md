@@ -1,5 +1,7 @@
 # Verification report
 
+Use these prompts in the relevant sections of docs/verification.md. Keep only what applies to this applet.
+
 ## Revision, toolkit and package ID
 
 [Complete or omit if irrelevant.]

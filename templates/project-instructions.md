@@ -1,9 +1,7 @@
 # [Applet name]
 
-For Moksha applet tasks read `mstack/START.md` and follow its routing instructions. Keep project decisions here.
+Read the selected MStack `START.md` and follow its applet repository and safety guidance. Prefer this project's pinned guide, otherwise use the matching Moksha checkout's `mstack/START.md`. Read the relevant sections of SPEC.md and TODO.md. Follow `skills/mstack-commit/SKILL.md` for applet commits.
 
-- Manifest and toolkit: [path and target]
-- Product brief: [path]
-- Website and foreground sources: [paths]
-- Local checks: [commands and working directories]
-- Restrictions: [approved environments and operations]
+- Identify the manifest, toolkit, foreground entry and website adapter.
+- Give local check commands and working directories.
+- State project restrictions, exceptions and any separately owned services.

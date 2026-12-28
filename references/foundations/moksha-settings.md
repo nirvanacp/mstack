@@ -4,7 +4,7 @@ A person signed out of the website still needs to change browsers. Give the appl
 
 ## Design the entry and screen
 
-For a signed-out or independent flow, prefer a gear at the trailing edge of the applet header. Give it a 48 dp touch target, a "Moksha Settings" accessibility label and enough contrast in both themes. Keep it clear of the status bar and website controls. The starter demonstrates this pattern. The SDK leaves the layout and icon choice to the applet.
+For a signed-out or independent flow, prefer a gear at the trailing edge of the applet header. Give it a 48 dp touch target, a "Moksha Settings" accessibility label and enough contrast in every supported applet theme. Keep it clear of the status bar and website controls. The starter demonstrates this pattern. The SDK leaves the layout and icon choice to the applet.
 
 A settings screen should show the current choices at a glance. Group browser choices as radio rows, mark the applet default and explain separate sign-ins before reopening. Put the debug switch and recording controls in their own section. Let people reset one preference without changing the other. Keep Back available and check that long labels wrap at large text sizes.
 
@@ -35,12 +35,12 @@ Choose `webview` or `gecko`. Debug mode offers a [recording](../quality/debuggin
 
 Both builds support Android System WebView. Neither bundles GeckoView. The applet checks the installed Moksha package and certificate before loading GeckoView into its own processes. An existing Standalone applet with the [trust file](../distribution/upgrades.md) can offer GeckoView after the user installs matching Moksha and reopens the applet. Lite always needs Moksha for its renderer.
 
-If Moksha is missing, has the wrong signer or is too old, Settings explains why GeckoView is unavailable. The applet uses WebView and keeps the preference. Reopen the applet once the problem is fixed. A failed engine start also requires a restart before retrying.
+If Moksha is missing, has the wrong signer or is too old, Settings explains why GeckoView is unavailable. Standalone falls back to WebView and keeps the preference. WebView cannot replace a missing Lite renderer. Reopen the applet once the problem is fixed. A failed engine start also requires a restart before retrying.
 
 GeckoView uses noticeably more memory than WebView. Updating or removing Moksha closes applets running GeckoView. Their data stays in the applet.
 
 ## Check both engines
 
-Switch engines in the same installed applet. The Activity reopens. Save drafts before switching. Check live rows, a visible site visit, Back, process restart and switching back. Expect separate sign-ins. Wait for fresh [account proof](../website/authentication.md) and reconcile any outstanding [receipt](../interactions/recovery.md) before another submission.
+Verify WebView on the [default Dev build](../distribution/building.md). If compatible Moksha is absent, check the unavailable state and report the switch untested. Do not install a companion for this check. When both engines are available, switch in the same applet. The Activity reopens. Save drafts before switching. Check live rows, a visible site visit, Back, process restart and switching back. Expect separate sign-ins. Wait for fresh [account proof](../website/authentication.md) and reconcile any outstanding [receipt](../interactions/recovery.md) before another submission.
 
 Both engines run the page agent. GeckoView lacks socket taps, binary page file transfer, popups, protected media prompts, forced autoplay, explicit audio mute, profile flush and isolated outside links here. Check operation results and offer another path when needed. Never silently switch engines to complete an action. For an existing build follow [upgrades](../distribution/upgrades.md).

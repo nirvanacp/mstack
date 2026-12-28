@@ -1,5 +1,7 @@
 # Product brief
 
+Use these prompts in the relevant sections of SPEC.md. Keep only what applies to this applet.
+
 ## Who uses this and why?
 
 [Complete or omit if irrelevant.]

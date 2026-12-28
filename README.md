@@ -26,4 +26,4 @@ See [Codex](integrations/codex.md), [Claude Code](integrations/claude-code.md), 
 
 [Start](START.md) lists all specialist skills. Ask the agent to [route a request](skills/mstack/SKILL.md) or point directly to a skill. For example, "Follow mstack/skills/mstack-action/SKILL.md and check what happens if a reply is lost after posting."
 
-Use [project templates](templates/project-instructions.md) as starting points outside this directory. The applet owns product decisions and the installed SDK defines available calls. Check [compatibility](COMPATIBILITY.md) when upgrading. See [Contributing](CONTRIBUTING.md) to change the guides.
+Use the [project instructions](templates/project-instructions.md) to connect the applet to MStack. The [project structure](references/foundations/project-structure.md) explains where current requirements, tasks and optional evidence belong. Use [commit messages](skills/mstack-commit/SKILL.md) for detailed applet history. The applet owns product decisions and the installed SDK defines available calls. Check [compatibility](COMPATIBILITY.md) when upgrading. See [Contributing](CONTRIBUTING.md) to change the guides.
