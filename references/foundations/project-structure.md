@@ -22,6 +22,6 @@ Read only what the task needs. Keep applet decisions outside MStack and generate
 
 ## Keep tasks current
 
-When implementing a feature, discovering existing support or reasoning through SPEC.md, reconcile affected TODO.md entries with the evidence and decisions in the thread. Add missing work, split partial items, update changed outcomes and remove duplicates or superseded tasks. Preserve unrelated notes. Give each task an observable result. A requested capability alone proves neither implementation nor permission to act. For a read-only request report proposed edits instead.
+When implementing a feature, discovering existing support or reasoning through SPEC.md, reconcile affected TODO.md entries with the evidence and decisions in the thread. Add missing work, split partial items, update changed outcomes and remove duplicates or superseded tasks. Preserve unrelated notes. Give each task an observable result. For example, a host fixture can verify the parser. Keep "Show live rows on the device" open until observed. A requested capability alone proves neither implementation nor permission to act. For a read-only request report proposed edits instead.
 
 Use these marks only in TODO.md. Check a completed note or verified feature with ✅. Leave ordinary open or unassessed items unchecked and unmarked. For incomplete work use ❌ for a direct conflict with the applet's goals and ⚠️ for a partial or uncertain conflict. Explain the conflict and what would resolve it. Revisit marks when the evidence changes.

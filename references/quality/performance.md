@@ -1,10 +1,14 @@
 # Performance
 
-Measure frame times on a profileable, non-debuggable Dev build compiled ahead of time with a profile. A debuggable app can skip that compiled code and overstate jank. Record the compilation state. Keep it, the build type, device, dataset and network conditions fixed. Compare late frames with the official app on the same device and journey when available.
+Use the [default Dev APK](../distribution/building.md). Check whether Android marks the installed app debuggable. [Moksha debug mode](../foundations/moksha-settings.md#declare-defaults) controls recording prompts independently. Compare the same journey before and after the change. Record both revisions. Match and report the build type, compilation state, device, workload and network conditions.
 
-Repeat cold launch, warm return and cached startup separately. Record first useful row, first live window and input response. Compare typical and slow runs.
+Time the first launch after an update separately from other cold launches, warm returns and cached starts. Match Android's `Displayed` event to the current package and launch time. Leave first display unmeasured if you cannot match it. Time the first useful live content and the first enabled action from that same launch. A cached row can appear before either. Check input response once the action is available.
 
-Collect a separate consented trace to locate delays. For supported diagnostics use fixed categories render, ready, input, retry, cache or resync and whole milliseconds from 0 to 1800000. Never encode site content in measurements. Remeasure with tracing off.
+Report the run count. A single run cannot establish a trend. With repeated trials, compare typical and slow runs. For a debuggable build, report janky frames out of total frames for the measured interval. Debuggable apps can skip compiled code and overstate jank. These coarse counts describe the Dev build only and cannot predict release performance.
+
+If the Dev build is profileable and non-debuggable, measure frame times with ahead-of-time compilation using a profile. Compare late frames with the official app on the same device and journey when available.
+
+If tracing is available, collect a separate trace with consent to locate delays. For supported diagnostics use fixed categories render, ready, input, retry, cache or resync and whole milliseconds from 0 to 1800000. Never encode site content in measurements. Remeasure with tracing off.
 
 Measure the time between account proof and the first live rows before adding a [startup cache](../data/caching.md).
 
