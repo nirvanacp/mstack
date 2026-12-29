@@ -6,6 +6,10 @@ Use these prompts in the relevant sections of SPEC.md. Keep only what applies to
 
 [Complete or omit if irrelevant.]
 
+## Scope
+
+Link the [inventory](feature-spec.md) covering every supplied frame and flow. Which capabilities need proof before the first journey?
+
 ## First complete journey
 
 Describe the primary tap, destination and return. For a new applet or redesign include the [mobile screen decisions](../references/design/direction.md#specify-the-mobile-journey) and why this layout won.

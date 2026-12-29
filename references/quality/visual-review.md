@@ -22,6 +22,10 @@ When the optional Accessibility shortcut is omitted, check for a stray entry, la
 
 Check SVG icons with several shapes on Android 11. Compose's `PathParser` passes a relative `m` after `z` to Android, which can measure it from the last point drawn. Use an absolute `M` instead. For a shape starting at `M2 3`, write `z M6 4` for `z m4 1`. A newer emulator can miss this error.
 
+## Independent sample
+
+For a new applet or redesign, have someone other than the builder draw ten random completion candidates, or all if fewer. Compare each original image with the matching render and trace every control, state and return against the feature description and implementation. Watch the [transitions](../design/motion.md) in both directions. Record the sample and gaps. A mismatch reopens the full inventory for correction and another sample. Without independent review leave acceptance pending.
+
 ## Evidence and rechecks
 
 Keep capture protections enabled. Use synthetic data for captures and renders. If screenshots are blocked, an isolated host render of the actual components with packaged fonts can reveal clipping and overlap. Label it as a host layout render. Leave device behavior, live navigation and [performance](performance.md) unverified until checked separately. Source or a successful build alone cannot establish visual quality.

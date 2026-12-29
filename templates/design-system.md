@@ -20,7 +20,7 @@ Record the supported themes, first launch choice, preference scope, switch locat
 
 ## Focus, motion and large text
 
-[Complete or omit if irrelevant.]
+Name the shared [motion presets](../references/design/motion.md), overrides and reduced motion behavior. Where does focus return? Give the render command and synthetic states for the [screen sizes](../references/design/journeys.md#build-the-kit-first).
 
 ## Reference screens
 

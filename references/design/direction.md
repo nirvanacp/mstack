@@ -6,7 +6,7 @@ Name a repeated action, what gets in its way on the website and what the applet 
 
 Pair each distinct journey with its approved mobile reference when available. A compact player and an expanded queue give different controls priority. Identify what draws the eye first, which action stays in reach and how people return. Distinguish observations from your own choices. Without a reference, start with familiar Android interactions and the product's content.
 
-Compare two arrangements with identical synthetic content. Change what dominates, how much fits and where the next action lives. A palette swap proves little.
+Only for an unsettled layout, compare two arrangements with identical synthetic content. Change what dominates, how much fits and where the next action lives. A palette swap proves little.
 
 | Task | Try | Compare against |
 | --- | --- | --- |

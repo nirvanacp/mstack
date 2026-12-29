@@ -1,7 +1,7 @@
 # New applet
 
-1. [Resolve the theme selection](../skills/mstack-theme/SKILL.md) once. [Discover the first journey](../skills/mstack-discover/SKILL.md). Separate what the site supports from how a person should do it on a phone.
-2. [Plan the applet](../skills/mstack-plan/SKILL.md), including the [mobile design](../skills/mstack-design/SKILL.md). Carry the screen decisions and expected website visits into implementation. Stop here for a plan request.
-3. [Build the untouched starter](../skills/mstack-create/SKILL.md) if needed. Replace its layout as needed. Keep [Moksha Settings](../references/foundations/moksha-settings.md) reachable without sign-in.
-4. [Build one complete journey](new-feature.md) with the planned design. Include the first useful screen, its main action or destination, and the return. Check it with realistic content before reusing its components elsewhere.
-5. [Inspect that journey](../skills/mstack-visual-review/SKILL.md) against the plan. Fix and recheck weak screens and unexpected website visits before expanding. Repeat for each remaining requested journey. Reconcile delivered behavior and open decisions with the owner’s task list. If inspection is blocked, continue independent work and keep visual acceptance open.
+1. [Resolve themes](../skills/mstack-theme/SKILL.md) once and [discover site capabilities](../skills/mstack-discover/SKILL.md). Gather the full feature description, frame inventory, images and shared components.
+2. [Plan every requested journey](../skills/mstack-plan/SKILL.md). Complete the [screen inventory](../references/design/journeys.md) and [motion specification](../references/design/motion.md) before building. Stop here for a plan request.
+3. [Build the untouched starter](../skills/mstack-create/SKILL.md) if needed. Run the [full Dev checks](../references/quality/verification.md) early. Keep [Moksha Settings](../references/foundations/moksha-settings.md) reachable while signed out.
+4. Build the [shared kit and render tool](../references/design/journeys.md#build-the-kit-first). Implement the [most used journey](new-feature.md) through return. [Inspect it](../skills/mstack-visual-review/SKILL.md) before reusing its components.
+5. Repeat for every remaining flow. Reconcile the inventory with the feature description and the owner's task list. [Verify the final build](../skills/mstack-verify/SKILL.md) and obtain an [independent sample](../references/quality/visual-review.md#independent-sample) before reporting totals. If evidence is missing, keep those rows open and continue independent work.
