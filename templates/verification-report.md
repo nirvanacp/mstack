@@ -1,29 +1,21 @@
 # Verification report
 
-Use these prompts in the relevant sections of docs/verification.md. Keep only what applies to this applet.
+Record results or explain gaps in the relevant sections of docs/verification.md.
 
-## Revision, toolkit and package ID
+## Build and environment
 
-[Complete or omit if irrelevant.]
+Identify the toolkit, revision, Dev package, installed baseline and final artifact. How did you match them? Give build and lint results, environment and synthetic inputs.
 
-## Environment and synthetic inputs
+## Cases
 
-[Complete or omit if irrelevant.]
+For each case record expected behavior, observation, verdict and redacted evidence. Include the oldest store upgrade, look-only visit, separately authorized effects and sound checks where applicable. Give cold start, first scroll and tab results with run counts and instrument checks.
 
-## Case, expected result, observation and verdict
+## Visual changes
 
-[Complete or omit if irrelevant.]
+Record screen, dimensions, text scale, theme and synthetic state. What changed under the same conditions? Separate layout renders, observed interaction and measurements. Note expected and unexpected website visits.
 
-## Redacted evidence
+For a new applet or redesign list the [independent sample](../references/quality/visual-review.md#independent-sample), image mismatches, motion interruptions, rechecks and totals by delivery status.
 
-[Complete or omit if irrelevant.]
+## Remaining work
 
-## Untested cases and cleanup
-
-[Complete or omit if irrelevant.]
-
-## For visual changes
-
-Record the screen, dimensions, text scale, theme and synthetic state. What was hard to see or do? What changed under the same conditions? Separate measured timings from visual observations and list unavailable checks.
-
-For a new applet or redesign, compare the planned and observed first screen, primary action and return. Record any visible website visits and whether they were expected. Report visual and interaction findings separately from functional coverage.
+Which checks lack evidence? What temporary resources remain and what cleanup was authorized?

@@ -1,5 +1,7 @@
 # Command receipts and recovery
 
+Share one durable attempt record across all entry points for the same owner and effect. Answer each tap immediately. Keep unresolved status on its item across screen recreation.
+
 Before every `perform`, even a scroll or a navigation command, save the full key durably under the verified owner. Keep `context`, `command`, `target`, `submissionId`, `attemptId` and `beforeRevision`. Give each new gesture fresh IDs.
 
 Recover one entry at a time after a lost reply and whenever a context opens with the original account verified. Never wait for a conflict. If review is already recorded locally, repeat `markReviewed(key)`. Otherwise call `lookup(key)`.
@@ -12,6 +14,8 @@ Recover one entry at a time after a lost reply and whenever a context opens with
 | `confirmed` | Apply the [result](confirmation.md) once. |
 | `rejected` or `cancelled` | Revert optimistic state and retain the draft. |
 | `uncertain` | Reverify the owner and read the site independently, by original submission ID if possible. Lookup cannot reconstruct missing evidence. If a write remains unclear, preserve the draft, explain what may have happened and wait for acknowledgement. |
+
+Checking again only reads. Require evidence naming this attempt, effect and exact target. An identical older comment or a generic membership badge proves nothing. Otherwise let the person review that attempt after seeing the exact item under the same proof. Opening a page or dismissing a notice leaves the attempt unconfirmed. Acknowledgement never establishes success.
 
 Record review locally before calling `markReviewed(key)` under the same proof. Remove the entry after success. If the reply is lost, retry that exact review call. Lookup after review returns `conflict`.
 

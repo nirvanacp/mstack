@@ -4,6 +4,8 @@ Use the [default Dev APK](../distribution/building.md). Check whether Android ma
 
 Time the first launch after an update separately from other cold launches, warm returns and cached starts. Match Android's `Displayed` event to the current package and launch time. Leave first display unmeasured if you cannot match it. Time the first useful live content and the first enabled action from that same launch. A cached row can appear before either. Check input response once the action is available.
 
+Measure the first scroll after cold start separately from repeated scrolling. Use the same list, distance and gesture. Time each tab press to the first useful destination frame, separating first visits from returns. Report late and total frames for each interval where available. Keep host render times separate.
+
 Report the run count. A single run cannot establish a trend. With repeated trials, compare typical and slow runs. For a debuggable build, report janky frames out of total frames for the measured interval. Debuggable apps can skip compiled code and overstate jank. These coarse counts describe the Dev build only and cannot predict release performance.
 
 If the Dev build is profileable and non-debuggable, measure frame times with ahead-of-time compilation using a profile. Compare late frames with the official app on the same device and journey when available.

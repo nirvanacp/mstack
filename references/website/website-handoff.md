@@ -16,6 +16,6 @@ For a PDF download the runtime offers "Open file in browser". Page options show 
 
 ## Site visits
 
-For automatic return from the site, `until` matches the exact root-relative path including its query. In WebView a gesture can open one popup at a time. Back can dismiss a sign-in popup while the site stays open. Await hide or site visibility false, then verify identity.
+For automatic return from the site, `until` matches the exact root-relative path including its query. In WebView a gesture can open one popup at a time. Back can dismiss a sign-in popup while the site stays open. Await hide or site visibility false. Verify identity on a neutral page before requesting the previous private route. Restore it only for the same verified owner. A request for a conversation can send a receipt even before it appears.
 
 Test a tapped link separately from a sign-in popup. WebView can load a matching plain HTTPS link in the original view. A separate window shares the site profile but has no page module. Check the result in the original page after the window closes.

@@ -1,9 +1,29 @@
-# Persistence
+# Accounts and saved work
 
-Use expected revisions for local writes. On conflict reread and reconcile the user's intent against the current value. Keep drafts distinct from confirmed server state. Scope a reversible edit and its Undo to the same item and owner.
+## Launch and upgrades
 
-After restart read durable state before applying pending feedback. Check a conflicting edit and an interrupted save. Never use a stale screen snapshot to replace a newer record.
+Launch reads applet records. Never rewrite them on startup, even to refresh a name, tidy files, migrate a format or finish a removal. Keep refreshed labels in memory. Treat restored UI state as old input. Drop unowned private text and requests.
 
-Give each draft its own owner-scoped key. Serialize saves and clear only the submitted revision after confirmation. Keep each JSON value within 32,768 bytes. Track keys explicitly and write an empty state to clear a draft. The document client offers only `get` and `put`.
+Decode entries separately. Distinguish absent, successfully empty, unreadable and contradictory data. Set aside only suspect entries in memory, reserve their keys and preserve the original bytes. Let people use independently verified entries. Never rewrite a damaged collection by saving the rows that parsed. Reconcile companion indexes, files and recovery copies before changing anything. Unexplained files are saved data, never a sign-in.
 
-Recover [command receipts](../interactions/recovery.md) before offering another attempt on the same target.
+For an invalid selection show a neutral chooser. Never guess the first account. Check the oldest writer and reader for legitimate omissions. Preserve historical defaults and explicit choices. New background permissions default off. On an authorized change, verify the replacement by reading it back before retiring any original or backup.
+
+Exercise upgrades with the oldest store ever written, the actual installed build and the current format. Include omitted fields, one malformed sibling, duplicate keys, an unreadable index and interrupted saves. Check unchanged bytes on launch, usable healthy entries and the correct destination after proof.
+
+## Sign-in and removal
+
+Separate active profiles, interrupted sign-ins and pending or completed removals. Mark a new slot exposed before showing it. On cancel restore the prior selection. Only an unused slot created by that attempt and never shown qualifies for cleanup. End the intent on failure, timeout or departure. Missing proof or a closed page cannot establish sign-out.
+
+Require fresh confirmation for the named target. Recheck its identity and scope at the tap. Persist and read back a versioned deletion record with the exact target and generation before changing anything. Stop on failure. Block reopening that target and cancel its notices, jobs and renewals. Only the process that received the tap may act. After restart or upgrade require a new decision, even for a current record. Never apply an old marker to newer work.
+
+Follow [profile removal](../website/authentication.md#multiple-sign-ins) for browser data. Verify each store and the cleared marker before reporting removal or allowing reuse. Keep incomplete removals out of account choices. Offer a safe way to finish without exposing private details.
+
+## Drafts and edits
+
+Keep Undo bound to the same owner, item and revision. Recheck consent at execution, including for delayed work.
+
+Key drafts by owner, purpose and item. Restore before enabling autosave. A failed read leaves it off, even during retry. Restoration is never an edit. Preserve unknown fields and attachments. Cancel old callbacks when replacing an editor.
+
+Serialize saves. Bind owner, destination and revision before waiting and recheck on retry. Compare exact links including port and fragment. On revision conflict reread and ask before replacing newer work. Report skipped imports and limits separately. Keep the editor and recovery copy until storage succeeds. Clear only the confirmed submitted revision or an explicit discard. Recover [command receipts](../interactions/recovery.md) before another send.
+
+For the document client use get and put with expected revisions. Keep JSON values within 32,768 bytes, track keys explicitly and write an empty state to clear a draft.

@@ -20,9 +20,9 @@ For a single task open one skill below. For a larger request choose one workflow
 | Accessibility or TalkBack | [Screen](skills/mstack-screen/SKILL.md) and [accessibility](references/design/accessibility.md) |
 | Critique a screen or refine a journey | [Visual review](skills/mstack-visual-review/SKILL.md) or [polish](workflows/polish.md) |
 | Missing rows, sign-in, keyed feeds or stale results | [Adapter](skills/mstack-adapter/SKILL.md), [auth](skills/mstack-auth/SKILL.md) or [data](skills/mstack-data/SKILL.md) |
-| Run a command or recover a lost reply | [Action](skills/mstack-action/SKILL.md) |
-| Pick files, upload or play media | [Media](skills/mstack-media/SKILL.md) |
-| Add local storage logic | [Servelet](skills/mstack-servelet/SKILL.md) |
+| Gate a site action or recover a lost reply | [Action](skills/mstack-action/SKILL.md) |
+| Pick files, upload or control sound and playback | [Media](skills/mstack-media/SKILL.md) |
+| Protect saved work or add local storage logic | [Persistence](references/data/persistence.md) or [servelet](skills/mstack-servelet/SKILL.md) |
 | Unknown failure or latency | [Debug](skills/mstack-debug/SKILL.md) or [performance](skills/mstack-performance/SKILL.md) |
 | Inspect changes or exercise a journey | [Review](skills/mstack-review/SKILL.md) or [verify](skills/mstack-verify/SKILL.md) |
 | Applet layout, feature tracking or independent builds | [Project structure](references/foundations/project-structure.md) or [repository workflow](references/foundations/repository.md) |

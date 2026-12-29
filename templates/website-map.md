@@ -8,7 +8,7 @@ Use these prompts in the relevant sections of docs/site.md. Keep only what appli
 
 ## Visible step and stable signal
 
-[Complete or omit if irrelevant.]
+For each [write](../references/interactions/commands.md#one-gate-for-website-changes) record observation date, control and confirmation signals, exact target and direction checks, result evidence, enabled status and fallback destination. Use synthetic values.
 
 ## Fields, identity and limits
 

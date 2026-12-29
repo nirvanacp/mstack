@@ -2,6 +2,18 @@
 
 For documentation alone check paths, links and the affected instructions. For implementation use the owner's scripts first. In the applet directory run `moksha applet check .` after source edits and `moksha applet build .` for executable changes. For a manifest change prepare bindings first. Service changes need [module checks](../servelets/verification.md). A successful build leaves device behavior unverified.
 
+## Build and first visit
+
+For a new applet or substantial rebuild run the full [default Dev build](../distribution/building.md) with lint on the unchanged starter or baseline and again on the final revision. Verify lint ran for the built variant. Run the owner's lint separately if needed. Before upgrading, match installed package, signer and version to known artifacts. Compare APK digests when builds share a version. Record unknown provenance honestly. Verify the installed result again.
+
+On an authorized signed-in device make the first visit look-only. Plan safe destinations first. Exclude alerts, conversations, stories, playback and anything that can mark content seen or send a receipt. Observe [control identity](../interactions/commands.md#one-gate-for-website-changes) without pressing. Reserve effects for a separate authorized fixture run.
+
+Check the instrument before filing a defect. Confirm the active screen and build. Compare parsed output with the raw structure locally. Quoted text can change delimiters and a listed node can be absent from TalkBack. Verify focus with TalkBack. Keep private dumps out of evidence.
+
+For a new applet measure [startup, first scroll and tab changes](performance.md) and check [store upgrades](../data/persistence.md#launch-and-upgrades) where applicable.
+
+## Journey checks
+
 For browser changes, check [trust in the APK](../distribution/upgrades.md#browser-trust-in-the-apk) separately from [switching browsers](../foundations/moksha-settings.md#check-both-engines) on the device. Report the result of the affected journey for each engine and explain any gaps.
 
 For page adapter edits the CLI bundles `page.ts` without checking TypeScript types. Run a separate type check, such as `tsc --noEmit` with a project configuration that includes `page.ts` and resolves `@moksha/page`.

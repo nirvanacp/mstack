@@ -13,7 +13,7 @@ Use one row per [screen or flow](../references/design/journeys.md). Track progre
 ## Decisions before building
 
 - Which shared components and [motion defaults](../references/design/motion.md) apply? How will you render slow, empty and failed states and check reduced motion?
-- Which fields are public? What proves the owner? What survives launch, failed reads, upgrades and interrupted deletion?
-- Which actions have observed controls, confirmation and recovery? Where does each other action open on the site?
-- Who owns sound, when does permission expire and what permits background playback? What will the first phone check prove?
+- Which fields are public? What proves the owner? What survives [launch, failed reads, upgrades and interrupted deletion](../references/data/persistence.md)?
+- Which actions have [observed controls](../references/interactions/commands.md#one-gate-for-website-changes), confirmation and recovery? Where does each other action open on the site?
+- Who owns [sound](../references/interactions/files-and-media.md#sound-policy), when does permission expire and what permits background playback? What will the first phone check prove?
 - Which build, interruption cases, performance measurements and independent image comparison establish acceptance?

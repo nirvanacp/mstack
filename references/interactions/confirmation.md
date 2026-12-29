@@ -1,6 +1,6 @@
 # Confirmation
 
-Show optimistic changes as pending. A click, HTTP status or changed count alone cannot establish success. For a send, look for the specific submitted result under the verified owner.
+Show optimistic changes as pending. Reverse them on refusal. On timeout show uncertainty and withhold success and Undo until confirmed. A click, HTTP status or changed count alone cannot establish success. For a send, look for the specific submitted result under the verified owner.
 
 If the live state already matches the requested state, skip `perform` when possible. A page plan that returns `{ satisfied: true }` reports a no-op. If no input was possible, the Android host skips the final evidence read and marks the receipt `cancelled`. The no-op cannot confirm a submission.
 

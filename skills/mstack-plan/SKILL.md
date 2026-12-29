@@ -8,7 +8,7 @@ description: Translate a product request into a feasible applet design without e
 Follow the owner's instructions and [safety rules](../../references/foundations/safety.md).
 
 1. Use the [feature plan](../../templates/feature-spec.md) for every requested flow. Complete the [inventory](../../references/design/journeys.md) and assign [motion](../../references/design/motion.md) to each new screen. Map each screen to its source, owner and visible result. Flag writes and permission boundaries.
-2. Check the highest-risk capability first. Split at independently usable outcomes and define a failure case for each. Leave unsupported behavior explicit.
+2. Check the highest-risk capability first. For saved work plan [upgrade recovery](../../references/data/persistence.md). For writes require [observed controls](../../references/interactions/commands.md#one-gate-for-website-changes). For playback decide [sound and background limits](../../references/interactions/files-and-media.md#sound-policy). Split at independently usable outcomes and define a failure case for each. Leave unsupported behavior explicit.
 3. For a new applet or redesign, include the [mobile design](../mstack-design/SKILL.md) in the plan. Specify what people will see and do on each core screen. Give visual quality, interaction and [website visits](../../references/design/direction.md#website-visits) their own acceptance cases alongside functional coverage.
 
 ## Expected result

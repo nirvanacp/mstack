@@ -6,7 +6,11 @@ Check [browser support](../foundations/moksha-settings.md#check-both-engines) be
 
 ## Get grants
 
-Launch the picker from current user input. Recheck the context and owner on return. The picker filter cannot guarantee type or size. Each grant supplies a handle and expiry. Keep handles local. Never persist device paths or content URIs.
+Launch the picker from current user input. Bind the result to its owner, recipient and options across recreation. Cancel if any are lost. Stage removable attachments locally with the recipient visible. Only Send authorizes transfer. Keep the source until confirmation or discard.
+
+For sharing, prepare a unique immutable private copy off the main thread. Recheck owner, selection and destination before giving temporary read access. Only explicit Save writes to the gallery. Keep speech on device unless the person approves a network voice.
+
+Recheck the context and owner on return. The picker filter cannot guarantee type or size. Each grant supplies a handle and expiry. Keep handles local. Never persist device paths or content URIs.
 
 | Source | Files per request | Maximum window grants after request | Total per attachment step |
 | --- | --- | --- | --- |
@@ -37,7 +41,21 @@ Declare `media` for previews. Request images at display size. Kotlin and Java al
 
 Bound image caches and count bytes as downloads arrive. Stop at the size limit even if the server omitted the length. Limit decode dimensions and concurrent previews. Cancel work as rows detach. Release handles on success, failure, dismissal and account change. Treat cancellation and expired grants as recoverable. Test a disappearing provider and a large image. Confirm the destination before sharing.
 
+## Sound policy
+
+Plan foreground, background and picture-in-picture behavior before building the player. Default to silence. Require site permission and a supported route for each mode. First prove the riskiest playback path on an [explicitly authorized phone](../foundations/safety.md) before promising it. Without access keep the claim open and continue independent work.
+
+Show pressed feedback within one frame of Play, then Preparing with Cancel. Only a live press of Play or another explicit playback control can authorize sound. Resolve any required consent before changing the queue or player. Cancellation leaves both intact. Give that attempt one generation, owner, queue occurrence, player and deadline. Share the remaining time across permission, lookup, preparation and fallback. Check all of them before each start, after callbacks and when timers fire. On refusal or expiry explain why and offer an in-place remedy and fresh Play.
+
+Pause, unplug, sleep expiry, owner loss, close or transfer to site controls invalidate pending starts immediately. So does leaving the foreground without permission. Cancel retries, countdowns and late starts. Silence the actual output. A timer, idle reading, restored focus or return to the app never grants permission. Only a fresh press can restart stopped sound.
+
+Keep page mute separate from applet audio. A muted page must stay silent while an authorized local player runs. Verify both outputs independently. Check Home during preparation, return and Play again. Test cancellation, a late answer, headset removal and a permission refusal.
+
+Bind notification controls and queued work to their original item and owner. Update controls when the queue changes. Count pause time across sleep. Preserve the timer and expanded state on authorized advance. Reordering must never replay or truncate tracks. Stop before any next item that leaves a receipt. Cover private video frames and small windows on proof loss.
+
 ## Website playback
+
+Apply the [sound policy](#sound-policy) to the site player.
 
 Try protected content in the visible player first. With a supporting runtime, mount the player with `SiteOptions(protectedMedia = true)` in Kotlin or `new SiteOptions(false, null, true)` in Java. Leave it off elsewhere. This option is separate from file previews and autoplay.
 
@@ -55,9 +73,9 @@ An automatic item change can retire [account proof](../website/authentication.md
 
 The site's countdown to the next item can keep running behind the native screen. Pause or cancel it when the native screen controls when to advance.
 
-Check site permission before background or picture-in-picture playback. Without permission, block new starts when leaving the foreground, including delayed callbacks. Check that the player paused. If necessary, repeat an explicit pause within a deadline while the same player is active. Never retry a play/pause toggle.
+When leaving a foreground-only player, verify pause. If necessary, repeat an explicit pause within a deadline while the same player is active. Never retry a play/pause toggle.
 
-GeckoView lacks explicit audio mute. In WebView with Kotlin and Java, call `session.setAudioMuted(context, true)` to silence local output when a pause cannot reach every player. Check the result. False means the browser could not confirm the change. Muting covers the mounted site, its popup and outside links until unmount or an explicit unmute. Keep a visible way to restore sound. Never restore it automatically on resume. A new mount starts audible. Keep mute intent in applet state across recreation. If it is set, request mute again after mounting and wait for confirmation before allowing playback. A muted stream can still advance and use data. Request pause separately and never infer remote playback state from this result.
+GeckoView lacks explicit audio mute. In WebView with Kotlin and Java, call `session.setAudioMuted(context, true)` to silence local output when a pause cannot reach every player. Check the result. False means the browser could not confirm the change. Muting covers the mounted site, its popup and outside links until unmount or an explicit unmute. Keep a visible way to restore sound on a fresh press. A new mount starts audible. Keep mute intent in applet state across recreation. If it is set, request mute again after mounting and wait for confirmation before allowing playback. A muted stream can still advance and use data. Request pause separately and never infer remote playback state from this result.
 
 ## Page controls
 
