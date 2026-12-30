@@ -10,6 +10,12 @@ Preserve the visible anchor when earlier items arrive. Test overlap, deletion, r
 
 Distinguish a reload token from a next-page cursor. If the page explicitly reports that a read never started, release the pending request and allow a retry for the still-active query.
 
+## Returning to a feed
+
+A restored list can show its last row without a scroll event. For automatic paging, check the visible range once the [active visit](../design/navigation.md#one-stack-per-tab) has settled and the list has measured its restored position. Check again when the visible range, cursor or readiness changes. A tab kept in memory can still report visible rows while hidden. Recheck that it owns the screen before dispatch.
+
+Try a list shorter than the screen. Switch tabs before the next cursor becomes available. Come back without touching the list. Expect one request for that cursor on return, no jump and no request while hidden. Return again during the request, then after a failure. Neither return should duplicate the read or bypass Retry.
+
 ## Accepting a batch
 
 Freeze the visible snapshot. Give one reducer the pending choice, request generation, verified owner, source document, tab, list kind and ID, query, sort, filter, cursor and absolute deadline. Capture them at dispatch. The adapter proposes batches with their observed identity. Never label a reply with the tab selected at arrival.

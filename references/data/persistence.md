@@ -16,6 +16,14 @@ Keep safe fallback values and a pending repair in memory. Theme migration, cache
 
 Exercise upgrades with the oldest store ever written, the actual installed build and the current format. Include omitted fields, one malformed sibling, duplicate keys, an unreadable index and interrupted saves. Check unchanged bytes on launch, usable healthy entries and the correct destination after proof.
 
+## Remembering an account choice
+
+Track the account in use separately from the last choice confirmed on disk. A preference read can return the value in memory even after a failed save. Wait for the storage result off the UI thread. Match it to the choice that started the save so a late result cannot change a newer selection. Neither choice proves who is signed in.
+
+If a verified account can still open, explain the consequence after the chooser closes. For example, "We couldn't save this choice. The app may open with your previous account next time." Keep any separate warning about damaged settings visible. Clear each warning only when its own problem is resolved.
+
+With disposable profiles, save A, refuse the save of B and open another window. Restart the process and check which choice survived. Repeat with damaged settings. Check both warnings and require fresh proof before showing private content in either window.
+
 ## Sign-in and removal
 
 Separate active profiles, interrupted sign-ins and pending or completed removals. Mark a new slot exposed before showing it. On cancel restore the prior selection without clearing its preferences, drafts or browser data. Only an unused slot created by that attempt and never shown qualifies for cleanup. End the intent on failure, timeout or departure. Missing proof or a closed page cannot establish sign-out.

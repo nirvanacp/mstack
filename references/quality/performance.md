@@ -2,6 +2,8 @@
 
 Use the [default Dev APK](../distribution/building.md). Check whether Android marks the installed app debuggable. [Moksha debug mode](../foundations/moksha-settings.md#declare-defaults) controls recording prompts independently. Compare the same journey before and after the change. Record both revisions. Match and report the build type, compilation state, device, workload and network conditions.
 
+On an emulator, record the WebView version and the active graphics renderer for each run. After a [graphics failure](debugging.md), keep software and hardware results separate.
+
 Measure at least two cold starts. Time the first launch after an update separately from other cold launches, warm returns and cached starts. Match Android's `Displayed` event to the current package and launch time. Leave first display unmeasured if you cannot match it. Time the first useful live content and the first enabled action from that same launch. A cached row can appear before either. Check input response once the action is available.
 
 Measure the first scroll after cold start separately from repeated scrolling. Use the same list, distance and gesture. Time each tab press to the first useful destination frame, separating first visits from returns. Time first and repeat viewer, menu and sheet openings. Count interruptions to input and private covers. With authorized synthetic content, sample a recording twice a second across tab change, open, Back, Home and return to find blank intervals. Report late and total frames for each interval where available. Keep host render times separate.
