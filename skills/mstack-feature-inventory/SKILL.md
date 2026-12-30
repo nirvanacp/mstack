@@ -17,7 +17,7 @@ Follow the owner's instructions and [safety rules](../../references/foundations/
 
 - Build separate lists of [screens and journeys](../../templates/feature-spec.md#screen-and-flow-inventory). Preserve design IDs and names. Where absent, derive stable IDs from the area and title. Count each distinct design once, including separately specified states. Merge duplicate references to the same design. Keep distinct screens with the same title. Count each journey once regardless of how many screens it crosses.
 - For each item follow the entry action through navigation, UI, data or site adapter, permissions and result. Check return behavior, interruptions and relevant account states. Inspect implementation and existing checks before accepting a task mark. A button label, generated binding, screenshot or successful build alone cannot establish a working action.
-- Give each item a plain one-line description of what the person can do, where it finishes and what is missing. Include a design locator and implementation evidence such as a relative path and symbol. For absent implementations describe the routes searched. Record conflicts with earlier labels and distinguish code inspection from observed device results. Keep sensitive content and local machine paths out of the report.
+- Keep the design locator and implementation details in the evidence field. Cite a relative path and symbol or describe the routes searched for an absent implementation. Record conflicts with earlier labels and distinguish code inspection from observed device results. Keep sensitive content and local machine paths out of the report.
 
 Choose the status by the item's primary outcome. A complete reading screen can lead to a separate handoff for posting.
 
@@ -30,10 +30,21 @@ Choose the status by the item's primary outcome. A complete reading screen can l
 
 Flag inferred classifications as estimates, especially for a journey derived from several screens. If evidence cannot support a classification, use a null status and say what to inspect next. Show these evidence gaps separately from the four status totals. Never treat missing evidence as a product blocker. Compare with a previous milestone only when supplied or requested. Match by applet, kind and stable ID, explain changes and separate additions and removals.
 
+## Explain each feature to the reader
+
+Write for someone who has never seen the design. Every description must make sense on its own, even in a filtered list. Keep the original title, but explain unfamiliar labels in everyday words. Use a short sentence for a simple feature. Take a few sentences when the reader needs more context. There is no one-line limit.
+
+- For a screen, explain when it appears, what the person sees and what they can do there. For an empty or error state, explain what happened and what they can do next, if anything.
+- For a journey, start with the person's goal. Describe the action and the result they can see. Distinguish similar features by their effects, such as changing what plays next versus saving a video for another day.
+- Explain the intended benefit even for a blocked feature. Then make the current boundary clear. Say which part works, where the person must continue or what they cannot do yet. Avoid implying an unavailable action works.
+- Rewrite task notes and test instructions in terms of the experience. Keep verification details in evidence. A label such as "Partial" or a note such as "Check after restart" cannot explain a feature on its own.
+
+For example, an entry called **Play next** could say "Choose a video from its menu to put it first in the queue. The current video keeps playing. When it ends, your choice plays before the other queued videos."
+
 ## Deliver the inventory
 
 1. Prepare the [renderer input](format.md). Reconcile each source count against unique rows, explain discrepancies and identify omitted sources. Do not sum journeys and screens into a completion percentage.
 2. Generate one self-contained HTML report with the [bundled renderer](render.mjs). Use the host's interactive HTML output when available. In T3 Code run `html_preview` then `html_render` on the same report. Check a narrow layout, a status filter and Reset. Otherwise attach or link the standalone HTML. If HTML cannot be delivered, use the Markdown output. If execution is unavailable, reproduce that structure directly in the response.
 3. In chat, give a compact table with one row per status, a column per applet and a total column for screens. Report journeys separately. Explain what each status means, highlight major gaps and cite the sources and revisions. State which labels are estimates and what was actually verified. Keep the complete list accessible even for a large milestone.
 
-Before delivery, select one item in each available status and follow its evidence back to the design and code. Check that the filtered counts and summary agree. If a host cannot run interactive checks, name the checks you skipped.
+Before delivery, select one item in each available status and follow its evidence back to the design and code. Read each sampled description with the title, status and evidence hidden. Can a new reader tell what the feature is for, what happens and where the applet stops? Rewrite unclear entries and check similar rows. Check that the filtered counts and summary agree. If a host cannot run interactive checks, name the checks you skipped.

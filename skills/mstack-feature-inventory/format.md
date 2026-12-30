@@ -2,7 +2,7 @@
 
 The agent reads the designs and code. The renderer checks the resulting inventory and builds the view without fetching anything. It uses Node's built-in modules. Keep the renderer and its [HTML template](report.html) together.
 
-Use one JSON document per milestone. Here is a synthetic example.
+Use one JSON document per milestone. Write the [reader's explanation](SKILL.md#explain-each-feature-to-the-reader) in `description` and keep the supporting facts and checks in `evidence`. The description can contain several sentences in one plain text field. Here is a synthetic example.
 
 ```json
 {
@@ -18,7 +18,7 @@ Use one JSON document per milestone. Here is a synthetic example.
         "area": "Library",
         "name": "Saved articles",
         "status": "Partially complete",
-        "description": "Browse saved articles, but the empty library has no guidance.",
+        "description": "Open Saved articles in your library to find stories you bookmarked for later. If you have no bookmarks, the list is blank and gives no hint about how to save your first article.",
         "evidence": "Reading brief §1, frame 01.01. Library.kt, SavedList renders only article rows."
       }]
     },
@@ -29,7 +29,7 @@ Use one JSON document per milestone. Here is a synthetic example.
         "area": "Library",
         "name": "Save for later",
         "status": "Website handoff",
-        "description": "Open the article and finish saving it on the publisher's website.",
+        "description": "Bookmark an article so you can find it again in Saved articles. Choosing Save in the app opens the publisher's website, where you still need to confirm the bookmark.",
         "evidence": "Reading brief §1.1. Article.kt, save opens the provider's bookmark page.",
         "estimated": true
       }]
