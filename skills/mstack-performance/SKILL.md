@@ -18,5 +18,5 @@ Comparable timings, conditions and remaining bottleneck.
 
 ## Consult as needed
 
-- [perceived performance](../../references/design/perceived-performance.md)
-- [freshness](../../references/data/freshness.md)
+- [perceived performance](../../references/design/screen-states.md)
+- [freshness](../../references/data/caching.md#freshness)

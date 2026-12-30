@@ -6,7 +6,7 @@ Start with the content somebody came to see. Trace a line through the leading ed
 
 Set body size and line spacing with a real paragraph in the supported scripts. Give readers a comfortable column on wide displays. Compare the same title on one and three lines. Let essential text wrap before shrinking it. Keep short metadata such as a source and age together. Collapse missing lines. Align actions along the bottom of equal-height cards in a row. Show zero explicitly and omit unknown counts with their labels. Use stable numeral widths for changing counters. Check text scaling, localized dates, plurals and mixed reading directions.
 
-Assign colors by role in each supported theme. Derive an accent from artwork only if text, disabled controls and focus remain legible with both pale and dark images. Provide a stable fallback and avoid recoloring the screen as rows arrive. Check [system surfaces and controls](design-system.md).
+Assign colors by role in each supported theme. Derive an accent from artwork only if text, disabled controls and focus remain legible with both pale and dark images. Provide a stable fallback and avoid recoloring the screen as rows arrive. Check system bars, focus and disabled controls on each background. Reuse semantic roles across themes.
 
 ## Images and icons
 

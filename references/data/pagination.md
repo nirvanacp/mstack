@@ -14,14 +14,8 @@ Distinguish a reload token from a next-page cursor. If the page explicitly repor
 
 A restored list can show its last row without a scroll event. For automatic paging, check the visible range once the [active visit](../design/navigation.md#one-stack-per-tab) has settled and the list has measured its restored position. Check again when the visible range, cursor or readiness changes. A tab kept in memory can still report visible rows while hidden. Recheck that it owns the screen before dispatch.
 
-Try a list shorter than the screen. Switch tabs before the next cursor becomes available. Come back without touching the list. Expect one request for that cursor on return, no jump and no request while hidden. Return again during the request, then after a failure. Neither return should duplicate the read or bypass Retry.
-
 ## Accepting a batch
 
-Freeze the visible snapshot. Give one reducer the pending choice, request generation, verified owner, source document, tab, list kind and ID, query, sort, filter, cursor and absolute deadline. Capture them at dispatch. The adapter proposes batches with their observed identity. Never label a reply with the tab selected at arrival.
+Match the account, document, active tab, query, filters and cursor captured at dispatch. A late result must never clear a newer request. A successful empty replacement clears the list. On failure keep only permitted rows.
 
-1. Reject a superseded generation without clearing its successor's pending state. A replacement document needs fresh proof and a new read. Keep the original deadline across filters, retries and replacement.
-2. Require the site's selected filter and a finished read for that filter together. Accept replacement only for the latest explicit choice. A successful empty replacement clears membership. A failed read leaves allowed rows in place.
-3. For extension, match the pending cursor. After reload compare the ordered entry keys with the entire displayed prefix. For A, B followed by A, C, D, offer refresh instead of appending D. For A, B, C publish the fresh entries and preserve the anchor. Use occurrence keys for legitimate repeats. Admit the exact entries checked in this batch. Never filter an older pool by a set of newly accepted IDs. Try a rejected item followed by a valid copy with the same ID and different fields. Only the new copy may appear.
-4. Stop a cycle before requesting a visited address again. As a default allow two consecutive duplicate-only pages with distinct advancing cursors, then pause with Retry. Keep explicit end distinct from stalled progress. Count data rows, excluding decoration and footer.
-5. On success, refusal, timeout or cancellation settle the matching request exactly once. A deliberate retry resets backoff and starts a new budget. A collector restarting does neither. Exercise a late reply from the previous tab after two rapid choices.
+When a reload changes the displayed prefix, offer refresh instead of appending an inconsistent tail. Preserve genuine duplicates by occurrence. Publish only the entries validated in the current batch. Bound automatic retries and distinguish stalled progress from a confirmed end.

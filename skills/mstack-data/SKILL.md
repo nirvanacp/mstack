@@ -20,7 +20,7 @@ A field ownership table and freshness checks.
 - [Installed API and toolkit](../../references/foundations/sdk-discovery.md)
 - [ownership](../../references/data/ownership.md)
 - [feeds](../../references/data/feeds.md)
-- [freshness](../../references/data/freshness.md)
+- [freshness](../../references/data/caching.md#freshness)
 - [caching](../../references/data/caching.md)
 - [pagination](../../references/data/pagination.md)
 - [persistence](../../references/data/persistence.md)

@@ -2,7 +2,7 @@
 
 Separate observed site facts, user drafts and computed display values. Key state by applet, owner, context and resource as appropriate. A title visible only after login and a count derived from it share the same privacy boundary.
 
-When classification is uncertain keep data in memory and gate visibility on current proof. Never restore private rows from route parameters, UI saved state or a public preview. See [identity](../website/identity.md).
+When classification is uncertain keep data in memory and gate visibility on current proof. Never restore private rows from route parameters, UI saved state or a public preview. See [identity](../website/authentication.md#identity).
 
 Apply one visibility rule to every reader, preview, save, export and playback path. Require positive public evidence or matching verified owners. Two missing IDs never match. Keep only proven public fields in unprotected offline copies. Never persist a raw signed-in page payload. Personalized order, recent choices, queue order, play history and titles derived from private text stay private.
 

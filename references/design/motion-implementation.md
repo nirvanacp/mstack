@@ -1,6 +1,6 @@
 # Implementing the motion presets
 
-Apply the [preset table and interruption checks](motion.md) to applet-owned UI. Check the installed toolkit before choosing optional APIs. Keep navigation, permission and command state outside the animation. Compute the target synchronously. Animate only how it is drawn.
+Apply the [motion principles](motion.md) to applet-owned UI. Check the installed toolkit before choosing optional APIs. Keep navigation, permission and command state outside the animation. Compute the target synchronously. Animate only how it is drawn.
 
 ## Compose
 
@@ -63,3 +63,21 @@ static void pressVisual(View child, boolean held, boolean reduced) {
 ```
 
 Do not route an action through an animator end listener. For an exiting page detach live input first. If a snapshot is needed, remove it on completion, cancellation or access loss. Recheck the opening identity before clearing the holder. Test through the Activity, including the first tap after a cancelled dismissal.
+
+## Optional presets
+
+Adapt these examples to the product and system preferences.
+
+| Interaction | Default | What moves |
+| --- | --- | --- |
+| Page and Back | 300 ms in, 240 ms out | Enter from an offset of 24 dp on the end side to zero, alpha 0 to 1. Move the parent 8 dp toward start. Reverse the path on Back. Preserve the parent row and offset. |
+| Predictive Back where supported | Gesture then spring | Reveal the actual previous state under the finger. Cancel restores the current page. Pop once on commit. |
+| Peer tabs | 180 ms | Shift the incoming page 8 dp in tab order. Skip drawing the outgoing tab. Slide the indicator. Keep each stack and position. Reselect to scroll to the top when appropriate. |
+| Thumbnail to viewer, avatar to profile | 300 ms in, 240 ms out | Share bounds and crop, or expand from the tapped bounds. Return to the same item. If the source moved off screen or cannot be measured, fade in place over 160 ms. |
+| Mini player to full player | 300 ms or gesture | Expand artwork and controls together. Collapse along the same path. Keep one player, item and clock. |
+| Sheet | 280 ms up, 200 ms down | Slide from the bottom. Move one measured panel height to zero. Tie scrim alpha 0 to 0.32 to progress. |
+| Menu or dialog | 180 ms in, 150 ms out | Fade and scale from 96% at the menu anchor or dialog center. |
+| Press and selection | 100 ms press, 160 ms change | Tint a row at 8% foreground alpha or scale a compact button to 0.97 on down within one frame. Release to 1. Spring the selected mark and roll the count. Reverse on refusal. |
+| List change | 180 ms | Fade additions and removals. Move stable row keys into place. Never stagger a feed on scroll or refresh. |
+| Loading to content | 160 ms | Crossfade within reserved final bounds. Show ready content immediately. |
+| Scroll bars, fields and sections | Gesture or 180 ms | Track scroll with the toolbar. Expand search or the composer in place. Anchor the tapped line as content grows. |

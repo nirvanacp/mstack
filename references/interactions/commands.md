@@ -10,7 +10,7 @@ Return `revision` from the evidence reader as an unsigned 64-bit integer in deci
 
 ## One gate for website changes
 
-Implement the ordinary changes implied by the feature in the applet. A reading list needs Save and Remove wherever the person sees the same item. A discussion needs a way to submit the comment or reply and see the result in the thread. A local bookmark and a website save are different outcomes. Follow the product's intended scope.
+Implement the ordinary changes implied by the feature in the applet. For example, a reading list can offer Save and Remove from both the list and detail. A discussion needs a way to submit the comment or reply and see the result in the thread. A local bookmark and a website save are different outcomes. Follow the product's intended scope.
 
 ### Build the action
 
@@ -44,7 +44,7 @@ Use a single bulk command only with observed membership and result evidence. Oth
 
 ## Pressing a control
 
-Keep the native screen in place while the adapter locates the item in its browser context. Check the site's list data. A reply can contain rows the site has yet to draw. Use the site's reveal control if needed. If the list excludes the row, open the row's own page at once. Wait for that page to load until a time limit expires. Counting attempts can cut the wait short.
+Keep the native screen in place while the adapter locates the item in its browser context. Check the site's list data. A reply can contain rows the site has yet to draw. Use the site's reveal control if needed. If needed, use a verified route to the item within the original authorization. Wait for that page to load until a time limit expires. Counting attempts can cut the wait short.
 
 An estimated scroll position cannot identify a row. Check the [surrounding row or profile](../website/page-lifecycle.md), including framework state when available. Stop if the control is ambiguous, disabled or obscured.
 
@@ -52,7 +52,7 @@ Use `fill` for ordinary inputs and textareas. Use `type` for a `contenteditable`
 
 Each granted step needs the [account reader](../website/authentication.md) to name the owner immediately before input. Recheck origin, generation and revision. Match the recipient, conversation, edited item and attachments. Return `false` from `guard` for a wrong target. If the guard refuses or the reader names another account, the page returns `PRECONDITION_FAILED`. Moksha never retries that result. The app may receive `ownerChanged` if the account switch ends the action first.
 
-If the site is redrawing a control, let the locator report it missing. When the first granted step fails before any input, Moksha can restart the command under the same submission and deadline. Only `NOT_FOUND`, `TARGET_NOT_FOUND`, `NOT_ACTIONABLE`, `DEADLINE` and `INVALID_STEPS` qualify. Keep command planning free of side effects. Never add an applet retry.
+If the site is redrawing a control, let the locator report it missing. When the first granted step fails before any input, Moksha can restart the command under the same submission and deadline. Keep command planning free of side effects. Never add an applet retry.
 
 Match the exact list entry when a resource occurs twice. A repeated step must recognize a press already made. Return `{ satisfied: true }` only with evidence of the desired state. Compare a later toggle against the last settled value.
 
@@ -67,4 +67,4 @@ Keep one enabled action per command name. Check for collisions before building a
 
 For a command that opens a fresh confirmation dialog, check whether the local page SDK exports `dialogAction`. Construct it before the opener with the document, exact button label and a predicate that verifies the subject in the dialog. Append its `step` after the opener. In the final guard recheck the owner and route and require `accepts(element)`. The helper rejects existing dialogs and ambiguous choices. It does not prove success. Match the provider's result separately.
 
-Serialize the input itself per page. Do not hold the dispatch lock while waiting for independent confirmations. Serialize menu input per page. Wait for the previous popup to close, verify the opener succeeded and stop its reader on every exit. Let independent items settle separately. Look outside the dialog for a popup. A late menu can belong to another row. Match the entry's own site IDs to the intended row, including on confirmation. Stop a removal if a required ID is missing. Never supply it from the row. Exclude suggestions and require an occurrence ID to remove one of two copies. Never recover the target by position after a wait. Keep the panel open until the site answers or the wait expires.
+Avoid overlapping input on the same page. Keep unrelated controls responsive while the runtime schedules commands. Wait for the previous popup to close, verify the opener succeeded and stop its reader on every exit. Track the outcome of each item separately. Look outside the dialog for a popup. A late menu can belong to another row. Match the entry's own site IDs to the intended row, including on confirmation. Stop a removal if a required ID is missing. Never supply it from the row. Exclude suggestions and require an occurrence ID to remove one of two copies. Never recover the target by position after a wait. Keep the panel open until the site answers or the wait expires.

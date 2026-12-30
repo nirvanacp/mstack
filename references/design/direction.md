@@ -24,17 +24,11 @@ Follow the owner's direction. Where the brief leaves room, choose the stronger a
 
 Sketch the first viewport of each core destination in the plan. A short description in reading order is enough if another builder could place the controls without guessing. Include the following decisions.
 
-- **Hierarchy.** What identifies this product? Name the first thing the eye should find, what sits beside or below it, what repeats and what stays visible on scroll. Choose a [pattern](patterns.md) for each task.
+- **Hierarchy.** What identifies this product? Name the first thing the eye should find, what sits beside or below it, what repeats and what stays visible on scroll. Choose a [pattern](journeys.md) for each task.
 - **Composition.** Specify type roles and sizes, spacing, alignment, image shapes and crops, icon family, accent and contrast. Use [representative content](composition.md) to choose dimensions. Show how a long title and absent imagery change the layout. Request the data the design needs and name a useful fallback for missing fields.
 - **Interaction.** Place the primary action within reach. Separate secondary actions from navigation. Specify selection, press feedback, loading, interruption and [Back](navigation.md). Say which position, focus or active item survives the return.
 
 Pick a recurring detail grounded in the content, such as a source line paired with a distinctive headline style or a cover shape repeated in the player. Use a consistent set of [icons and image treatments](composition.md#images-and-icons). Keep familiar actions easy to recognize and label ambiguous ones. Preserve [accessible targets](accessibility.md) even in dense layouts.
-
-For example, a reading feed can lead with publication identity, a two-line headline and a trailing thumbnail. Let the whole story open it. Give Save its own target. In the article, give the space to the text and collapse the toolbar on scroll. Back restores the story in place. A row of equally weighted text links on both screens loses those distinctions.
-
-For a player, the compact strip can show artwork, title and Pause above navigation. Tapping the title expands the same item into artwork, progress, transport and queue. Collapse keeps the position and returns to the same collection. Check [playback and toolkit limits](../interactions/files-and-media.md#website-playback) before promising controls.
-
-Keep durable decisions in the existing brief or [design notes](../../templates/design-system.md). Link to real components as they become available. Use the selected toolkit's controls, layout, accessibility and motion facilities. A toolkit change should preserve the intended experience wherever supported.
 
 ## Website visits
 

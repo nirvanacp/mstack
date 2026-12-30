@@ -36,7 +36,7 @@ Trace stalled placeholders through extraction, proof, publication, document matc
 
 Compare a full load with in-page navigation. Some sites populate a feed or playback queue only on a full load. A site may embed the first rows in the initial document and send no list response. Check the document and subscribe before the first request. If the reader needs a tapped response, try loading a lightweight page on the same site, proving the account and using [openPath](browser-contexts.md#same-document-moves).
 
-Match the response to its own query and resource keys. The current address may describe a different page. Unwrap the payload and distinguish a pending answer from a final one. A cache hit can produce no new response. Keep only [safe rows](../data/freshness.md) for the same verified owner and query. Apply the [field and duplicate rules](../data/ownership.md#decide-before-publishing) before publishing.
+Match the response to its own query and resource keys. The current address may describe a different page. Unwrap the payload and distinguish a pending answer from a final one. A cache hit can produce no new response. Keep only [safe rows](../data/caching.md#freshness) for the same verified owner and query. Apply the [field and duplicate rules](../data/ownership.md#decide-before-publishing) before publishing.
 
 Look for an ID in a secondary link such as the list of reactions. Keep IDs as strings. They can contain letters or exceed JavaScript's safe integer range. Converting a rounded number to text cannot recover the ID.
 

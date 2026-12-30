@@ -1,6 +1,6 @@
 # Screen states
 
-Match the launch background to the first frame in both themes. Use one loading layout with neutral shapes or fixed words until content draws. Reserve space for late sections or add them below visible rows. Keep the pressed row still. Do not displace or remove visible rows when late sections arrive. Count only displayed members for a visible-row summary. Keep public navigation, sign-in and [Moksha Settings](../foundations/moksha-settings.md) reachable while account proof is pending or absent. Hide private content and block account actions until proof returns.
+Match the launch background to the first frame in each supported theme. Use one loading layout with neutral shapes or fixed words until content draws. Reserve space for late sections or add them below visible rows. Keep the pressed row still. Do not displace or remove visible rows when late sections arrive. Count only displayed members for a visible-row summary. Keep public navigation, sign-in and [Moksha Settings](../foundations/moksha-settings.md) reachable while account proof is pending or absent. Hide private content and block account actions until proof returns.
 
 During refresh keep only content still permitted under current proof. Let harmless local controls respond immediately. Show unavailable actions as disabled. Keep preference controls inactive until their real values are known under proof. Never save placeholder values. Display empty guidance only after a [confirmed empty result](../website/extraction.md#missing-rows).
 

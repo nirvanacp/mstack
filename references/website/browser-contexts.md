@@ -12,7 +12,7 @@ Use `openPath` on a mounted single-page site with an account reader. For Back na
 
 A running action finishes first. Only the latest waiting visit survives. A newer visit, cancellation, document replacement or a move away ends the earlier visit. Cancellation cannot undo a move already made.
 
-True means the account was proved at the address reached. The runtime retries proof for about three seconds while the site settles. A rewrite from `/items/` to `/items/42` counts when the browser identifies the same history entry requested as `/items/`. This exception requires a non-root prefix ending in a slash. The page agent remembers up to 64 history entries for this check. Verify the actual item.
+True indicates proof at the address reached. Verify the actual destination and item after redirects.
 
 False can mean the site moved without proof. Use `loadPath` only if the destination is still wanted.
 
@@ -26,4 +26,4 @@ Pass `SiteOptions(desktop = DesktopPage())` in Kotlin or `new SiteOptions(false,
 
 Only lazy contexts accept `unmount(context)`. It returns false while the site or a link is opening, in front, closing or showing a failure notice. A running action or a visible page in `PICTURE` or `TOUCH` also prevents unmounting. A crashed page can still be covered and unmounted.
 
-Dismiss the visit or notice, wait for any action to finish and [cover the page](../interactions/files-and-media.md#page-controls) before unmounting. The profile and receipts survive. Verify again after remounting.
+Dismiss the visit or notice, wait for any action to finish and [cover the page](../interactions/website-playback.md#page-controls) before unmounting. The profile and receipts survive. Verify again after remounting.

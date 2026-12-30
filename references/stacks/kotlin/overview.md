@@ -18,10 +18,6 @@ The starter bookmark illustrates the calls. Add durable recovery before adapting
 
 For [saved work](../../data/persistence.md#drafts-and-edits), read `session.get(collection, key, decoder)` and pass the expected revision to `session.put(collection, key, value, expected, codec)`. Keep read failure separate from an absent document. For [files](../../interactions/files-and-media.md#get-grants) use `session.pickFiles(types, multiple)`, `session.preview(file, width, height)` and `session.release(file)`. Release only after the last consumer finishes.
 
-## Window callbacks
-
-Qualify Activity helpers when an extension receiver has a similar action, especially Back. Check the installed Activity as well as isolated components. Handle ordinary child failures outside the failing coroutine scope and propagate cancellation. Exercise failure and a fresh opening.
-
 ## Mount and session recovery
 
 Attach the first `ComposeView` before opening the session. Use `DisposeOnViewTreeLifecycleDestroyed` to preserve state through mount. Detach the view before passing it to `mount` with an empty container. Once the [opaque foreground](../../quality/performance.md#paint-each-pixel-once) fills the window, remove the window background. Restore it if mounting fails or the session ends.
@@ -42,7 +38,7 @@ For a `WebsiteSheet` use `session.showWebsite(context, sheet)` or `session.openL
 
 ## Page controls
 
-Use the [placement and playback rules](../../interactions/files-and-media.md#page-controls). For WebView autoplay pass `SiteOptions(autoplay = true)` to `mount`. Call the suspending functions `session.place(context, place)` and `session.control(context, name, arguments, codec, decoder)`. Encode the arguments as a JSON object.
+Use the [placement and playback rules](../../interactions/website-playback.md#page-controls). For WebView autoplay pass `SiteOptions(autoplay = true)` to `mount`. Call the suspending functions `session.place(context, place)` and `session.control(context, name, arguments, codec, decoder)`. Encode the arguments as a JSON object.
 
 Check proof and background playback permission. Stop recording and any foreground-only playback in the activity's `onStop`. A paused composition may never run the effect that would stop them.
 

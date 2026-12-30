@@ -18,5 +18,5 @@ A redacted timeline, supported diagnosis and unverified alternatives.
 ## Consult as needed
 
 - [debugging](../../references/quality/debugging.md)
-- [privacy](../../references/quality/privacy.md)
+- [privacy](../../references/foundations/safety.md#privacy-checks)
 - [fixtures](../../references/quality/fixtures.md)

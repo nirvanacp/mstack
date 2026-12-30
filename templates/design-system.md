@@ -16,11 +16,11 @@ List text roles, scalable sizes, line heights, foreground and background pairs, 
 
 ## Components and states
 
-Link components to the [state and motion tables](feature-spec.md). Include pressed, focused, disabled, pending, interrupted and restored variants.
+Link components to the [feature brief](feature-spec.md). Include pressed, focused, disabled, pending, interrupted and restored variants.
 
 ## Focus, motion and large text
 
-Name the shared [motion presets](../references/design/motion.md), overrides and reduced motion behavior. Where does focus return? Give the render command and synthetic states for the [screen sizes](../references/design/journeys.md#build-the-kit-first).
+How does [motion](../references/design/motion.md) help, including when reduced? Where does focus return? Which sizes and content best exercise the layout?
 
 ## Reference screens
 

@@ -7,8 +7,8 @@ description: Fix Back, return position, deep links or website transitions.
 
 Follow the owner's instructions and [safety rules](../../references/foundations/safety.md).
 
-1. Replay a list to detail to Back journey. Determine whether the applet, a platform overlay or the site currently owns the transition. Capture the row key and offset before leaving.
-2. Apply the [navigation rules](../../references/design/navigation.md) and [motion defaults](../../references/design/motion.md). Restore only after the matching data arrives. Cancel superseded transitions and handle a vanished item. For site visits observe dismissal before resuming private work.
+1. Trace the affected journey, such as opening a detail and returning to its list. Determine whether the applet, a platform overlay or the site currently owns the transition. Capture the row key and offset before leaving.
+2. Apply the [navigation rules](../../references/design/navigation.md) and [motion principles](../../references/design/motion.md). Restore only after the matching data arrives. Cancel superseded transitions and handle a vanished item. For site visits observe dismissal before resuming private work.
 3. For implementation changes run the [applicable checks](../../references/quality/verification.md) and report anything unverified.
 
 ## Expected result

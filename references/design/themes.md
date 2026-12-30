@@ -1,6 +1,6 @@
 # Applet themes
 
-Use the [theme selection procedure](../../skills/mstack-theme/SKILL.md) first. These are authoring defaults. The applet supplies the resources and components. Keep one screen implementation and resolve its colors, type and shapes by role at the root. Keep browser content, permission prompts and the [Moksha Settings panel](accessibility.md#in-app-menu) under their respective owners.
+These are optional starting points. Follow the applet’s identity and user preferences. The applet supplies the resources and components. Keep one screen implementation and resolve its colors, type and shapes by role at the root. Keep browser content, permission prompts and the [Moksha Settings panel](accessibility.md#in-app-menu) under their respective owners.
 
 ## Moksha theme
 
