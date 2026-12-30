@@ -16,9 +16,9 @@ For a PDF download the runtime offers "Open file in browser". Page options show 
 
 ## Site visits
 
-Name the destination only when exact parameters and the page's own item agree. If the site drops the target, explain how to find it. Update instructions as steps finish. Check original pages for clipped text on narrow displays.
+Name the destination only when exact parameters and the page's own item agree. If the site drops the target, explain how to find it. Update instructions as steps finish. Check original pages for clipped text on narrow displays, especially static pages without a mobile viewport. Use a mobile layout for sign-in. Treat a page as clean only after the expected document finishes and the relevant fields are positively absent or unchanged. An inconclusive check cannot justify discarding work.
 
-For a visit that can send a receipt require explicit intent for that opening. Recheck it on retries, fallback and reconnect. Revoke it on close, background or expiry.
+For a visit that can send a receipt require explicit intent for that opening. Recheck it on retries, fallback and reconnect. Bind it to the owner, destination and visit. Revoke it on close, background or expiry. Never carry permission to an outside destination into a second opening.
 
 For automatic return from the site, `until` matches the exact root-relative path including its query. In WebView a gesture can open one popup at a time. Back can dismiss a sign-in popup while the site stays open. Await hide or site visibility false. Verify identity on a neutral page before requesting the previous private route. Restore it only for the same verified owner. A request for a conversation can send a receipt even before it appears.
 

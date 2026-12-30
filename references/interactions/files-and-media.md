@@ -6,9 +6,9 @@ Check [browser support](../foundations/moksha-settings.md#check-both-engines) be
 
 ## Get grants
 
-Launch the picker from current user input. Bind the result to its owner, recipient and options across recreation. Cancel if any are lost. Stage removable attachments locally with the recipient visible. Only Send authorizes transfer. Keep the source until confirmation or discard.
+Launch the picker from current user input. Bind the result to its owner, recipient and options across recreation. Include export scope, whether to include notes and a request ID. Cancel if any are lost. Never widen the selection after recreation. Stage removable attachments locally with the recipient visible. Only Send authorizes transfer. Keep the source until confirmation or discard.
 
-For sharing, prepare a unique immutable private copy off the main thread. Recheck owner, selection and destination before giving temporary read access. Cancel private exports on screen or proof loss. Clean up temporary copies on every exit after grants end and verify removal. Only explicit Save writes to the gallery. Keep speech on device unless the person approves a network voice.
+For sharing, prepare a unique immutable private copy off the main thread. Recheck owner, selection and destination before giving temporary read access. Cancel private exports on screen or proof loss. Put cleanup in a finally path. If a grant is still active, arrange cleanup after it ends. Verify removal and never reuse the name because a previous reader could see the next file. Only explicit Save writes to the gallery. Keep speech on device unless the person approves a network voice.
 
 Recheck the context and owner on return. The picker filter cannot guarantee type or size. Each grant supplies a handle and expiry. Keep handles local. Never persist device paths or content URIs.
 
@@ -63,9 +63,33 @@ Treat signed addresses as secrets. Validate the observed origin, path and parame
 
 Bind notification controls and queued work to their original item and owner. Update controls when the queue changes. Count pause time across sleep. Preserve the timer and expanded state on authorized advance. Reordering must never replay or truncate tracks. Stop before any next item that leaves a receipt. Cover private video frames and small windows on proof loss.
 
+### Player transitions
+
+Keep one current attempt and one output owner. Treat a queued occurrence as distinct from its media ID. Record the owner on insertion, before a player binds. Use a monotonically increasing interruption counter. Invalidate the current attempt before invoking code that may synchronously replace it. Check again when the call returns before writing controls or scheduling work.
+
+| Event | State and effect | Device check |
+| --- | --- | --- |
+| Play or explicit Skip | Capture the direction at press. Start one attempt after consent. A second blocked press explains what is pending. | Deny mobile data. Verify the original tab, queue, position and player. Repeat after losing window focus. |
+| Permission or preparation ends | Require the actual result, current attempt, item, proof and visible destination. Never infer permission from regained focus. | Leave for Home during lookup. Return and wait past the deadline. Only a new press may start. |
+| Local output starts | Verify advancing position for the selected occurrence. Keep checking identity through silence. | Try a quiet opening and a stalled start. The latter leaves Preparing with a specific remedy. |
+| Pause, remote Stop or sleep expiry | Cut output first. Invalidate pending lookups, skips, retries, additions and alternative players. Settle the bar even after a failed stop. | Send Stop before binding and again during fallback. An old notification cannot affect a replacement. |
+| Replace or advance | Retire the old player alone. Preserve the queue cursor, expanded state and absolute sleep deadline. | Reorder played entries, insert a duplicate and remove a preceding row. Listen through the actual ending and check the next title and notification. |
+| End queue or end account | Ending the queue retires pending advance and the timer. Ending the account also clears private controls, jobs and media. | Switch during a callback and try the old notification. Check paused time after device sleep. |
+| Ad, system prompt or manual site control | End automation, including retries. Discard one-use approval on failure, success, departure or switch. | Return without a decision. Require a new explicit start. |
+
+Only advance within the authorized sequence. Stop at an author's boundary before a story or chat that leaves a receipt, even if intervening items are missing. Never skip ahead on a timer. Count down only while the foreground shows Cancel. Keep a bounded trial's item, time and start count fixed even if output is enabled. On timeout, refusal or forced stop settle to paused, stopped or an actionable error.
+
+Check the actual idle and active layouts before requiring a device label. If an idle page has none, use supported independent local evidence or leave the action disabled. Never press a remote toggle to discover the state. For each window that may cover Stop, including a calendar, voice picker, settings or link, use the same cutoff and confirmation path.
+
+### Download scheduling and addresses
+
+Reserve the next free slot for the oldest small visible request when large transfers occupy the queue. Pin every buffered part between the read position and the read-ahead boundary. Bound repeated fetches per part and fail with Retry on exhaustion. Run a deliberately slow reader repeatedly and report completions over attempts.
+
+For authorized public samples from several publishers, observe the actual redirect with a one-byte range read where supported. Compare scheme, host, path structure, query names and lifetime. Check whether an independently public unsigned source works without optional parameters. Never alter or replay signed links. Retain only the sanitized shapes. Reject unexpected fields or destinations and resolve a fresh address on expiry.
+
 ## Website playback
 
-Apply the [sound policy](#sound-policy) to the site player. Keep browsing muted. If safety requires silence before loading and the runtime cannot guarantee it, leave that path disabled.
+Apply the [sound policy](#sound-policy) to the site player. Keep browsing muted. Where pre-load silence is required, verify it before the first load. A post-mount call cannot undo sound already emitted. If safety requires silence before loading and the runtime cannot guarantee it, leave that path disabled.
 
 Before unmuting verify the chosen item advances while muted and silence every other element in that context. Refuse ambiguous playback. Recheck after unmuting. A quiet opening can advance normally. If unmuting pauses playback, offer Play again. Never restart automatically. Announce the end of a live event only to viewers who saw it live or waiting. Treat a replay as ordinary video. Check transitions for clipped endings and hold an allowed cover until the first video frame.
 
