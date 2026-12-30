@@ -7,3 +7,20 @@ When classification is uncertain keep data in memory and gate visibility on curr
 Apply one visibility rule to every reader, preview, save, export and playback path. Require positive public evidence or matching verified owners. Two missing IDs never match. Keep only proven public fields offline. Personalized order, recent choices, play history and titles derived from private text stay private.
 
 Strip viewer facts on arrival without proof. Read again after verification. Never attach an owner retroactively. Key people by stable ID. Clear old audience, access and selection facts on incomplete updates or identity change. Keep unknown controls disabled and sensitive content covered. Replace membership on a successful empty result, even when there is no first row to compare.
+
+## Decide before publishing
+
+Route every source through the same projection, including previews, separate fetches, notifications and shortcuts to the latest item. Classify fields before caching or deriving labels. A public article in a personalized list does not make that list public.
+
+| Evidence now | Render and retain | Actions |
+| --- | --- | --- |
+| Proven public item and public ordering | Allowlisted text, public title with provenance, artwork and stable key | Offer public reading. Strip personal marks until a new verified read. |
+| Matching current owner in the source context | Owner-scoped rows, last tab, history and positions | Recheck access and proof when acting, including removal of a local recording. |
+| Missing, different or expired owner | Neutral shell, public fields only. Use generic shapes for the rest. | Cancel private requests before they leave. Hide notices, suggestions, quotes and Undo. |
+| Conflicting identity, audience or content warning | Keep restricted media covered and display no inferred status | Disable dependent controls until a coherent read. |
+
+Store names and pictures with their verified subject and owner. A placeholder never satisfies a lookup. Refresh on switch. Never infer a public title from a body excerpt. Treat legacy titles without provenance as private. Bind selection and pending quotes to the originating visit and owner. Drop them on cancellation or switch.
+
+Keep a single relationship and access record per subject ID inside each owner scope. Rows and saved pages reference the ID. Viewers, sheets and transparent children inherit the parent's restrictions and consult the live record too. On a new denial clear images and stop playback immediately, including a paused frame or small window.
+
+Group copies before publishing an answer. A placeholder inside an identified entry participates even without its own ID. Any denial wins. A missing or conflicting permission leaves access unknown. Test both input orders. For display only, retain a better name, picture or count across omissions within the same subject, owner and document. Apply explicit empty values and zero. Never carry forward omitted block, mute, follow, privacy or safety flags.

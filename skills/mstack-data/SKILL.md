@@ -7,7 +7,7 @@ description: Design feeds, local state, pagination or cache behavior.
 
 Follow the owner's instructions and [safety rules](../../references/foundations/safety.md).
 
-1. For saved work check [launch and upgrades](../../references/data/persistence.md). Classify each field by source, visibility and lifetime. Choose the smallest live projection. Keep local edits independent of observed rows.
+1. For saved work check [launch and upgrades](../../references/data/persistence.md). Classify each field by source, visibility and lifetime. Apply [ownership](../../references/data/ownership.md) before choosing the smallest live projection. Keep local edits independent of observed rows.
 2. Set a bounded observation window. Decide whether a preview is safe and what invalidates it. Exercise a delayed refresh, an overlapping page and an account switch.
 3. For implementation changes run the [applicable checks](../../references/quality/verification.md) and report anything unverified.
 
