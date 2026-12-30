@@ -27,6 +27,7 @@ For a single task open one skill below. For a larger request choose one workflow
 | Protect saved work or add local storage logic | [Persistence](references/data/persistence.md) or [servelet](skills/mstack-servelet/SKILL.md) |
 | Unknown failure or latency | [Debug](skills/mstack-debug/SKILL.md) or [performance](skills/mstack-performance/SKILL.md) |
 | Inspect changes or exercise a journey | [Review](skills/mstack-review/SKILL.md) or [verify](skills/mstack-verify/SKILL.md) |
+| "Feature inventory", feature coverage or a milestone breakdown by completion status | [Compare designs and code, then filter screens and journeys](skills/mstack-feature-inventory/SKILL.md) |
 | Applet layout, feature tracking or independent builds | [Project structure](references/foundations/project-structure.md) or [repository workflow](references/foundations/repository.md) |
 | Write or review an applet commit | [Commit](skills/mstack-commit/SKILL.md) |
 | Change SDK or prepare builds | [Upgrade](skills/mstack-upgrade/SKILL.md) or [distribute](skills/mstack-distribute/SKILL.md) |

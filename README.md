@@ -24,6 +24,8 @@ See [Codex](integrations/codex.md), [Claude Code](integrations/claude-code.md), 
 
 ## Choose a task
 
+Ask for a [feature inventory](skills/mstack-feature-inventory/SKILL.md) to compare a milestone with the current applet. For example, "Feature inventory for Reader and Player. Use the design folder I attached. Show screens and journeys by status." You can also name a folder outside the checkout or supply individual flow documents and images. For an agent without skill discovery, start with "Follow mstack/skills/mstack-feature-inventory/SKILL.md".
+
 For a new applet follow the [complete workflow](workflows/new-applet.md). The [feature tables](templates/feature-spec.md) connect the design and site observations to the [motion defaults](references/design/motion.md) and acceptance checks.
 
 [Start](START.md) lists all specialist skills. Ask the agent to [route a request](skills/mstack/SKILL.md) or point directly to a skill. For example, "Follow mstack/skills/mstack-action/SKILL.md and check what happens if a reply is lost after posting."

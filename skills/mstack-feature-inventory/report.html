@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature inventory</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; color: var(--foreground, inherit); font: 14px/1.45 var(--font-sans, system-ui); color-scheme: light dark; overflow-wrap: anywhere }
+  main { max-width: 960px; margin: auto }
+  h1 { font-size: 18px; margin: 0 }
+  p, footer { margin: 6px 0; font-size: 13px }
+  small, .meta, footer { font-size: 12px; color: var(--muted-foreground, inherit) }
+  button, select, input { font: inherit; color: inherit; background: transparent; padding: 8px; min-width: 0; border: 1px solid var(--border, #8887); border-radius: 9px }
+  option { color: CanvasText; background: Canvas }
+  button, select, summary { cursor: pointer }
+  button:hover, button[aria-pressed=true] { background: var(--secondary, #8882) }
+  button[aria-pressed=true] { font-weight: 600; border-color: currentColor }
+  button:disabled { opacity: .5; cursor: default }
+  nav, .controls, .label { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0 }
+  nav, .label { justify-content: space-between }
+  nav { font-size: 13px }
+  .controls > * { flex: 1 }
+  input[type=search] { flex: 2; min-width: 150px }
+  #reset { flex: none }
+  .bar { display: flex; height: 9px; gap: 2px; border-radius: 4px; overflow: hidden }
+  #statuses { display: grid; grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); gap: 6px; margin: 12px 0 }
+  #statuses button { text-align: left; font-size: 12px }
+  #statuses b { display: block; font-size: 20px }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px }
+  #list { max-height: 510px; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable }
+  article { padding: 10px 0; border-top: 1px solid var(--border, #8886) }
+  .entry { display: grid; grid-template-columns: minmax(110px,30%) 1fr; gap: 12px; margin: 4px 0 }
+  details { font-size: 12px }
+  summary { width: fit-content; font-weight: 500 }
+  @media(max-width: 530px) {
+    .entry { display: block }
+    .entry strong { display: block }
+    input[type=search] { flex-basis: 100% }
+    #statuses { grid-template-columns: 1fr 1fr }
+  }
+</style>
+<body>
+<main>
+  <h1 id="heading"></h1>
+  <p id="scope"></p>
+  <div class="controls" id="modes" role="group" aria-label="Inventory type"></div>
+  <div id="bars"></div>
+  <div class="controls">
+    <select id="app" aria-label="Applet"></select>
+    <select id="area" aria-label="Feature area"></select>
+    <input id="search" type="search" placeholder="Search features or IDs" aria-label="Search inventory">
+    <button id="reset">Reset</button>
+  </div>
+  <div id="statuses" role="group" aria-label="Status"></div>
+  <small id="hint">Select a status to filter. Select it again to clear. Expand Evidence for the design and code behind a rating.</small>
+  <nav aria-label="Pages">
+    <span id="count" aria-live="polite"></span>
+    <div>
+      <button id="all">Show all</button>
+      <button id="prev">Previous</button>
+      <button id="next">Next</button>
+    </div>
+  </nav>
+  <section id="list" tabindex="0" aria-label="Matching entries"></section>
+  <footer id="sources"></footer>
+</main>
+<script type="application/json" id="inventory">INVENTORY_DATA</script>
+<script>
+const byId = id => document.getElementById(id);
+const { report, statuses, kinds } = JSON.parse(byId('inventory').textContent);
+const groups = [...statuses, null];
+const colors = ['#1b9b78', '#d89729', '#5189cd', '#bd6378', '#92969f'];
+const app = byId('app'), area = byId('area'), search = byId('search'), list = byId('list');
+const modes = kinds.filter(k => report.apps.some(a => a[k]));
+let kind = modes[0], status, page = 0, showAll = false;
+const size = 25;
+
+function add(parent, tag, text = '') {
+  const child = document.createElement(tag);
+  child.textContent = text;
+  parent.append(child);
+  return child;
+}
+
+function dot(parent, index) {
+  const mark = add(parent, 'span');
+  mark.className = 'dot';
+  mark.style.background = colors[index];
+}
+
+function choose(select, label, values) {
+  select.replaceChildren(new Option(label, ''));
+  for (const value of new Set(values)) select.add(new Option(value, value));
+}
+
+function items() {
+  return report.apps.flatMap(a => (a[kind]?.items ?? []).map(item => ({ ...item, app: a.name })));
+}
+
+function pickApp() {
+  const rows = items().filter(row => !app.value || row.app === app.value);
+  choose(area, 'All areas', rows.map(row => row.area));
+  render();
+}
+
+function pickKind(next) {
+  kind = next;
+  status = undefined;
+  const selected = app.value;
+  const names = report.apps.filter(a => a[kind]).map(a => a.name);
+  choose(app, 'All applets', names);
+  if (names.includes(selected)) app.value = selected;
+  for (const button of byId('modes').children) {
+    button.setAttribute('aria-pressed', button.value === kind);
+  }
+  pickApp();
+}
+
+function drawBars(rows) {
+  const bars = byId('bars');
+  bars.replaceChildren();
+  for (const a of report.apps) {
+    if (!a[kind] || (app.value && app.value !== a.name)) continue;
+    const subset = rows.filter(row => row.app === a.name);
+    const label = add(bars, 'div');
+    label.className = 'label';
+    add(label, 'strong', a.name);
+    add(label, 'small', subset.length + ' / ' + a[kind].items.length + ' ' + kind);
+    const bar = add(bars, 'div');
+    bar.className = 'bar';
+    const counts = [];
+    groups.forEach((s, i) => {
+      const count = subset.filter(row => row.status === s).length;
+      if (!count) return;
+      const segment = add(bar, 'span');
+      segment.style.flex = count;
+      segment.style.background = colors[i];
+      segment.style.opacity = status === undefined || status === s ? 1 : .25;
+      segment.title = (s ?? 'Unassessed') + ' · ' + count;
+      counts.push(segment.title);
+    });
+    add(bars, 'small', counts.join('   /   '));
+  }
+}
+
+function drawRow(row) {
+  const article = add(list, 'article');
+  const meta = add(article, 'div');
+  meta.className = 'meta';
+  dot(meta, groups.indexOf(row.status));
+  const rating = (row.status ?? 'Unassessed') + (row.estimated ? ' (estimated)' : '');
+  meta.append([rating, row.app, row.area, row.id].join(' · '));
+  const line = add(article, 'div');
+  line.className = 'entry';
+  add(line, 'strong', row.name);
+  add(line, 'span', row.description);
+  const evidence = add(article, 'details');
+  add(evidence, 'summary', 'Evidence');
+  add(evidence, 'div', row.evidence);
+}
+
+function render(resetPage = true) {
+  if (resetPage) page = 0;
+  const terms = search.value.toLowerCase().trim().split(/\s+/);
+  const base = items().filter(row => {
+    if (app.value && row.app !== app.value || area.value && row.area !== area.value) return false;
+    const text = [row.app, row.id, row.area, row.name, row.description, row.evidence].join(' ').toLowerCase();
+    return terms.every(term => text.includes(term));
+  });
+  drawBars(base);
+  const matches = [];
+  groups.forEach((s, i) => {
+    const rows = base.filter(row => row.status === s);
+    const button = byId('statuses').children[i];
+    button.hidden = s === null && !rows.length && status !== null;
+    button.setAttribute('aria-pressed', status === s);
+    button.lastChild.textContent = rows.length;
+    if (status === undefined || status === s) matches.push(...rows);
+  });
+  const start = showAll ? 0 : page * size;
+  const visible = showAll ? matches : matches.slice(start, start + size);
+  byId('count').textContent = matches.length
+    ? (start + 1) + '–' + (start + visible.length) + ' of ' + matches.length
+    : 'No matching entries';
+  byId('all').textContent = showAll ? 'Paginate' : 'Show all';
+  byId('prev').disabled = showAll || page === 0;
+  byId('next').disabled = showAll || start + size >= matches.length;
+  list.replaceChildren();
+  visible.forEach(drawRow);
+  list.scrollTop = 0;
+}
+
+byId('heading').textContent = document.title = report.milestone;
+byId('scope').textContent = report.scope;
+byId('sources').textContent = report.apps.map(a => a.name + ' · ' + a.revision).join(' / ');
+for (const k of modes) {
+  const count = report.apps.reduce((n, a) => n + (a[k]?.items.length ?? 0), 0);
+  const button = add(byId('modes'), 'button', (k === 'screens' ? 'Screens' : 'Journeys') + ' · ' + count);
+  button.value = k;
+  button.onclick = () => pickKind(k);
+}
+groups.forEach((s, i) => {
+  const button = add(byId('statuses'), 'button');
+  dot(button, i);
+  button.append(s ?? 'Unassessed');
+  add(button, 'b');
+  button.onclick = () => {
+    status = status === s ? undefined : s;
+    render();
+  };
+});
+app.onchange = pickApp;
+area.onchange = search.oninput = () => render();
+byId('reset').onclick = () => {
+  app.value = search.value = '';
+  status = undefined;
+  showAll = false;
+  pickApp();
+};
+byId('prev').onclick = () => { page--; render(false); };
+byId('next').onclick = () => { page++; render(false); };
+byId('all').onclick = () => { showAll = !showAll; render(); };
+pickKind(kind);
+</script>
+</body>
+</html>
