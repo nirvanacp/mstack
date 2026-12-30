@@ -38,11 +38,16 @@
     input[type=search] { flex-basis: 100% }
     #statuses { grid-template-columns: 1fr 1fr }
   }
+  #overview { overflow-x: auto }
+  #overview table { width: 100%; border-collapse: collapse; margin-bottom: 14px }
+  #overview th, #overview td { text-align: left; vertical-align: top; padding: 7px 6px; border-bottom: 1px solid var(--border, #aaa); min-width: 95px }
+  #overview caption { text-align: left; font-weight: 600; margin-bottom: 6px }
 </style>
 <body>
 <main>
   <h1 id="heading"></h1>
   <p id="scope"></p>
+  <div id="overview"></div>
   <div class="controls" id="modes" role="group" aria-label="Inventory type"></div>
   <div id="bars"></div>
   <div class="controls">
@@ -190,6 +195,18 @@ function render(resetPage = true) {
   list.scrollTop = 0;
 }
 
+if (report.interactions?.length) {
+  const table = add(byId('overview'), 'table');
+  add(table, 'caption', 'Major interactive features');
+  const header = add(add(table, 'thead'), 'tr');
+  for (const title of ['Feature', ...report.apps.map(app => app.name)]) add(header, 'th', title).scope = 'col';
+  const body = add(table, 'tbody');
+  for (const { feature, cells } of report.interactions) {
+    const row = add(body, 'tr');
+    add(row, 'th', feature).scope = 'row';
+    for (const cell of cells) add(row, 'td', cell);
+  }
+}
 byId('heading').textContent = document.title = report.milestone;
 byId('scope').textContent = report.scope;
 byId('sources').textContent = report.apps.map(a => a.name + ' · ' + a.revision).join(' / ');

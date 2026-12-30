@@ -48,9 +48,27 @@ for (const app of report.apps) {
   }
 }
 
+const features = new Set();
+if (report.interactions !== undefined) {
+  check(Array.isArray(report.interactions), 'Expected an interactions array');
+  for (const row of report.interactions) {
+    fields(row, ['feature'], 'interaction');
+    check(!features.has(row.feature), 'Duplicate interaction ' + row.feature);
+    features.add(row.feature);
+    check(Array.isArray(row.cells) && row.cells.length === report.apps.length, 'One label per applet for ' + row.feature);
+    fields(row.cells, [...row.cells.keys()], row.feature);
+  }
+}
+
 function markdown() {
   const escape = text => text.replace(/[\\|`*_[\]<>#~]/g, '\\$&');
   const lines = ['# ' + escape(report.milestone), '', escape(report.scope)];
+  if (features.size) {
+    const tableRow = cells => '| ' + cells.map(escape).join(' | ') + ' |';
+    lines.push('', '## Major interactive features', '', tableRow(['Feature', ...names]),
+      tableRow(Array(names.size + 1).fill('---')));
+    for (const row of report.interactions) lines.push(tableRow([row.feature, ...row.cells]));
+  }
   for (const kind of kinds) {
     const apps = report.apps.filter(app => app[kind]);
     if (!apps.length) continue;

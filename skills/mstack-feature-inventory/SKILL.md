@@ -41,6 +41,10 @@ Write for someone who has never seen the design. Every description must make sen
 
 For example, an entry called **Play next** could say "Choose a video from its menu to put it first in the queue. The current video keeps playing. When it ends, your choice plays before the other queued videos."
 
+## Major interactive features
+
+Include a high-level comparison in chat and the report before the detailed inventory. Use a table with Feature first and one column per applet. Put everyday tasks first. Split opposite actions such as Like and Unlike when their evidence differs. Include the most important remaining handoffs and blockers. Use short cells with a dot and readable label. Distinguish 🟢 Verified on a device, 🔵 Implemented or partial with a specific limit, 🟠 Handoff, 🔴 Blocked, and — for not applicable. Use Unverified when evidence is missing. A successful build alone cannot earn Verified. Include the tested scope, such as Watch later only. This overview does not change the screen or journey totals.
+
 ## Deliver the inventory
 
 1. Prepare the [renderer input](format.md). Reconcile each source count against unique rows, explain discrepancies and identify omitted sources. Do not sum journeys and screens into a completion percentage.

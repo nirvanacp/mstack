@@ -2,6 +2,8 @@
 
 The agent reads the designs and code. The renderer checks the resulting inventory and builds the view without fetching anything. It uses Node's built-in modules. Keep the renderer and its [HTML template](report.html) together.
 
+For a new report include a top-level `interactions` array. Each row has a unique feature and one short label per app in the same order as `apps`. For example, `{"feature":"Save","cells":["🟢 Verified","🔵 Implemented"]}` compares two apps. These labels describe evidence separately from the inventory counts. Older reports without this array still render.
+
 Use one JSON document per milestone. Write the [reader's explanation](SKILL.md#explain-each-feature-to-the-reader) in `description` and keep the supporting facts and checks in `evidence`. The description can contain several sentences in one plain text field. Here is a synthetic example.
 
 ```json
