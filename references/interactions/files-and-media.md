@@ -6,7 +6,7 @@ Check [browser support](../foundations/moksha-settings.md#check-both-engines) be
 
 ## Get grants
 
-Launch the picker from current user input. Bind the result to its owner, recipient and options across recreation. Include export scope, whether to include notes and a request ID. Cancel if any are lost. Never widen the selection after recreation. Stage removable attachments locally with the recipient visible. Only Send authorizes transfer. Keep the source until confirmation or discard.
+Launch the picker from current user input. Bind the result to its owner, recipient and options across recreation. Include export scope, whether to include notes and a request ID. Cancel if any are lost. Never widen the selection after recreation. Stage removable attachments locally with the recipient visible. Only Send authorizes transfer. Treat camera results the same way. Keep the source until confirmation or discard.
 
 For sharing, prepare a unique immutable private copy off the main thread. Recheck owner, selection and destination before giving temporary read access. Cancel private exports on screen or proof loss. Put cleanup in a finally path. If a grant is still active, arrange cleanup after it ends. Verify removal and never reuse the name because a previous reader could see the next file. Only explicit Save writes to the gallery. Keep speech on device unless the person approves a network voice.
 
@@ -47,17 +47,17 @@ Plan foreground, background and picture-in-picture behavior before building the 
 
 Give one player state machine sole authority to unmute. List each explicit start gesture, including any playback tab. Browsing grants none. Refuse starts during page motion. Keep trial limits independent of the sound switch.
 
-Show pressed feedback within one frame of Play, then Preparing with Cancel. Only a live press of Play or another explicit playback control can authorize sound. Resolve any required consent before changing the queue or player. Cancellation leaves both intact. Give that attempt one generation, owner, queue occurrence, player and monotonic deadline to first playback. Bind it to the visible item and current interruption count. Check remembered consent only after the owner and destination settle. Share the remaining time across permission, lookup, preparation and fallback. Check all of them before each start, after callbacks and when timers fire. On refusal or expiry explain why and offer an in-place remedy and fresh Play.
+Show pressed feedback within one frame of Play, then Preparing with Cancel. Only a live press of Play or another explicit playback control can authorize sound. Resolve any required consent before changing the queue or player. Cancellation leaves both intact. Give that attempt one generation, owner, queue occurrence, player and monotonic deadline to first playback. Bind it to the visible item and current interruption count. Check remembered consent only after the owner and destination settle. Share the remaining time across permission, lookup, preparation and fallback. Require both the app and its intended page in front for a foreground start. Check all of them before each start, after callbacks and when timers fire. On refusal or expiry explain why and offer an in-place remedy and fresh Play.
 
 Pause, remote Stop, unplug, sleep expiry, owner loss, drag to another item or transfer to site controls cancel pending starts even before a player exists. Stop output immediately on Pause, Stop, unplug, expiry or owner loss. End retries and clear Preparing. Pause countdowns whenever Cancel leaves view.
 
 Cut output before querying state or queuing cleanup. For foreground playback do this on navigation, cover, focus loss or background, before the exit animation. Cancel pending starts and forget audible state on interruption. Require confirmed silence before opening any window over Stop, including settings and sharing. Start one deadline at the first loss of control. Later navigation cannot extend it. Never change device volume or mute. Close the applet's player if necessary and report unresolved output.
 
-Keep Stop reachable even without metadata. Close stops sound. Minimize keeps Stop visible. A deliberate Pause then Play on the same uninterrupted item may retain the chosen sound setting. A timer, idle reading, restored focus or return to the app never grants permission. Only a fresh press can restart stopped sound.
+Keep Stop reachable even without metadata. Close stops sound. Minimize keeps Stop visible. Start a different item or a new attempt after interruption muted until its own start is verified. A deliberate Pause then Play on the same uninterrupted item may retain the chosen sound setting. A timer, idle reading, restored focus or return to the app never grants permission. Only a fresh press can restart stopped sound.
 
 Keep page mute separate from applet audio. A muted page must stay silent while an authorized local player runs. Verify both outputs independently. Check Home during preparation, return and Play again. Test cancellation, a late answer, headset removal and a permission refusal.
 
-For downloads distinguish saved files from progress. Check a cold offline start and actual offline playback under applicable proof rules. Reserve turns for small visible downloads. Keep unread buffered parts through the read-ahead limit and bound repeat fetches. Exercise a slow reader.
+Check [offline availability](../data/caching.md#decide-what-survives) separately from [download scheduling](#download-scheduling-and-addresses).
 
 Treat signed addresses as secrets. Validate the observed origin, path and parameter structure across authorized samples and redirects. Use the exact address in memory for one request. Resolve again from the stable source next time.
 
@@ -71,7 +71,7 @@ Keep one current attempt and one output owner. Treat a queued occurrence as dist
 | --- | --- | --- |
 | Play or explicit Skip | Capture the direction at press. Start one attempt after consent. A second blocked press explains what is pending. | Deny mobile data. Verify the original tab, queue, position and player. Repeat after losing window focus. |
 | Permission or preparation ends | Require the actual result, current attempt, item, proof and visible destination. Never infer permission from regained focus. | Leave for Home during lookup. Return and wait past the deadline. Only a new press may start. |
-| Local output starts | Verify advancing position for the selected occurrence. Keep checking identity through silence. | Try a quiet opening and a stalled start. The latter leaves Preparing with a specific remedy. |
+| Local output starts | Verify advancing position for the selected occurrence. Keep checking identity until output stops. | Try a quiet opening and a stalled start. The latter leaves Preparing with a specific remedy. |
 | Pause, remote Stop or sleep expiry | Cut output first. Invalidate pending lookups, skips, retries, additions and alternative players. Settle the bar even after a failed stop. | Send Stop before binding and again during fallback. An old notification cannot affect a replacement. |
 | Replace or advance | Retire the old player alone. Preserve the queue cursor, expanded state and absolute sleep deadline. | Reorder played entries, insert a duplicate and remove a preceding row. Listen through the actual ending and check the next title and notification. |
 | End queue or end account | Ending the queue retires pending advance and the timer. Ending the account also clears private controls, jobs and media. | Switch during a callback and try the old notification. Check paused time after device sleep. |
@@ -80,6 +80,8 @@ Keep one current attempt and one output owner. Treat a queued occurrence as dist
 Only advance within the authorized sequence. Stop at an author's boundary before a story or chat that leaves a receipt, even if intervening items are missing. Never skip ahead on a timer. Count down only while the foreground shows Cancel. Keep a bounded trial's item, time and start count fixed even if output is enabled. On timeout, refusal or forced stop settle to paused, stopped or an actionable error.
 
 Check the actual idle and active layouts before requiring a device label. If an idle page has none, use supported independent local evidence or leave the action disabled. Never press a remote toggle to discover the state. For each window that may cover Stop, including a calendar, voice picker, settings or link, use the same cutoff and confirmation path.
+
+For separate picture and audio players, use one timeline and one cutoff. Hold sound through a seek or stalled picture until the new frame and position belong to the same occurrence. Bound the wait for a missing frame. Exercise a seek followed by Pause and a second seek before the first completes. A late frame must never release a newer mute.
 
 ### Download scheduling and addresses
 
@@ -91,7 +93,7 @@ For authorized public samples from several publishers, observe the actual redire
 
 Apply the [sound policy](#sound-policy) to the site player. Keep browsing muted. Where pre-load silence is required, verify it before the first load. A post-mount call cannot undo sound already emitted. If safety requires silence before loading and the runtime cannot guarantee it, leave that path disabled.
 
-Before unmuting verify the chosen item advances while muted and silence every other element in that context. Refuse ambiguous playback. Recheck after unmuting. A quiet opening can advance normally. If unmuting pauses playback, offer Play again. Never restart automatically. Announce the end of a live event only to viewers who saw it live or waiting. Treat a replay as ordinary video. Check transitions for clipped endings and hold an allowed cover until the first video frame.
+Before unmuting verify the chosen item advances while muted and silence every other element in that context. Refuse ambiguous playback. Recheck after unmuting. A quiet opening can advance normally. If unmuting pauses playback, offer Play again. Never restart automatically. Announce the end of a live event only to viewers who saw it live or waiting. Treat a replay as ordinary video. Never mute a fixed interval before the natural end. Check transitions for clipped endings and hold an allowed cover until the first video frame.
 
 Try protected content in the visible player first. With a supporting runtime, mount the player with `SiteOptions(protectedMedia = true)` in Kotlin or `new SiteOptions(false, null, true)` in Java. Leave it off elsewhere. This option is separate from file previews and autoplay.
 

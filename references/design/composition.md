@@ -4,7 +4,7 @@ Start with the content somebody came to see. Trace a line through the leading ed
 
 ## Type and color
 
-Set body size and line spacing with a real paragraph in the supported scripts. Give readers a comfortable column on wide displays. Compare the same title on one and three lines. Let essential text wrap before shrinking it. Keep short metadata together. Collapse missing lines. Align actions along the bottom of equal-height cards in a row. Show zero explicitly and omit unknown counts with their labels. Use stable numeral widths for changing counters. Check text scaling, localized dates, plurals and mixed reading directions.
+Set body size and line spacing with a real paragraph in the supported scripts. Give readers a comfortable column on wide displays. Compare the same title on one and three lines. Let essential text wrap before shrinking it. Keep short metadata such as a source and age together. Collapse missing lines. Align actions along the bottom of equal-height cards in a row. Show zero explicitly and omit unknown counts with their labels. Use stable numeral widths for changing counters. Check text scaling, localized dates, plurals and mixed reading directions.
 
 Assign colors by role in each supported theme. Derive an accent from artwork only if text, disabled controls and focus remain legible with both pale and dark images. Provide a stable fallback and avoid recoloring the screen as rows arrive. Check [system surfaces and controls](design-system.md).
 
@@ -18,4 +18,4 @@ Check the painted edges of custom artwork. A Compose `Canvas` can draw beyond it
 
 ## Available space
 
-Reserve space for page notices, Cancel and Stop before fitting the title. Check at 200% text with a message above a small player. With the keyboard up, show the completion action and the whole field outline when the text fits. Type immediately after autofocus. Consume focus once per visit and finish input before covering the field. On a narrow screen move secondary metadata below the title. On a wide screen use a second pane if it saves repeated trips to a list. Resize with a selection, draft and scroll anchor. Keep one active detail, preserve focus and check [Back](navigation.md) after resizing.
+Reserve space for page notices, Cancel and Stop before fitting the title. Check at 200% text with a message above a small player. With the keyboard up, show the completion action and the whole field outline when the text fits. Type immediately after autofocus. Follow the [visit's focus rules](navigation.md#one-stack-per-tab). On a narrow screen move secondary metadata below the title. On a wide screen use a second pane if it saves repeated trips to a list. Resize with a selection, draft and scroll anchor. Keep one active detail, preserve focus and check [Back](navigation.md) after resizing.

@@ -8,7 +8,7 @@ Walk the screen with a reader and large text. Check traversal order, sheet focus
 
 For a link inside a row, open it on tap release. Let a long press open the row menu and cancel the link tap. Check both gestures on the link text.
 
-At 360 dp and 200% text check the drag grip's full 48 dp target, Cancel and Stop before allocating title space. Let the player grow or cap the title. Keep a short source and age together. Remove the second line and its gap when absent. Show zero with its count label or omit both while unknown. Align actions at the bottom of equal-height cards in one row.
+At 360 dp and 200% text check the drag grip's full 48 dp target, Cancel and Stop before allocating title space. Let the player grow or cap the title. Reflow tabs or let them scroll instead of shrinking type until it fits. Check the [row layout](composition.md) with a missing subtitle and long translated actions.
 
 Check a page-wide offline notice in its own layout space beside the first screen's title and account action. Keep the full outline of a short editor above the keyboard. Repeat with TalkBack and verify the first focusable action after every dismissal.
 

@@ -30,7 +30,7 @@ Project only the fields the screen uses. Keep visible ranges bounded and [subscr
 
 On Android 11, an extra WebView created by the applet can keep requesting frames while `INVISIBLE` because it cannot finish drawing. While idle, keep it `VISIBLE` behind opaque native content, clip it to one pixel and exclude it from focus and accessibility.
 
-Reuse visited layouts within current proof. On return move the page without rebuilding rows or navigating the site unnecessarily. Only the settled visible page starts image loads, pagination, retries or delayed searches. Stop hidden effects and cancel speculative row work, including scheduled handles, on scroll. Keep observable reads free of writes.
+Measure [retained tabs](../design/navigation.md#one-stack-per-tab) at rest and after switching. Check that hidden pages no longer schedule work. Keep observable reads free of writes.
 
 Draw a sheet frame first. Reserve final row heights as content arrives or delay answers until stable. Keep dismissal available.
 

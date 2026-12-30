@@ -5,5 +5,4 @@ Read the selected MStack `START.md` and follow its applet repository and safety 
 - Identify the manifest, toolkit, foreground entry and website adapter.
 - Give local check commands and working directories.
 - State project restrictions, exceptions and any separately owned services.
-
-- For saved accounts follow [launch and upgrades](../references/data/persistence.md#launch-and-upgrades). A missing or unreadable choice opens a neutral chooser even for one account. Never repair records at launch.
+- For saved accounts follow the selected guide's `references/data/persistence.md`. A missing or unreadable choice opens a neutral chooser even for one account. Never repair records at launch.

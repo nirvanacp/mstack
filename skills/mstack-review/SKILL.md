@@ -19,3 +19,5 @@ Findings ordered by impact with source locations and reproduction steps, or expl
 
 - [privacy](../../references/quality/privacy.md)
 - [verification](../../references/quality/verification.md)
+
+When reviewing a proposed installation, [compare each blocker with the installed baseline](../../references/quality/verification.md#decide-what-is-ready-to-install).

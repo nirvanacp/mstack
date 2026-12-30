@@ -2,7 +2,7 @@
 
 Prefer the site's stable cursor. Capture the query identity with each request and discard superseded pages. Permit one pending extension per cursor. Merge by stable key, update repeated items and stop on a repeated cursor or confirmed end.
 
-Let one owner accept either the latest requested result or a proven extension of the displayed snapshot. After reload require the same filter and ordered prefix. Admit fresh entries, never old copies by ID alone. End pending state once on every outcome.
+Use the [batch decision](#accepting-a-batch) for both replacement and extension.
 
 Use data to decide completion. A duplicate batch with an advancing cursor can continue within a limit, then offer Retry. Reject visited next addresses. Offer Load more whenever scrolling cannot trigger it, including short or empty windows and one tall row.
 

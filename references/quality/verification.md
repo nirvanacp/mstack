@@ -4,7 +4,7 @@ For documentation alone check paths, links and the affected instructions. For im
 
 ## Build and first visit
 
-For a new applet or substantial rebuild run the full [default Dev build](../distribution/building.md) with lint on the unchanged starter or baseline and again on the final revision. Verify lint ran for the built variant. Run the owner's lint separately if needed. Before upgrading, match installed package, signer and version to known artifacts. Compare APK digests when builds share a version. Record unknown provenance honestly. Verify the installed result again.
+For a new applet or substantial rebuild run the full [default Dev build](../distribution/building.md) with lint on the unchanged starter or baseline and again after the last commit on the final revision. Verify lint ran for the built variant. Run the owner's lint separately if needed. Before upgrading, match installed package, signer and version to known artifacts. Compare APK digests when builds share a version. Compare the candidate against the actual installed revision in project history. Record unknown provenance honestly. Verify the installed result again.
 
 On an authorized signed-in device make the first visit look-only. Plan safe destinations first. Exclude alerts, conversations, stories, playback and anything that can mark content seen or send a receipt. Observe [control identity](../interactions/commands.md#one-gate-for-website-changes) without pressing. Reserve effects for a separate authorized fixture run.
 
@@ -27,3 +27,9 @@ For page adapter edits the CLI bundles `page.ts` without checking TypeScript typ
 For an affected journey exercise entry, visible result, Back and a relevant interruption. Use [fixtures](fixtures.md) for effects and [visual review](visual-review.md) for UI. Follow [device rules](../distribution/installation.md). Separate observed behavior from untested cases. For read-only analysis report existing evidence without mutating the project.
 
 For changes involving commands or effects check [receipt recovery](../interactions/recovery.md) on a fixture. Repeat a scroll command and check that reviewed entries clear. Disconnect after dispatch and switch owners before lookup. In a separate run, stop the process after a send starts. Restart with the original account and verify that a refused submission does not stall cleanup, the user sees any uncertain write and no second send occurs. Open a second context and check that recovery starts when proof returns, without waiting for a conflict.
+
+## Decide what is ready to install
+
+For a large repair, isolate the smallest independently usable change that addresses installation blockers. Build, check and review it separately before adding unrelated fixes. Identify both artifacts so evidence cannot drift between revisions.
+
+For each blocker compare the same journey on the installed build and the candidate using existing evidence or authorized checks. Record whether it is new, unchanged, improved or unknown. Describe the remaining risk and the faults the candidate fixes. An improvement can justify recommending the smaller change first. It cannot waive an unresolved safety requirement, authorize installation or turn an unverified case into a pass.
