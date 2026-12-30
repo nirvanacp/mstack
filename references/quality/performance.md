@@ -2,9 +2,9 @@
 
 Use the [default Dev APK](../distribution/building.md). Check whether Android marks the installed app debuggable. [Moksha debug mode](../foundations/moksha-settings.md#declare-defaults) controls recording prompts independently. Compare the same journey before and after the change. Record both revisions. Match and report the build type, compilation state, device, workload and network conditions.
 
-Time the first launch after an update separately from other cold launches, warm returns and cached starts. Match Android's `Displayed` event to the current package and launch time. Leave first display unmeasured if you cannot match it. Time the first useful live content and the first enabled action from that same launch. A cached row can appear before either. Check input response once the action is available.
+Measure at least two cold starts. Time the first launch after an update separately from other cold launches, warm returns and cached starts. Match Android's `Displayed` event to the current package and launch time. Leave first display unmeasured if you cannot match it. Time the first useful live content and the first enabled action from that same launch. A cached row can appear before either. Check input response once the action is available.
 
-Measure the first scroll after cold start separately from repeated scrolling. Use the same list, distance and gesture. Time each tab press to the first useful destination frame, separating first visits from returns. Report late and total frames for each interval where available. Keep host render times separate.
+Measure the first scroll after cold start separately from repeated scrolling. Use the same list, distance and gesture. Time each tab press to the first useful destination frame, separating first visits from returns. Time first and repeat viewer, menu and sheet openings. Count interruptions to input and private covers. With authorized synthetic content, sample a recording twice a second across tab change, open, Back, Home and return to find blank intervals. Report late and total frames for each interval where available. Keep host render times separate.
 
 Report the run count. A single run cannot establish a trend. With repeated trials, compare typical and slow runs. For a debuggable build, report janky frames out of total frames for the measured interval. Debuggable apps can skip compiled code and overstate jank. These coarse counts describe the Dev build only and cannot predict release performance.
 
@@ -12,7 +12,7 @@ If the Dev build is profileable and non-debuggable, measure frame times with ahe
 
 If tracing is available, collect a separate trace with consent to locate delays. For supported diagnostics use fixed categories render, ready, input, retry, cache or resync and whole milliseconds from 0 to 1800000. Never encode site content in measurements. Remeasure with tracing off.
 
-Measure the time between account proof and the first live rows before adding a [startup cache](../data/caching.md).
+Fix specific main thread work before comparing debug runs. Defer secondary contexts until needed. Start idle delays after the first screen settles and wait through presses, scrolling and field focus. Measure the time between account proof and the first live rows before adding a [startup cache](../data/caching.md).
 
 For [covered pages](../website/page-lifecycle.md#covered-pages), measure requests per second, CPU and memory. A player can retry blocked video in a tight loop. `page.net.holdMedia(true)` pauses playback without guaranteeing decoder release. If the page needs no video, try `page.net.block({ types: ["media"] })`. WebView delays some blocked video GET fetch results by up to ten seconds while covered. [Check detached images](../website/page-lifecycle.md#detached-images) after a long scroll. Test upload previews separately. Blocking images can also hide `blob:` previews.
 
@@ -25,6 +25,10 @@ Project only the fields the screen uses. Keep visible ranges bounded and [subscr
 ## Idle screens
 
 On Android 11, an extra WebView created by the applet can keep requesting frames while `INVISIBLE` because it cannot finish drawing. While idle, keep it `VISIBLE` behind opaque native content, clip it to one pixel and exclude it from focus and accessibility.
+
+Reuse visited layouts within current proof. On return move the page without rebuilding rows or navigating the site unnecessarily. Only the settled visible page starts image loads, pagination, retries or delayed searches. Stop hidden effects and cancel speculative row work, including scheduled handles, on scroll. Keep observable reads free of writes.
+
+Draw a sheet frame first. Reserve final row heights as content arrives or delay answers until stable. Keep dismissal available.
 
 Compose a native cover only while it is shown. Setting its host view to `GONE` can leave its animations running.
 

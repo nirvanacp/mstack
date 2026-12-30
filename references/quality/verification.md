@@ -8,6 +8,10 @@ For a new applet or substantial rebuild run the full [default Dev build](../dist
 
 On an authorized signed-in device make the first visit look-only. Plan safe destinations first. Exclude alerts, conversations, stories, playback and anything that can mark content seen or send a receipt. Observe [control identity](../interactions/commands.md#one-gate-for-website-changes) without pressing. Reserve effects for a separate authorized fixture run.
 
+After each install, use safe fixture content to swipe, switch tabs and open a row through the full app shell. Check the foreground app before each scripted input. Verify the visible result of each command. A press or an empty log proves nothing. Confirm each diagnostic started and finished.
+
+Exercise each page kind in the installed app. Press real targets with different numbers of retained pages, including empty and loading states. Open each overlay on the first try after launch, press its controls and check the underlying page immediately after dismissal. Try typing without a second tap. Repeat timing-sensitive checks and report passes out of attempts.
+
 Check the instrument before filing a defect. Confirm the active screen and build. Compare parsed output with the raw structure locally. Quoted text can change delimiters and a listed node can be absent from TalkBack. Verify focus with TalkBack. Keep private dumps out of evidence.
 
 For a new applet measure [startup, first scroll and tab changes](performance.md) and check [store upgrades](../data/persistence.md#launch-and-upgrades) where applicable.

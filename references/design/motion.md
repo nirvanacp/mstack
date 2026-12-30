@@ -8,7 +8,7 @@ Use cubic-bezier(.2, 0, 0, 1) for entries and changes, cubic-bezier(.4, 0, 1, 1)
 | --- | --- | --- |
 | Page and Back | 300 ms in, 240 ms out | Fade in from 24 dp toward the end edge as the parent recedes slightly. Reverse the path on Back. Preserve the parent row and offset. |
 | Predictive Back where supported | Gesture then spring | Reveal the actual previous state under the finger. Cancel restores the current page. Pop once on commit. |
-| Peer tabs | 180 ms | Crossfade with an 8 dp shift in tab order. Slide the indicator. Keep each stack and position. Reselect to scroll to the top when appropriate. |
+| Peer tabs | 180 ms | Shift the incoming page 8 dp in tab order. Skip drawing the outgoing tab. Slide the indicator. Keep each stack and position. Reselect to scroll to the top when appropriate. |
 | Thumbnail to viewer, avatar to profile | 300 ms in, 240 ms out | Share bounds and crop, or expand from the tapped bounds. Return to the same item. Fade if it moved off screen. |
 | Mini player to full player | 300 ms or gesture | Expand artwork and controls together. Collapse along the same path. Keep one player, item and clock. |
 | Sheet | 280 ms up, 200 ms down | Slide from the bottom. Tie scrim opacity to progress. |
@@ -20,11 +20,15 @@ Use cubic-bezier(.2, 0, 0, 1) for entries and changes, cubic-bezier(.4, 0, 1, 1)
 
 ## Interruptions
 
-Scrolling cancels a press. Provide a visible alternative to gestures. Respect system haptics at thresholds, long presses and commit. Show pending feedback separately from [confirmed success](../interactions/confirmation.md). Give Undo and its delayed effect one expiry.
+Bind each press on down to the visible item and action. A Pause stays a Pause. Cancel on scroll, a distant release even without a move event, or a changed target. While a control slides away, block taps through it. Return its space to the page when gone. Provide a visible alternative to gestures. Respect system haptics at thresholds, long presses and commit. Show pending feedback separately from [confirmed success](../interactions/confirmation.md). Give Undo and its delayed effect one expiry.
 
 On cancel restore the starting state without a drop or action. On reversal or Undo retarget from the current value. Only the latest transition may finish. Scope offsets to the item and reset them on replacement. Never delay input or start a command in an animation callback. Follow [receipt recovery](../interactions/recovery.md) for every perform call.
 
-On dismissal stop the dismissed work, touch and accessibility actions immediately. Animate only the permitted image until exit. On proof loss discard private frames, previews and gestures at once. Restore focus to the live destination.
+Give each modal opening a fresh identity. Block answers on the panel until its first visible draw and a fresh press. Back and shade taps can dismiss immediately without answering. Clean up once on every exit. Let one job dismiss the panel and clear its identity even on cancellation.
+
+While open, a full-screen viewer blocks input underneath across its whole area. Remove hidden controls and idle overlay hosts from touch, keys and accessibility. Transparency and offscreen placement alone leave live targets.
+
+On dismissal stop the dismissed work, touch and accessibility actions immediately. Animate only the permitted image until exit. On proof loss discard private frames, previews and gestures at once. Restore focus to the live destination. Derive final opacity from content readiness so an interrupted fade cannot leave loaded rows invisible.
 
 ## Frame budget
 
