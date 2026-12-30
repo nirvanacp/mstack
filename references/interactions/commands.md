@@ -10,15 +10,31 @@ Return `revision` from the evidence reader as an unsigned 64-bit integer in deci
 
 ## One gate for website changes
 
-Keep one adapter function for all native writes. Pass the verified owner, document, effect, exact target IDs, direction and expected state. Default the enabled set to empty. Keep refresh and discovery read-only. Never click an unidentified refresh button or change a site preference to simplify extraction.
+Implement the ordinary changes implied by the feature in the applet. A reading list needs Save and Remove wherever the person sees the same item. A discussion needs a way to submit the comment or reply and see the result in the thread. A local bookmark and a website save are different outcomes. Follow the product's intended scope.
 
-Before enabling an effect, observe the actual markup without acting. Record the date and sanitized identity and action signals for the pressed control, its direct owner and every confirmation in the [website map](../../templates/website-map.md) or authorized report. Provide a native step for each possible confirmation or hand off before starting. A fixture alone cannot establish live markup. Enable one effect at a time, exercise it on authorized disposable content and review before adding another.
+### Build the action
 
-For a separately authorized reversible fixture action, open the original page through the applet. Inspect the initial control, act once by hand, inspect its inverse and result, undo by hand and verify the original state. Bind input to the observed live element. A fetched copy cannot authorize it. Polls and timers never click, even on cover artwork. Clean up only the exact popup opened on that document. Consume cleanup once before sending it, including on dismissal. Never send a page-wide Escape to an unrelated popup.
+1. Trace each gesture to a declared command in the right context, its page handler and a [result reader](confirmation.md). Share the checks below across handlers. Register supported actions as you implement them. Check for obsolete switches, empty rule tables and early returns that still open the website. Reject undeclared or unsupported operations.
+2. Use the project's [website map](../../templates/website-map.md), observed markup, existing readers and authorized examples to identify the target, current state and result. Reuse the same evidence across layouts only where the binding is the same. Implement related actions together when they share a control or state model. Verify each direction independently. Reuse existing permission and evidence within their scope. Ask only for missing authorization.
+3. Build and exercise the native path on [controlled fixtures](../quality/fixtures.md) while access is pending. Include a matching target, an ambiguous one and a replaced page. A fixture proves how the implementation handles its inputs. Only a check on the current page establishes that an interaction is available there. Report missing live checks separately.
+4. Acknowledge the gesture in the next frame, even when a read or disk write must finish before dispatch. Show a pending state until the result arrives. Respect reduced motion and announce the outcome to assistive technology. Keep the rest of the screen interactive while the command settles. Avoid reloading a list to change one row. Update the same item in detail and list views, preserving focus and position. Compare the time to visible feedback and to a [confirmed result](confirmation.md) separately.
 
-Require the control or its direct owner to identify the item and action. Find the exact item's own container first. Agreement among nearby controls cannot identify it. Check every enclosing ID, link, collection, occurrence, membership and direction for agreement. Require exactly one explicit audience where applicable. Check the specific handler or semantic action to prove the opener only opens a menu. Visibility alone cannot establish that. Where removal requires a warning, route every entry point through it. Repeat the checks synchronously in the final guard at each input, including confirmation. Remove guesses based on text, order, timing, artwork or a lone visible button.
+### Check each input
 
-If any check fails before input, keep the designed editor and label its action to [open the exact item](../website/website-handoff.md). Explain what remains to apply. Never click or fill the form for an off effect. If the destination itself is unknown, report the gap. After possible input use [recovery](recovery.md) first.
+Require deliberate intent, the same verified account and document, and a unique enabled control for the intended operation. Bind the target through the control itself, its owning form or item, or a verified page model that connects that control to the resource. For example, a post can identify its own toolbar by a stable post link even if its buttons carry no post ID. Exclude nested posts, unrelated toolbars and recommendations. A page address alone cannot identify a control during navigation. Refuse missing or conflicting identities. Never guess by position, label, timing, artwork or a lone visible button.
+
+Recheck these facts synchronously in the final guard for each step, including a confirmation. Check direction, membership, occurrence, recipient and audience where relevant. Distinguish opening a menu from committing a change. Route every entry point through required warnings and confirmations. Keep credentials and site challenges on the visible site. Discovery, refresh and polling never initiate changes. Bind input to the live element, never a fetched copy. Dismiss only a popup opened by that attempt, once, without a page-wide Escape.
+
+If a transient check fails before any input, keep the draft and offer a fresh read or sign-in as appropriate. If a supported native route genuinely cannot proceed, explain why and offer a deliberate [visit to the exact item](../website/website-handoff.md) when available. Keep the missing native step in the task list. After possible input use [recovery](recovery.md) first. Opening a second submission form could duplicate a successful change.
+
+### Two examples
+
+| Step | Save an item | Reply to a comment |
+| --- | --- | --- |
+| Gesture | Capture item A and desired state saved. Show a pending bookmark in every view of A. | Capture post A, parent B and the final draft revision. Show the reply as sending under B. |
+| Before input | Read A's live bookmark. If already saved, reconcile the display without toggling it. | Match B's reply form under A. Check text after entry and confirm the form still targets B before submitting. A missing B must never turn this into a top-level comment. |
+| Confirmation | Read fresh membership for A or a successful response tied to that save. Reconcile an older feed arriving late. | Match a new reply ID to this submission, author and parent. Replace the pending row once, even if a feed update arrives first. |
+| Failure | Restore the last known state on refusal. If the answer is lost, check the saved list before another change. | Retain the draft on refusal. If the outcome is unclear, keep the attempt available for review and prevent another send. |
 
 ## Several targets
 
@@ -28,7 +44,7 @@ Use a single bulk command only with observed membership and result evidence. Oth
 
 ## Pressing a control
 
-Check the site's list data. A reply can contain rows the site has yet to draw. Use the site's reveal control if needed. If the list excludes the row, open the row's own page at once. Wait for that page to load until a time limit expires. Counting attempts can cut the wait short.
+Keep the native screen in place while the adapter locates the item in its browser context. Check the site's list data. A reply can contain rows the site has yet to draw. Use the site's reveal control if needed. If the list excludes the row, open the row's own page at once. Wait for that page to load until a time limit expires. Counting attempts can cut the wait short.
 
 An estimated scroll position cannot identify a row. Check the [surrounding row or profile](../website/page-lifecycle.md), including framework state when available. Stop if the control is ambiguous, disabled or obscured.
 

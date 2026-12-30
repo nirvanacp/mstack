@@ -8,7 +8,7 @@ Open every supplied image beside the feature description. Include sheets, menus,
 
 Classify each row before building. Choose native for an applet interaction, site page for a necessary visible visit or not possible for a specific missing capability. Check the [installed SDK](../foundations/sdk-discovery.md), declarations, toolkit, engine and alternative names before ruling anything out. Verify the site can actually complete a handoff. Record missing evidence as an open question.
 
-Track delivery separately. Start at partial and name the missing work. Use handoff for a site step, including a write awaiting observation. Use blocked for a demonstrated obstacle and give the reason. Mark native candidates done only after checking the flow and the [independent sample](../quality/visual-review.md#independent-sample).
+Track delivery separately. Start at partial and name the missing work. Use handoff only for a working route where the person finishes the action on the site or in its app. An action awaiting evidence stays open. A site fallback can work while the requested [native interaction](../../skills/mstack-action/SKILL.md) remains incomplete. Track the two results separately. Use blocked for a demonstrated obstacle and give the reason. Mark native candidates done only after checking the flow and the [independent sample](../quality/visual-review.md#independent-sample).
 
 ## Map each transition
 

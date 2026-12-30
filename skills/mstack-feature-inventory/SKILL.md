@@ -24,7 +24,7 @@ Choose the status by the item's primary outcome. A complete reading screen can l
 | Status | Decision |
 | --- | --- |
 | Complete | The applet implements the specified outcome and required states. State any remaining verification limits separately. |
-| Website handoff | An implemented route lets the person finish the primary action on the provider's site or app. Name the destination. Opening it proves no change was made. |
+| Website handoff | An implemented route lets the person finish the primary action on the provider's site or app. Name the destination. Opening it does not prove the change succeeded. If the design calls for a native result, name that gap. |
 | Partially complete | A useful part works locally but a required step, control or state is missing. Name both parts. |
 | Blocked | The intended outcome has no working route. Name the missing implementation, permission, data or capability and what would unblock it. A generic help link does not count as a handoff. |
 

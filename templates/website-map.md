@@ -8,7 +8,7 @@ Name the approved origin, context, engine, neutral proof route, allowed fixture 
 
 ## Visible step and stable signal
 
-For each [write](../references/interactions/commands.md#one-gate-for-website-changes) record observation date, control and confirmation signals, exact target and direction checks, result evidence, enabled status and fallback destination. Use synthetic values.
+For each [write](../references/interactions/commands.md#one-gate-for-website-changes) record the source and date of observations, how the page binds the control to its target, direction and confirmation signals, result evidence and remaining checks. Name any fallback destination and the condition that requires it. Use synthetic values.
 
 ## Fields, identity and limits
 

@@ -1,5 +1,7 @@
 # Website handoff
 
+Use a visible visit for a product requirement, protected step or specific capability gap. For ordinary applet controls [implement the action](../../skills/mstack-action/SKILL.md) by default. If the site must take over, label the destination before leaving. Let the person choose whether to copy private text. A clipboard copy, opened page or return cannot establish success.
+
 Use `showWebsite` for a site challenge and `openLink` for an outside destination. Name the return screen in `WebsiteSheet.title`. Opening the sheet establishes visibility only.
 
 Hide private UI first. Cancel the preceding visit even across contexts. Where cancellation is unavailable await hide and compare the latest request after each wait. If the call returns false, keep the source screen in place and leave any file offer or retry to the runtime. Clear pending feedback on every exit. If `contextReplaced` occurs, abandon that session.

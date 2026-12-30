@@ -5,7 +5,7 @@ Start with the owner's instructions and [safety](../references/foundations/safet
 ## 1. Establish scope and evidence
 
 1. Fill the [product brief](../templates/product-brief.md) in the owner's existing spec when documentation is authorized. Identify the first useful result and the highest-risk dependency. Resolve [themes](../skills/mstack-theme/SKILL.md) once. Continue independent discovery while a choice is pending.
-2. [Inspect the site](../skills/mstack-discover/SKILL.md) for each requested capability. Start with an approved public or synthetic page. Use the [website map](../templates/website-map.md) to separate read-only observations, visits with side effects, authenticated actions and gaps. Without access leave the relevant action off. Continue with synthetic layouts and local behavior.
+2. [Inspect the site](../skills/mstack-discover/SKILL.md) for each requested capability. Start with an approved public or synthetic page. Use the [website map](../templates/website-map.md) to separate read-only observations, visits with side effects, authenticated actions and gaps. Reuse reliable observations from this project. If live access is missing, build the command, UI and recovery against controlled examples. Record which checks still need access. Enforce [target checks](../references/interactions/commands.md#one-gate-for-website-changes) whenever the command runs.
 3. Check the [installed toolkit](../references/foundations/sdk-discovery.md), engine, declarations and actual destination before relying on uploads, microphone, camera, protected playback or outside links. A native picker and a file input in a visible website are separate paths. Name the missing step if neither works.
 4. [Plan the journeys](../skills/mstack-plan/SKILL.md). Read every frame and its flow text together. Include steps absent from the drawings. Fill the [inventory, states and motion tables](../templates/feature-spec.md) and [design decisions](../templates/design-system.md). Reconcile contradictions before building the affected step. Keep a row open for every unresolved design, permission or site dependency.
 
@@ -17,7 +17,7 @@ Build a shell with signed-out access to [Moksha Settings](../references/foundati
 
 ## 3. Prove one complete journey
 
-Choose the most-used entry, detail and return. Resolve a risky dependency early enough to change the plan. A reader should first prove that a person can open, read and return to the same paragraph. A player should first prove the selected item starts, can be stopped and stays stopped after interruption.
+Choose the most-used entry, action, result and return. For an interactive applet prove a real change early, such as saving a post and seeing it in the saved list. Include the opposite action when the site offers it. Resolve a risky dependency early enough to change the plan. A reader should first prove that a person can open, read and return to the same paragraph. A player should first prove the selected item starts, can be stopped and stays stopped after interruption.
 
 1. Apply the [sound policy](../references/interactions/files-and-media.md#sound-policy) before the first mount, including browsing. Wire [authentication](../skills/mstack-auth/SKILL.md) and its loss before private rendering. Check guest, pending, verified, switched and expired owners. Validate a visible sign-in and neutral return under the intended account.
 2. Build the [adapter](../skills/mstack-adapter/SKILL.md) and [data model](../skills/mstack-data/SKILL.md). Trace one real field through declaration, reader, publication, subscription and displayed key. Define [cache eligibility](../references/data/caching.md), [pagination](../references/data/pagination.md) and [offline edits](../references/data/persistence.md#offline-edits) before reusing the path.
@@ -29,7 +29,7 @@ Choose the most-used entry, detail and return. Resolve a risky dependency early 
 
 Repeat the relevant parts of step 3 for every remaining flow. Check each entry point, control and alternate route. Include settings, overflow, long press, deep links, refusal and empty-state links. Reconcile counts with distinct inventory IDs. A shared component proves neither reachability nor the behavior of its caller.
 
-[Measure](../skills/mstack-performance/SKILL.md) the first useful content, first interaction and warm return. [Verify](../skills/mstack-verify/SKILL.md) the final revision after the last change. Keep the look-only visit separate from authorized effects. Obtain an [independent sample](../references/quality/visual-review.md#independent-sample) before reporting completion. Reopen mismatches and repeat affected checks.
+[Measure](../skills/mstack-performance/SKILL.md) the first useful content, first interaction and warm return. [Verify](../skills/mstack-verify/SKILL.md) the final revision after the last change. Report read-only observations and authorized changes separately. Obtain an [independent sample](../references/quality/visual-review.md#independent-sample) before reporting completion. Reopen mismatches and repeat affected checks.
 
 ## 5. Hand over the result
 

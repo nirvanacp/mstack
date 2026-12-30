@@ -8,7 +8,7 @@ Identify the toolkit, revision, Dev package, installed baseline and final artifa
 
 ## Cases
 
-For each case record expected behavior, observation, verdict and redacted evidence. Include the oldest store upgrade, look-only visit, separately authorized effects and sound checks where applicable. Give cold start, first scroll and tab results with run counts and instrument checks.
+For each case record expected behavior, observation, verdict and redacted evidence. Include the oldest store upgrade, read-only observations, authorized effects and sound checks where applicable. Give cold start, first scroll and tab results with run counts and instrument checks.
 
 ## Visual changes
 
