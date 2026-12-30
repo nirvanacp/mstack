@@ -16,6 +16,10 @@ Fix specific main thread work before comparing debug runs. Defer secondary conte
 
 For [covered pages](../website/page-lifecycle.md#covered-pages), measure requests per second, CPU and memory. A player can retry blocked video in a tight loop. `page.net.holdMedia(true)` pauses playback without guaranteeing decoder release. If the page needs no video, try `page.net.block({ types: ["media"] })`. WebView delays some blocked video GET fetch results by up to ten seconds while covered. [Check detached images](../website/page-lifecycle.md#detached-images) after a long scroll. Test upload previews separately. Blocking images can also hide `blob:` previews.
 
+For an authorized synthetic recording, a local contact sheet can reveal pauses that frame totals miss. For example, run `ffmpeg -i journey.mp4 -vf "fps=2,scale=320:-2,tile=4x4" sheet-%03d.png` on permitted material only. Compare adjacent frames with the input timeline. Use frame timing separately for short transitions.
+
+Cancel queued prefetch and outstanding list preparation handles when scrolling starts. Do not start a second player context before the first list needs it. Check the first opening of every menu and sheet for time spent measuring text before the panel draws. At 60 Hz a frame has about 16.7 ms, at 120 Hz about 8.3 ms. Trace a missed frame to a specific operation before changing the animation.
+
 ## Feed updates
 
 Measure the path between receiving a batch and drawing the first useful row. Compare a full replacement with a small update. Check both the normal window and a long list. Record the row count, payload bytes and allocations when available. A faster decoder alone does not establish faster input or startup.

@@ -4,7 +4,7 @@ Use these prompts in the relevant sections of SPEC.md. Keep only what applies to
 
 ## Who uses this and why?
 
-[Complete or omit if irrelevant.]
+Describe the person, starting state, intended result and the first action they need to take.
 
 ## Scope
 
@@ -16,7 +16,7 @@ Describe the primary tap, destination and return. For a new applet or redesign i
 
 ## Explicit exclusions
 
-[Complete or omit if irrelevant.]
+Which requests are outside scope? Which are still waiting for evidence or a decision?
 
 ## Approved origins and handoffs
 

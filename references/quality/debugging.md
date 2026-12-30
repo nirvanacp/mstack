@@ -7,3 +7,7 @@ For an authorized local archive run `moksha report run.zip --json`. Check droppe
 When only the installed app fails, check for physical touches during scripted input and trace the caller of the unexpected page change in an authorized debuggable build. After an incremental build reports a missing field or method, recompile fully and open each affected page. Record command refusal categories without page data.
 
 Preview before sharing. Reports expire locally after 24 hours. Deletion revokes local grants but cannot recall copies. Cancel the chooser for routine checks and remove temporary synthetic reports.
+
+For an unexpected transition on an authorized debuggable Dev build, break at the route-changing method in the Android debugger or jdb. Inspect the caller, including the Activity. In a Kotlin member extension a receiver member can shadow the enclosing Activity helper. Use a distinct name or qualify the Activity call, for example `this@MainActivity.closeViewerWindow()` for an applet-defined helper. Check for physical input in available InputReader diagnostics before attributing a stop to automation. Absence of a log entry proves nothing.
+
+Keep command refusals distinct from an empty result. If the site is ready, trace [publication and rendering](../website/extraction.md#missing-rows). When a child coroutine fails, a regular coroutine scope can fail even after an inner await catches the exception. Catch ordinary failures around the scope, propagate cancellation and exercise a failed opening followed by successful recovery.

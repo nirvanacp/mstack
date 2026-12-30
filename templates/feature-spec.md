@@ -17,3 +17,27 @@ Use one row per [screen or flow](../references/design/journeys.md). Track progre
 - Which actions have [observed controls](../references/interactions/commands.md#one-gate-for-website-changes), confirmation and recovery? Where does each other action open on the site?
 - Who owns [sound](../references/interactions/files-and-media.md#sound-policy), when does permission expire and what permits background playback? What will the first phone check prove?
 - Which build, interruption cases, performance measurements and independent image comparison establish acceptance?
+
+## State inventory
+
+Repeat per screen, panel and editor. Include first load, slow load, content, refresh, pagination, confirmed empty, offline with and without a copy, partial failure, changed site, access pending, guest, denied, expired proof and return. For an effect include pending, refusal, uncertain, confirmed and reviewed. Explain omitted cases.
+
+| Flow and state | Trigger and evidence | Visible content and blocked fields | Enabled actions and focus | Deadline, recovery and return | Render and device result |
+| --- | --- | --- | --- | --- | --- |
+| Detail, offline | Local public file verified | Article without private marks | Read, Retry, Back | Reconnect once, keep paragraph | Pending cold offline check |
+
+## Motion table
+
+Use one row per direction or describe both. Include gestures, system Back, first draw, keyboard, overlays and changes within a page. Refer to shared presets by name and specify any difference.
+
+| Source, event and destination | Shared bounds, fading parts and fixed elements | Preset or values and reason | Input owner, cancellation, reversal and proof loss | Reduced motion, focus and feedback | First and repeat device check |
+| --- | --- | --- | --- | --- | --- |
+| Shelf to detail and Back | Cover image, separate titles, fixed bars | List to detail | Detail owns input, cancel restores shelf, drop private cover on loss | Snap, restore row focus | Remove source before return |
+
+## Data and effects
+
+| Field or operation | Source and stable key | Public evidence or required proof | Storage, lifetime and invalidation | Pending owner, success evidence and recovery |
+| --- | --- | --- | --- | --- |
+| Reading position | Local paragraph key | Verified reader | Owner store, hide on switch | Serialize edits, read back revision, retain unsaved copy on failure |
+
+Name the tab model, scroll anchor, deep-link fallback and one-time focus request. For each feed give the filter, cursor, end signal and retry limit. For files give grant scope, cleanup and discard behavior. For playback list every start gesture, interruption, output owner, deadline, queue transition and offline case.

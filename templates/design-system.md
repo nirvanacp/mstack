@@ -8,15 +8,15 @@ Record the supported themes, first launch choice, preference scope, switch locat
 
 ## Primary task and density
 
-[Complete or omit if irrelevant.]
+What must fit on the first viewport? Give the priority of text, artwork and controls at the narrowest width.
 
 ## Type, color and spacing tokens
 
-[Complete or omit if irrelevant.]
+List text roles, scalable sizes, line heights, foreground and background pairs, spacing, insets and artwork crops by theme.
 
 ## Components and states
 
-[Complete or omit if irrelevant.]
+Link components to the [state and motion tables](feature-spec.md). Include pressed, focused, disabled, pending, interrupted and restored variants.
 
 ## Focus, motion and large text
 
@@ -24,7 +24,7 @@ Name the shared [motion presets](../references/design/motion.md), overrides and 
 
 ## Reference screens
 
-[Complete or omit if irrelevant.]
+Identify each approved frame and flow, synthetic render inputs, comparison dimensions and accepted deviations.
 
 ## Direction and boundaries
 
