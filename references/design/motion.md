@@ -22,6 +22,8 @@ For each row run the device check on the first opening and on return. Repeat int
 
 ## Choreography and device checks
 
+For retained tabs full of thumbnails, compare the peer tab preset with an immediate page switch that moves only the selection indicator. Keep the same rows, scroll positions and gesture sequence. [Measure](../quality/performance.md) late frames out of total frames and the delay from the press to the first useful destination frame. A lower late frame count can hide a longer wait. Check that the first tap reaches the visible page during a rapid reversal. With reduced motion, switch both the page and the indicator immediately and keep the selected state clear.
+
 | Journey | Implementation | Verify on the device |
 | --- | --- | --- |
 | List or shelf to detail | Capture the tapped occurrence and visible crop in window coordinates. Share only the matching image, clipping and corner radius. Hide duplicate artwork during the move. Crossfade unlike titles and controls over 160 ms. For an ordinary detail without shared artwork use the page preset. | Enter halfway down a shelf. Change its order or remove the source. Back restores the anchor or a neighbor without flying to a recycled cell. |

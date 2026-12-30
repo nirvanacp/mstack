@@ -8,9 +8,25 @@ Check [browser support](../foundations/moksha-settings.md#check-both-engines) be
 
 Launch the picker from current user input. Bind the result to its owner, recipient and options across recreation. Include export scope, whether to include notes and a request ID. Cancel if any are lost. Never widen the selection after recreation. Stage removable attachments locally with the recipient visible. Only Send authorizes transfer. Treat camera results the same way. Keep the source until confirmation or discard.
 
+### Build an ordered selection
+
+For a native Android picker, subtract the current selection from the product limit. Disable Add at zero, request a single item at one and cap multiple selection at the remaining count where supported. Check the result again because some pickers ignore the limit. Android read access alone does not create a Moksha file grant.
+
+For example, with three places left, the picker returns a photo, an unreadable file and another photo. Validate each item off the UI thread. Keep both valid photos in the order returned, even if the second preview finishes first. Explain what was skipped. Number the accepted items after the existing ones. Let the person inspect the order and renumber after removal or reordering. If the provider cannot guarantee tap order, describe only the order shown.
+
+For native results, accept only readable content URIs from the picker. Check the actual type, limit bytes while reading and bound image dimensions before decoding a [preview](#previews). Reject unsafe input even when its name looks right. Keep a placeholder for a valid file that lacks a preview.
+
+Before applying any result, match the owner, draft, request and selection revision. For a replacement, match the original item too. Drop stale results and release their resources. Keep the old item until the new one passes.
+
+Cancel leaves the previous selection intact. Retry opens a fresh request for the remaining places. Disable Next while validation is pending or the selection fails the destination's requirements. Explain what to fix. Try a mixed batch, a full selection, cancellation and a late result after removal or an account switch.
+
+### Share or transfer files
+
 For sharing, prepare a unique immutable private copy off the main thread. Recheck owner, selection and destination before giving temporary read access. Cancel private exports on screen or proof loss. Put cleanup in a finally path. If a grant is still active, arrange cleanup after it ends. Verify removal and never reuse the name because a previous reader could see the next file. Only explicit Save writes to the gallery. Keep speech on device unless the person approves a network voice.
 
 Recheck the context and owner on return. The picker filter cannot guarantee type or size. Each grant supplies a handle and expiry. Keep handles local. Never persist device paths or content URIs.
+
+The limits below apply to Moksha grants. Kotlin `session.pickFiles(types, multiple)` accepts a single or multiple choice without a numeric cap from the caller. The runtime can refuse an entire request over its limits. In that case preserve earlier choices and ask for a smaller batch. When grants arrive, release any the applet cannot accept.
 
 | Source | Files per request | Maximum window grants after request | Total per attachment step |
 | --- | --- | --- | --- |
