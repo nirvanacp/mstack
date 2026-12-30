@@ -24,7 +24,7 @@ Check SVG icons with several shapes on Android 11. Compose's `PathParser` passes
 
 ## Independent sample
 
-For a new applet or redesign, have someone other than the builder draw ten random completion candidates, or all if fewer. Compare each original image with the matching render and trace every control, state and return against the feature description and implementation. Watch the [transitions](../design/motion.md) in both directions. Record the sample and gaps. A mismatch reopens the full inventory for correction and another sample. Without independent review leave acceptance pending.
+Review a stable revision. If edits are pending, use a separate checkout at the recorded commit. For a new applet or redesign, have someone other than the builder draw ten random completion candidates, or all if fewer. Compare each original image with the matching render and trace every control, state and return against the feature description and implementation. Watch the [transitions](../design/motion.md) in both directions. Record the sample and gaps. A mismatch reopens the full inventory for correction and another sample. Without independent review leave acceptance pending.
 
 ## Evidence and rechecks
 
