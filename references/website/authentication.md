@@ -8,15 +8,19 @@ When a known name disappears, the page checks every 250 ms. It sends no rows and
 
 Once the page reports a loss, it waits for the host to end proof and acknowledge the report, even if the same name returns sooner. Public feeds can then resume and checks return to once a second. Verify the account again before resuming private work.
 
-Mount the context and call `verifyAccount`. A failure or false result keeps private screens locked and can be inconclusive. Offer retry or visible sign-in. Check the [resource rules](page-lifecycle.md#covered-pages) before sign-in.
+Mount the context and call `verifyAccount`. A failure or false result keeps private screens locked and can be inconclusive. While reconnecting show a neutral shell. Only a positive guest signal warrants a signed-out message. On timeout offer a fresh check at a known account page. Verify the reader on each route, including the current profile where its navigation link may disappear. Check the [resource rules](page-lifecycle.md#covered-pages) before sign-in.
 
 On logout, epoch change or proof loss cancel private jobs and subscriptions and stop private playback. On backgrounding suspend private work and apply the [sound policy](../interactions/files-and-media.md#sound-policy). Hide private screens, overlays, notices, accessibility nodes, counts and images immediately. Discard old screens and clear feed caches on every owner change, including the first transition from unknown.
+
+On the first denial invalidate that document's identity and pending replies, even before adopting the first owner. On a wrong route cancel queued choices and private setup. Keep invalidations tied to their document across subscription changes. Resume only on fresh matching evidence. A timer or dismissed alert cannot restore access.
+
+Replace private UI immediately with a separate static body. Release recorded layers and covered private pages without an exit fade. Keep Back out of hidden history. End touches, long presses, predictive Back and keyboard input. Drop queued clicks. Change an input generation on proof loss or a change of foreground page or overlay. Compare it, the owner, proof and target at press and commit, even after a quick return.
 
 Apply the same check to children, Back previews, paused frames, selected text and Undo. Keep the public shell and scroll position. Remove [personal fields](../data/ownership.md) even from public rows. Derive status and destination from the same proof. After confirmed sign-in return to the planned native destination. Bound retries, back off and offer a way to continue.
 
 Keep [unresolved submissions](../interactions/recovery.md) with their original owner. Keep guest history separate when loading an account's saved state. Resume under fresh [identity](identity.md) only. Offline users need an explanation and a recovery action.
 
-A different name in the same document triggers a reload. Verify again after it loads. Proving the same owner again keeps the page's rows.
+A different name in the same document triggers a reload. Verify again after it loads. A native transition within uninterrupted proof need not move the website. Never carry proof across a document change.
 
 After a [website visit](website-handoff.md), verify who signed in even if the site skipped the expected return address. Discard proof started before an invalidation. Verify only contexts in use. The host needs a visible window and an attached, shown page. A page behind the applet can qualify. Defer checks on detached or unmounted pages until they return.
 

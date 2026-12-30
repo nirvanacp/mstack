@@ -2,7 +2,7 @@
 
 Map the gesture to a declared command, expected state and stable resource key. Use one pending decision per resource across every control. Never take selectors or scripts from page content.
 
-Capture the verified owner and epoch when queuing a write. Recheck both after each wait and cancel on mismatch. Queue the desired state of a toggle, such as "saved", and compare it with the live state before pressing.
+Bind a waiting choice to one visit, owner, proof and elapsed-time deadline. A later choice, dismissal, interruption or wrong page ends it. After native Back restore and verify the exact site destination before enabling a fresh action. Disable toggles while their state is hidden. Capture the verified owner and epoch when queuing a write. Recheck both after each wait and cancel on mismatch. Queue the desired state of a toggle, such as "saved", and compare it with the live state before pressing.
 
 Before every `perform`, even a scroll, save the [receipt key](recovery.md). Block another send of the same draft until recovery settles the first. Offer cancellation only while it can prevent the effect.
 
@@ -13,6 +13,8 @@ Return `revision` from the evidence reader as an unsigned 64-bit integer in deci
 Keep one adapter function for all native writes. Pass the verified owner, document, effect, exact target IDs, direction and expected state. Default the enabled set to empty. Keep refresh and discovery read-only. Never change a site preference to simplify extraction.
 
 Before enabling an effect, observe the actual markup without acting. Record the date and sanitized identity and action signals for the pressed control, its direct owner and every confirmation in the [website map](../../templates/website-map.md) or authorized report. Provide a native step for each possible confirmation or hand off before starting. A fixture alone cannot establish live markup. Enable one effect at a time, exercise it on authorized disposable content and review before adding another.
+
+For a reversible fixture action, inspect both directions manually through the handoff and confirm restoration. Bind input to the observed live element. A fetched copy cannot authorize it. Polls never click. Clean up only the exact popup opened on that document. Consume cleanup once before sending it, including on dismissal.
 
 Require the control or its direct owner to identify the item and action. Check every enclosing ID, link, collection, occurrence, membership and direction for agreement. Require exactly one explicit audience where applicable. Prove that a menu opener only opens a menu. Repeat the checks synchronously in the final guard at each input, including confirmation. Remove guesses based on text, order, timing, artwork or a lone visible button.
 
