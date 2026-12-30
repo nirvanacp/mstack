@@ -8,7 +8,7 @@ Let the platform consume Back before applet navigation. Check [engine support](.
 
 ## Outside articles and files
 
-For an existing applet, [rebuild](../distribution/building.md) against a runtime with Reader support. Keep the same `openLink` call. WebView opens the link in a separate profile without the site's session or page module. Outside links send no site visibility events.
+For an existing applet, [rebuild](../distribution/building.md) against a runtime with Reader support. Keep the same `openLink` call. WebView opens the link in a separate profile without the site's session or page module. Outside links send no site visibility events. `WebsiteSheet` supplies title, detail, color, accent and a return path. It cannot host a custom applet panel, editor or drag handle. Keep a requested interactive overlay as a separate native step after return and flag the difference for the owner. Never infer a completed action from regained focus.
 
 On a loaded HTTPS page, choose "Reader view" in "Page options". The runtime formats article text inside the page and supplies text size controls. If it finds no readable article, the original page stays open. Check that Back or "Show original page" restores the page. Close the link and verify the return position in the applet.
 
@@ -20,6 +20,6 @@ Name the destination only when exact parameters and the page's own item agree. I
 
 For a visit that can send a receipt require explicit intent for that opening. Recheck it on retries, fallback and reconnect. Bind it to the owner, destination and visit. Revoke it on close, background or expiry. Never carry permission to an outside destination into a second opening.
 
-For automatic return from the site, `until` matches the exact root-relative path including its query. In WebView a gesture can open one popup at a time. Back can dismiss a sign-in popup while the site stays open. Await hide or site visibility false. Verify identity on a neutral page before requesting the previous private route. Restore it only for the same verified owner. A request for a conversation can send a receipt even before it appears.
+Record the actual sign-in return route during discovery. Keep credentials and verification codes on the visible site. Never copy a challenge into a native field. For automatic return from the site, `until` matches the exact root-relative path including its query. In WebView a gesture can open one popup at a time. Back can dismiss a sign-in popup while the site stays open. Await hide or site visibility false. Verify identity on a neutral page before requesting the previous private route. Restore it only for the same verified owner. A request for a conversation can send a receipt even before it appears.
 
 Test a tapped link separately from a sign-in popup. WebView can load a matching plain HTTPS link in the original view. A separate window shares the site profile but has no page module. Check the result in the original page after the window closes.

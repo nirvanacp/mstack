@@ -23,6 +23,8 @@ Keep the selected tab, a stack of visit IDs per tab and each visit's query, filt
 | Deep link with no opener | Validate kind and ID. Define a safe root or return to the caller. Never invent private history. |
 | Access changes | Apply [authentication](../website/authentication.md) before any preview. Keep neutral recovery actions accessible unless an actual modal owns input. |
 
-Use [motion](motion.md) for direction and gesture progress. Keep visited lists measured when affordable. Only the settled visible tab may paginate, load pictures, retry or choose a player. Suspend hidden spinners, fades, prefetch and delayed searches. Do not rebuild rows on an ordinary return. Evict inactive trees under memory pressure while preserving permitted anchors.
+Use [motion](motion.md) for direction and gesture progress. Keep visited lists measured when affordable. Only the settled visible tab may paginate, load pictures, retry or choose a player. Stop outgoing flings and edge scrolling when input ownership changes. Suspend hidden spinners, fades, prefetch and delayed searches. Do not rebuild rows on an ordinary return. Evict inactive trees under memory pressure while preserving permitted anchors.
 
 Issue automatic field focus once per visit and owner after attachment. Mark it consumed on the visit, so remounting after proof checks cannot reopen the keyboard. Finish input before covering the field. A submitted query belongs to the original gesture, never to recomposition.
+
+Filter local choices immediately. For remote suggestions default to 300 ms after the last committed edit. Wait for IME composition to finish. Clear, submit, Back and owner changes cancel the pending lookup. Submit immediately on the search action and reject late suggestions by generation even when the words match again. Check [successive searches](../website/extraction.md) and clear the field during a slow answer.

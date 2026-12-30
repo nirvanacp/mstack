@@ -26,6 +26,12 @@ Route every removal through one warning. Require fresh confirmation for the name
 
 Follow [profile removal](../website/authentication.md#multiple-sign-ins) for browser data. Verify each store and the cleared marker before reporting removal or allowing reuse. Keep incomplete removals out of account choices. Offer a safe way to finish without exposing private details.
 
+## Offline edits
+
+Keep deliberately saved local work distinct from a command that might already have reached the site. Show saved, unsaved and [unconfirmed](../interactions/recovery.md) separately under current proof. Derive any waiting count from those records. Reconnect restores eligible reads only. For unsent work recheck the owner, destination, latest revision and attachments, then offer an explicit submission. Recover an earlier attempt first. If a design requires automatic sends or private reading without proof, flag the conflict before implementation. Never make a queue of executable clicks.
+
+Test disconnection before saving, after local acknowledgement and after dispatch. Restart offline, reconnect twice and switch accounts. Verify the visible count, unchanged drafts and zero duplicate sends.
+
 ## Drafts and edits
 
 Keep Undo bound to the same owner, item and revision. Recheck owner, item, revision and consent when a timer fires. Include delayed search and debounced saves. Cancel on any mismatch.
@@ -33,5 +39,7 @@ Keep Undo bound to the same owner, item and revision. Recheck owner, item, revis
 Key drafts by owner, purpose and item. Name drafts consistently in the list, editor and exit prompt. Restore before enabling edits or autosave. Compare changes with opening text or the last acknowledged deliberate save. Autosave never moves that baseline. Close unchanged work without prompting. Clearing text leaves the saved copy intact. A failed read leaves autosave and editing off, even during retry. Dispose of the previous editor's attachment bindings on replacement without deleting its saved files. Restoration is never an edit. Preserve unknown fields and attachments. Cancel old callbacks when replacing an editor.
 
 Serialize saves. Bind owner, destination and revision before waiting and recheck on retry. Compare exact links including port and fragment. On revision conflict reread and ask before replacing newer work. Ask before overwriting any filled field. Report imported, duplicate, invalid and over-capacity counts separately. Keep the editor open until acknowledged storage or an explicit exit. On failure retain the words and warning, allow closing and show how to reopen. Before queuing final Save or Delete, close that revision to lifecycle saves. Keep a recovery copy until the replacement has been stored and checked or the person explicitly discards it. Clear only the confirmed submitted revision or an explicit discard. Recover [command receipts](../interactions/recovery.md) before another send.
+
+Keep local draft, uploaded attachment, remote draft and sent result separate. Identify sender, recipients, reply target and attachment set in the revision. Preserve formatting and unfinished input during local layout changes. Apply text changes as edits arrive. Before a deliberate close, finish IME composition and capture the final revision before detaching the field. On proof loss end input immediately and reject late commits. Test an active keyboard correction, rotation and immediate Back. Do not include uncommitted text in a send. Recheck recipient changes and require the person to inspect the final preview. Keep submission unavailable while a required file is missing, uploading or unconfirmed. If a grant expires, offer reselection. A grant alone cannot restore a draft attachment after restart.
 
 For the document client use get and put with expected revisions. Keep JSON values within 32,768 bytes, track keys explicitly and write an empty state to clear a draft.

@@ -14,7 +14,9 @@ Treat the current state as read-only. A new delivery supplies fresh objects, but
 
 ## Commands
 
-Follow [command receipt recovery](../../interactions/recovery.md) for every `perform`. Call the suspending functions `session.lookup(key)` and `session.markReviewed(key)`.
+The starter bookmark illustrates the calls. Add durable recovery before adapting it to a real effect. Read `session.actionRevision(context, command, target)` before dispatch. Construct `Submission(context, command, target, submissionId, attemptId, beforeRevision)` from `computer.nirvana.moksha.runtime`. Persist it under the verified owner before calling `session.perform(identity, arguments, codec)`. Failure to save stops dispatch. Observe the returned handle's `states` or suspend with `await()`. Inspect the receipt outcome even when the wait completes normally. Follow [command receipt recovery](../../interactions/recovery.md) with that same identity in `session.lookup(identity)` and `session.markReviewed(identity)`.
+
+For [saved work](../../data/persistence.md#drafts-and-edits), read `session.get(collection, key, decoder)` and pass the expected revision to `session.put(collection, key, value, expected, codec)`. Keep read failure separate from an absent document. For [files](../../interactions/files-and-media.md#get-grants) use `session.pickFiles(types, multiple)`, `session.preview(file, width, height)` and `session.release(file)`. Release only after the last consumer finishes.
 
 ## Window callbacks
 

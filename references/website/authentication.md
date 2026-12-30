@@ -12,14 +12,16 @@ Mount the context and call `verifyAccount`. A failure or false result keeps priv
 
 On logout, epoch change or proof loss cancel private jobs and subscriptions and stop private playback. On backgrounding suspend private work and apply the [sound policy](../interactions/files-and-media.md#sound-policy). Hide private screens, overlays, notices, accessibility nodes, counts and images immediately. Discard old screens and clear feed caches on every owner change, including the first transition from unknown.
 
+In Kotlin, `SessionSignal.Account` reports context, epoch and verified status. It supplies neither a guest reason nor a document ID. Maintain a generation for each context. Invalidate it before replacing a document or session. Tag observations and pending work at their source. A late positive answer cannot unlock a new generation. If a withdrawal cannot be attributed, cover first and verify again. To distinguish a guest, read an explicit signed-out marker on the current settled page through a declared public feed. Publish only the status. Without that evidence stay unconfirmed.
+
 ## What the person sees
 
 | Event | Immediate response | Next step |
 | --- | --- | --- |
 | Previously signed in, proof pending | Keep the Home frame with neutral placeholders. Allow harmless local navigation. Show protected controls as waiting. | Check a known account page. Never request private routes to discover the owner. |
 | Positive guest signal | Cover on the first signal. Debounce only reload and final sign-out handling. | Offer mobile sign-in. Treat guest status separately even if public rows remain. |
-| Empty or failed check | Lock personal content before retry. Say the account could not be confirmed. | Retry once after a short delay within the original budget. Offer a manual check and resume eligible reads on reconnect or foreground. Preserve the chosen profile or add-account goal. |
-| Confirmed sign-in | Close the visible sign-in visit on positive evidence using the supported return path. | Reverify after return. Open native Home by default or the requested authorized destination without an extra welcome step. |
+| Empty or failed check | Lock personal content before retry. Say the account could not be confirmed. | For an inconclusive read retry once after 500 ms within the [original budget](../design/screen-states.md#request-deadlines). Offer a manual check and resume eligible reads on reconnect or foreground. Preserve the chosen profile or add-account goal. |
+| Confirmed sign-in | Use the [observed return path](website-handoff.md#site-visits) to close automatically where supported. Otherwise leave Close available. | Reverify after return. Open native Home by default or the requested authorized destination without an extra welcome step. |
 | Same verified owner, native page move only | Keep the name, menu and permitted outgoing rows. | Avoid site navigation and renewed proof solely for a tab change. |
 
 Bind withdrawals to the source document before applying them. An old delayed signal cannot retire a different document. A wrong page ends waiting choices before another check and retires its accepted owner. Rebuild subscriptions and setup on fresh matching evidence, even when returning to the same address.

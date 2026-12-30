@@ -16,9 +16,15 @@ Before enabling an effect, observe the actual markup without acting. Record the 
 
 For a separately authorized reversible fixture action, open the original page through the applet. Inspect the initial control, act once by hand, inspect its inverse and result, undo by hand and verify the original state. Bind input to the observed live element. A fetched copy cannot authorize it. Polls and timers never click, even on cover artwork. Clean up only the exact popup opened on that document. Consume cleanup once before sending it, including on dismissal. Never send a page-wide Escape to an unrelated popup.
 
-Require the control or its direct owner to identify the item and action. Find the exact item's own container first. Agreement among nearby controls cannot identify it. Check every enclosing ID, link, collection, occurrence, membership and direction for agreement. Require exactly one explicit audience where applicable. Check the specific handler or semantic action to prove the opener only opens a menu. Visibility alone cannot establish that. Route every removal entry point through the same warning. Repeat the checks synchronously in the final guard at each input, including confirmation. Remove guesses based on text, order, timing, artwork or a lone visible button.
+Require the control or its direct owner to identify the item and action. Find the exact item's own container first. Agreement among nearby controls cannot identify it. Check every enclosing ID, link, collection, occurrence, membership and direction for agreement. Require exactly one explicit audience where applicable. Check the specific handler or semantic action to prove the opener only opens a menu. Visibility alone cannot establish that. Where removal requires a warning, route every entry point through it. Repeat the checks synchronously in the final guard at each input, including confirmation. Remove guesses based on text, order, timing, artwork or a lone visible button.
 
 If any check fails before input, keep the designed editor and label its action to [open the exact item](../website/website-handoff.md). Explain what remains to apply. Never click or fill the form for an off effect. If the destination itself is unknown, report the gap. After possible input use [recovery](recovery.md) first.
+
+## Several targets
+
+Show the selection count and scope. Select visible entries, loaded results or all matching results only as explicitly offered. Never extend a selection as more rows arrive unless the site supports the requested whole-query operation. Freeze the exact occurrence keys, owner, filter and revision at confirmation. Show mixed values separately from unknown values. In a label picker change only the choices the person touched.
+
+Use a single bulk command only with observed membership and result evidence. Otherwise disclose the individual operations before starting. Recheck each target before input. Stop remaining dispatches on cancellation, proof loss or an ambiguous target. Report confirmed, refused, unresolved and untouched items separately. Recover dispatched attempts individually. Try a reorder, one refusal and a lost reply in the middle. Verify a retry cannot repeat a successful item.
 
 ## Pressing a control
 

@@ -22,6 +22,14 @@ For each effect fill the evidence columns in the [website map](../../templates/w
 | Change audience | One explicit selected audience before sending and a new record showing that value on the target | A default, omitted value or agreement between unrelated controls |
 | Save locally | Read back the intended owner, revision and complete content | Closing the editor or scheduling a write |
 
-Exercise refusal after an optimistic change, a lost answer after dispatch and a late positive result while another item is pending. Only confirmation can offer Undo. Treat Undo as a fresh guarded inverse. If no inverse exists, omit it.
+Exercise refusal after an optimistic change, a lost answer after dispatch and a late positive result while another item is pending. Follow the timing rules below.
+
+## Timed actions
+
+Label an interruption Cancel only while it can still prevent dispatch. Once dispatched, offer Undo only for a confirmed effect with a verified inverse. Treat the inverse as a fresh guarded action. Derive its deadline from the site's remaining window. Never extend that window for a queued message or a recreated screen. When the [accessible display time](../design/screen-states.md#write-the-recovery-message) exceeds it, keep the explanation readable, disable the expired action and offer a durable recovery route if one exists. Test just before and after expiry, including after sleep.
+
+For a scheduled change show the date, time and zone. Resolve ambiguous or skipped local times with the person and reject past times. Confirm the site's scheduled record with its target and instant. Scheduling proves no delivery. Read the current status again before editing or cancelling. If cancellation and replacement are separate operations, confirm cancellation first and keep the draft if replacement fails. Check a time zone change and a cancellation racing execution.
+
+## Review an attempt
 
 For an unresolved attempt offer Check again and Review separately. Check again reads only. Enable acknowledgement only after the original owner has seen the exact target for that attempt. Loading, empty, unsupported and wrong-item pages leave it locked. Hiding a notice keeps "Not confirmed" reachable on the item. Follow [receipt recovery](recovery.md) before considering a new gesture.

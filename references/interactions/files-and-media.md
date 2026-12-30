@@ -35,6 +35,10 @@ A cancelled or expired command stops the transfer. So does releasing a grant, re
 
 Confirm the [upload result](confirmation.md) separately. If attachment moves the page, split attachment and save. After `ownerChanged`, verify the original owner again and inspect the destination for the intended file before allowing save. [Reconcile](recovery.md) any missing result.
 
+## Restricted content
+
+Apply the source's current restrictions to preview, forwarding, copy, printing, sharing, downloads and external tools. Recheck on each action and on return. Remove a blocked or expired preview immediately. For remote pictures that require consent, reserve a labelled placeholder and prevent the request itself, including prefetch. Keep a one-time reveal separate from a saved exception for a verified source. Check request counts before and after reveal. If the embedded page already made the request, report that limitation.
+
 ## Previews
 
 Declare `media` for previews. Request images at display size. Kotlin and Java allow 2,048 pixels per edge and 1,048,576 pixels total. Flutter and React Native allow 256 pixels per edge. Use a placeholder for video, sources over 4 MiB or decode failure. Preview rotation can differ from the upload.
@@ -42,6 +46,8 @@ Declare `media` for previews. Request images at display size. Kotlin and Java al
 Bound image caches and count bytes as downloads arrive. Stop at the size limit even if the server omitted the length. Limit decode dimensions and concurrent previews. Cancel work as rows detach. Release handles on success, failure, dismissal and account change. Treat cancellation and expired grants as recoverable. Test a disappearing provider and a large image. Confirm the destination before sharing.
 
 ## Sound policy
+
+Keep ordinary navigation, loading and confirmations silent by default. Check the [browser mute limits](#page-controls) before relying on silence at mount. Use system touch feedback once where enabled. Never infer that viewing a page grants playback. Test startup, a visible website, a failed load and a return without pressing Play. Verify silence without changing device volume.
 
 Plan foreground, background and picture-in-picture behavior before building the player. Default to silence. Require site permission and a supported route for each mode. First prove the riskiest playback path on an [explicitly authorized phone](../foundations/safety.md) before promising it. Without access keep the claim open and continue independent work.
 
