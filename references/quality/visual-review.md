@@ -10,6 +10,8 @@ For each materially different journey with a reference, open the approved PNG be
 - Does each destination fit its task? Compare a populated screen with its missing-image state. If both look like the same stack of labels, check the available imagery, grouping, type hierarchy and controls. A text-led design can succeed through typography and space.
 - Tap the primary target on a slow load and on a warm return. Check feedback, selection, continuity and restored position. Compare every visible [website visit](../design/direction.md#website-visits) with the plan, including paths triggered by timeouts.
 
+For each inventory ID, match the viewport, insets, content state, scroll anchor, theme and font scale. Compare at the same logical width without stretching. Mark the first visible row, text baselines, image edges, control bounds and last reachable action. Record differences in dp when density is known. Otherwise compare proportions and wrapping. Trace each visible control to a working destination or an explicit gap. Repeat for variants that reuse the same component. A still cannot verify the gesture or timing.
+
 Compare launch, refresh and return with the same data. Try short, long and missing content. Check for clipping at large text sizes and verify contrast over artwork in each affected [theme](../design/themes.md#check-the-result). Where switching is available, change themes mid-task.
 
 On the running screen, open the keyboard where relevant. Do the keyboard or system bar insets hide the primary action? Check focus order, Back with a sheet open and the top bar in both layout directions. Use the full width for the applet's own controls.

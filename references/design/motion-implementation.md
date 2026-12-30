@@ -24,7 +24,7 @@ fun Modifier.pressVisual(pressed: Boolean, reduced: Boolean): Modifier {
 
 Import animation functions and easing from `androidx.compose.animation.core`, `Composable` from `androidx.compose.runtime`, `Modifier` from `androidx.compose.ui` and `graphicsLayer` from `androidx.compose.ui.graphics`. Keep a color or state cue when scale is off.
 
-For a bounded vertical drag, keep one `Animatable` in pixels per opening. Stop its old settle on down, clamp the drag to the measured travel and pass velocity in pixels per second. On cancellation choose the starting anchor and zero velocity. Call this helper in a composition-aware coroutine with the current motion scale.
+For a bounded vertical drag, keep one `Animatable` in pixels per opening. Stop its old settle on down and update its bounds with `y.updateBounds(0f, travelPx)` for a downward dismissal. Clamp the drag to that range and pass velocity in pixels per second. Use the opposite signed range for upward travel. On cancellation choose the starting anchor and zero velocity. Call this helper in a composition-aware coroutine with the current motion scale.
 
 ```kotlin
 suspend fun settlePanel(

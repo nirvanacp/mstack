@@ -26,6 +26,8 @@ Repeat per screen, panel and editor. Include first load, slow load, content, ref
 | --- | --- | --- | --- | --- | --- |
 | Detail, offline | Local public file verified | Article without private marks | Read, Retry, Back | Reconnect once, keep paragraph | Pending cold offline check |
 
+Record [performance limits](../references/quality/performance.md#set-acceptance-limits) for first display, live result, first usable input, scrolling and warm return.
+
 ## Motion table
 
 Use one row per direction or describe both. Include gestures, system Back, first draw, keyboard, overlays and changes within a page. Refer to shared presets by name and specify any difference.

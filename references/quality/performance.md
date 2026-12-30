@@ -20,6 +20,12 @@ For an authorized synthetic recording, a local contact sheet can reveal pauses t
 
 Cancel queued prefetch and outstanding list preparation handles when scrolling starts. Do not start a second player context before the first list needs it. Check the first opening of every menu and sheet for time spent measuring text before the panel draws. At 60 Hz a frame has about 16.7 ms, at 120 Hz about 8.3 ms. Trace a missed frame to a specific operation before changing the animation.
 
+## Set acceptance limits
+
+Use the display interval, 1000 ms divided by the active refresh rate, as the frame budget. Aim for a pressed indication on the next frame, no blank frames, no missed or duplicate inputs and no extra account checks on a purely local return. Count these separately. Review a transition frame by frame at the original recording rate for jumps, duplicate layers and a live target under an exiting panel. Two samples a second cannot establish these results.
+
+Before coding, put a numeric target and measurement conditions beside each latency in the feature plan. Use a supplied target where available. Otherwise measure the unchanged starter for display and the first working journey for live data, input and return. Use those medians as provisional ceilings for subsequent changes under matching conditions. Record individual runs, the slowest run and any dependency wait. Investigate regressions before accepting a new baseline. Label missing measurements untested. A slow baseline alone cannot establish acceptable latency.
+
 ## Feed updates
 
 Measure the path between receiving a batch and drawing the first useful row. Compare a full replacement with a small update. Check both the normal window and a long list. Record the row count, payload bytes and allocations when available. A faster decoder alone does not establish faster input or startup.
