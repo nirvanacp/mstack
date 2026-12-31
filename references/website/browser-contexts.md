@@ -2,6 +2,13 @@
 
 Map each context to its allowed origins, purpose and lifetime. Mount only what the current task needs. Use separate contexts when two journeys need independent documents. A context name cannot prove an account. Recheck origin, document and owner after redirects and in each context before acting.
 
+## Choosing a document
+
+1. If authorized rows already answer the gesture, display them and restore local position. Avoid moving a page solely because a tab became visible.
+2. If the gesture needs a live control, reuse the matching document. Coordinate navigation and the action together. Recheck proof at the destination.
+3. If two activities must remain live independently, such as browsing and playback, budget a separate lazy context. Route each event by context and retire inactive pages when safe.
+4. For speculative work require a safe start URL and destination, idle capacity and a measured benefit. Exclude anything that can mark content seen, change history unexpectedly, submit a form or open a prompt. Skip speculation when uncertain. See the [Kotlin preview contract](../stacks/kotlin/reactive.md#optional-preview).
+
 ## Same-document moves
 
 Give one coordinator control of a shared page. Serialize operations that depend on its current view. Release it between polls and recheck the route and owner when resuming.

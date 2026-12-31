@@ -14,6 +14,7 @@ Safety and API requirements apply wherever relevant. Adapt design recommendation
 
 | Request | Start here |
 | --- | --- |
+| Responsive state, tab reloads, stale suggestions, spare pages or work blocking a switch | [Coordinate reads and actions](skills/mstack-reactive/SKILL.md) |
 | Learn a site or scope a change | [Discover](skills/mstack-discover/SKILL.md) or [plan](skills/mstack-plan/SKILL.md) |
 | Choose, add or switch themes | [Design](skills/mstack-design/SKILL.md) or [theme examples](references/design/themes.md) |
 | Scaffold a known target | [Create](skills/mstack-create/SKILL.md) |

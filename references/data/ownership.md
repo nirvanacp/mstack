@@ -27,18 +27,8 @@ Group copies before publishing an answer. A placeholder inside an identified ent
 
 ## Reactive Kotlin screens
 
-Check the [installed SDK](../foundations/sdk-discovery.md) before using these APIs. On kits with `EntityTable`, keep one table per owner and resource type. Index immutable data by stable ID. Merge an observation using the site's revision and completeness rules. A preview missing a field cannot clear it. Subscribe to the fields each row needs with `observe(id) { it?.title }`. On owner loss, stop the producers, clear the table and discard the owner scope. Gate every display on proof even with a warm cache.
-
-Keep editor text and focus local. For disposable searches, collect requests with `reconcileLatest`. Check the screen, owner and current text in `wanted`. Recheck the supplied `current` function after waiting for the document and before issuing a command. Keep cancellation cleanup bounded. An empty list is meaningful only after a complete answer. Represent a failed refresh separately.
-
-Share one `BrowserLane` across work that can move the same document. Use separate lanes only for independently navigable contexts. Prefer INTERACTION for deliberate input, VISIBLE for foreground reads and PREFETCH for optional work. A running call keeps its turn through cleanup. Never acquire the same lane recursively.
-
-For writes, follow [action recovery](../../skills/mstack-action/SKILL.md). The client’s `WorkLedger` tracks active tickets in memory. Pair registration with release in a finally block. Retire before an account transition and reject stale admission after any wait. A clear gate tells you about active work only. Keep durable receipts and resolve unknown outcomes independently. Never send a write through a latest-only search collector.
+After classifying the fields, [choose a lifetime for each operation](../../skills/mstack-reactive/SKILL.md). See [Kotlin state and reads](../stacks/kotlin/reactive.md) for the APIs.
 
 ### Preparing a read on a spare page
 
-On Kotlin kits with `PreviewReader`, reserve one manifest context with `lazy` enabled, no commands and a private account feed. Its start URL and optional path must both be safe to visit in the background. Never pre-open a conversation, story or other page that can mark content seen or cause a write. Give the reader a dedicated empty container behind the applet, hidden from accessibility. Keep one reader per context for the session.
-
-Start only after the visible page has content and user input has settled. Budget for memory, network cost and cancellation. Pass the verified account scope, a bounded row count, a deadline and a predicate that checks the current screen and owner. The reader releases the temporary document after one complete, fresh answer. Treat a null result as a miss. Keep the ordinary on-demand path available without waiting for speculative work.
-
-Recheck ownership and proof after decoding and before display. Expire unused results, discard them on account loss or memory pressure and never move pagination cursors or action authority between documents. Measure the visible transition and the background costs separately.
+Check [whether a second document is justified](../website/browser-contexts.md#choosing-a-document) and the [preview contract](../stacks/kotlin/reactive.md#optional-preview).
