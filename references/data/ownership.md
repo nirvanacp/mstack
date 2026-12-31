@@ -24,3 +24,13 @@ Store names and pictures with their verified subject and owner. A placeholder ne
 Apply the same visibility decision to restored drafts, badges and thumbnails. Keep a single relationship and access record per subject ID inside each owner scope. Rows and saved pages reference the ID. Viewers, sheets and transparent children inherit the parent's restrictions and consult the live record too. On a new denial clear images and stop playback immediately, including a paused frame or small window.
 
 Group copies before publishing an answer. A placeholder inside an identified entry participates even without its own ID. Any denial wins. A missing or conflicting permission leaves access unknown. Test both input orders. For display only, retain a better name, picture or count across omissions within the same subject, owner and document. Apply explicit empty values and zero. Never carry forward omitted block, mute, follow, privacy or safety flags.
+
+## Reactive Kotlin screens
+
+Check the [installed SDK](../foundations/sdk-discovery.md) before using these APIs. On kits with `EntityTable`, keep one table per owner and resource type. Index immutable data by stable ID. Merge an observation using the site's revision and completeness rules. A preview missing a field cannot clear it. Subscribe to the fields each row needs with `observe(id) { it?.title }`. On owner loss, stop the producers, clear the table and discard the owner scope. Gate every display on proof even with a warm cache.
+
+Keep editor text and focus local. For disposable searches, collect requests with `reconcileLatest`. Check the screen, owner and current text in `wanted`. Recheck the supplied `current` function after waiting for the document and before issuing a command. Keep cancellation cleanup bounded. An empty list is meaningful only after a complete answer. Represent a failed refresh separately.
+
+Share one `BrowserLane` across work that can move the same document. Use separate lanes only for independently navigable contexts. Prefer INTERACTION for deliberate input, VISIBLE for foreground reads and PREFETCH for optional work. A running call keeps its turn through cleanup. Never acquire the same lane recursively.
+
+For writes, follow [action recovery](../../skills/mstack-action/SKILL.md). The client’s `WorkLedger` tracks active tickets in memory. Pair registration with release in a finally block. Retire before an account transition and reject stale admission after any wait. A clear gate tells you about active work only. Keep durable receipts and resolve unknown outcomes independently. Never send a write through a latest-only search collector.
