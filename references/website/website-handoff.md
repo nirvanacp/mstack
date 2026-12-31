@@ -8,6 +8,12 @@ Hide private UI first. Cancel the preceding visit even across contexts. Where ca
 
 Let the platform consume Back before applet navigation. Check [engine support](../foundations/moksha-settings.md#check-both-engines) before promising an isolated link or sign-in popup. GeckoView supports neither. Explain the limitation and keep the current screen usable. People can choose WebView in Moksha Settings, which reopens the applet with a separate sign-in. Never switch automatically or open an outside destination in the signed-in context.
 
+## Mobile and desktop layouts
+
+Start the visit in the mobile context. When the applet offers a fallback, explain which step needs the site and let the person stay in the applet. Ask again for a new visit. Keep any background desktop context separate.
+
+On supported builds, open **Page options** on an HTTPS page and choose **Desktop view**. Choose **Mobile view** to switch back. Each switch loads the current address again and can discard unsent text. Finish editing first. A site can still serve the same layout. Close while in desktop view and check that the next visit opens on mobile. Verify the return screen and signed-in account after each visit. Older builds and engines without a layout switch may omit the option.
+
 ## Outside articles and files
 
 For an existing applet, [rebuild](../distribution/building.md) against a runtime with Reader support. Keep the same `openLink` call. WebView opens the link in a separate profile without the site's session or page module. Outside links send no site visibility events. `WebsiteSheet` supplies title, detail, color, accent and a return path. It cannot host a custom applet panel, editor or drag handle. Keep a requested interactive overlay as a separate native step after return and flag the difference for the owner. Never infer a completed action from regained focus.
