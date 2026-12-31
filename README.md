@@ -24,6 +24,10 @@ See [Codex](integrations/codex.md), [Claude Code](integrations/claude-code.md), 
 
 ## Choose a task
 
+Ask for a [feature inventory](skills/mstack-feature-inventory/SKILL.md) to compare a milestone with the current applet. For example, "Feature inventory for Reader and Player. Use the design folder I attached. Show screens and journeys by status in a filterable report." You can also name a folder outside the checkout or supply individual flow documents and images. For an agent without skill discovery, start with "Follow mstack/skills/mstack-feature-inventory/SKILL.md".
+
+For a new applet follow the [complete workflow](workflows/new-applet.md). The optional [feature brief](templates/feature-spec.md) helps plan larger changes.
+
 [Start](START.md) lists all specialist skills. Ask the agent to [route a request](skills/mstack/SKILL.md) or point directly to a skill. For example, "Follow mstack/skills/mstack-action/SKILL.md and check what happens if a reply is lost after posting."
 
-Use the [project instructions](templates/project-instructions.md) to connect the applet to MStack. The [project structure](references/foundations/project-structure.md) explains where current requirements, tasks and optional evidence belong. Use [commit messages](skills/mstack-commit/SKILL.md) for detailed applet history. The applet owns product decisions and the installed SDK defines available calls. Check [compatibility](COMPATIBILITY.md) when upgrading. See [Contributing](CONTRIBUTING.md) to change the guides.
+Use the [project instructions](templates/project-instructions.md) to connect the applet to MStack. The [project structure](references/foundations/project-structure.md) explains where current requirements, tasks and optional evidence belong. The applet owns product decisions. Check available calls against the SDK used by the build. Check [compatibility](COMPATIBILITY.md) when upgrading. See [Contributing](CONTRIBUTING.md) to change the guides.

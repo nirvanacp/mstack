@@ -1,4 +1,4 @@
-# Files and media
+# Attachments and uploads
 
 For uploads declare `files`. Navigate to the upload form before picking. After `loadPath` returns true, the old document can still answer. Wait for a new document marker at the intended path and verify the owner there. A document change can invalidate grants.
 
@@ -6,7 +6,27 @@ Check [browser support](../foundations/moksha-settings.md#check-both-engines) be
 
 ## Get grants
 
-Launch the picker from current user input. Recheck the context and owner on return. The picker filter cannot guarantee type or size. Each grant supplies a handle and expiry. Keep handles local. Never persist device paths or content URIs.
+Launch the picker from current user input. Bind the result to its owner, recipient and options across recreation. Include export scope, whether to include notes and a request ID. Cancel if any are lost. Never widen the selection after recreation. Stage removable attachments locally with the recipient visible. Only Send authorizes transfer. Treat camera results the same way. Keep the source until confirmation or discard.
+
+### Build an ordered selection
+
+For a native Android picker, subtract the current selection from the product limit. Disable Add at zero, request a single item at one and cap multiple selection at the remaining count where supported. Check the result again because some pickers ignore the limit. Android read access alone does not create a Moksha file grant.
+
+For example, with three places left, the picker returns a photo, an unreadable file and another photo. Validate each item off the UI thread. Keep both valid photos in the order returned, even if the second preview finishes first. Explain what was skipped. Number the accepted items after the existing ones. Let the person inspect the order and renumber after removal or reordering. If the provider cannot guarantee tap order, describe only the order shown.
+
+For native results, accept only readable content URIs from the picker. Check the actual type, limit bytes while reading and bound image dimensions before decoding a [preview](#previews). Reject unsafe input even when its name looks right. Keep a placeholder for a valid file that lacks a preview.
+
+Before applying any result, match the owner, draft, request and selection revision. For a replacement, match the original item too. Drop stale results and release their resources. Keep the old item until the new one passes.
+
+Cancel leaves the previous selection intact. Retry opens a fresh request for the remaining places. Disable Next while validation is pending or the selection fails the destination's requirements. Explain what to fix. Try a mixed batch, a full selection, cancellation and a late result after removal or an account switch.
+
+### Share or transfer files
+
+For sharing, prepare a unique immutable private copy off the main thread. Recheck owner, selection and destination before giving temporary read access. Cancel private exports on screen or proof loss. Put cleanup in a finally path. If a grant is still active, arrange cleanup after it ends. Verify removal and never reuse the name because a previous reader could see the next file. Only explicit Save writes to the gallery. Keep speech on device unless the person approves a network voice.
+
+Recheck the context and owner on return. The picker filter cannot guarantee type or size. Each grant supplies a handle and expiry. Keep handles local. Never persist device paths or content URIs.
+
+The limits below apply to Moksha grants. Kotlin `session.pickFiles(types, multiple)` accepts a single or multiple choice without a numeric cap from the caller. The runtime can refuse an entire request over its limits. In that case preserve earlier choices and ask for a smaller batch. When grants arrive, release any the applet cannot accept.
 
 | Source | Files per request | Maximum window grants after request | Total per attachment step |
 | --- | --- | --- | --- |
@@ -25,50 +45,16 @@ Pass live handles from either source in the `files` array of a declared command'
 
 Each `attachFiles` step requests the files again. Keep each grant live through the last step that uses it.
 
-The runtime first describes each file to the page agent by name, MIME type and size. The agent checks the input restrictions and requests permission for the step. Only then does the runtime stream parts of up to 2 MiB. It checks the action and grants before each part.
-
 A cancelled or expired command stops the transfer. So does releasing a grant, reaching its five-minute expiry or losing the owning account. Bytes already delivered cannot be recalled.
 
 Confirm the [upload result](confirmation.md) separately. If attachment moves the page, split attachment and save. After `ownerChanged`, verify the original owner again and inspect the destination for the intended file before allowing save. [Reconcile](recovery.md) any missing result.
+
+## Restricted content
+
+Apply the source's current restrictions to preview, forwarding, copy, printing, sharing, downloads and external tools. Recheck on each action and on return. Remove a blocked or expired preview immediately. For remote pictures that require consent, reserve a labelled placeholder and prevent the request itself, including prefetch. Keep a one-time reveal separate from a saved exception for a verified source. Check request counts before and after reveal. If the embedded page already made the request, report that limitation.
 
 ## Previews
 
 Declare `media` for previews. Request images at display size. Kotlin and Java allow 2,048 pixels per edge and 1,048,576 pixels total. Flutter and React Native allow 256 pixels per edge. Use a placeholder for video, sources over 4 MiB or decode failure. Preview rotation can differ from the upload.
 
 Bound image caches and count bytes as downloads arrive. Stop at the size limit even if the server omitted the length. Limit decode dimensions and concurrent previews. Cancel work as rows detach. Release handles on success, failure, dismissal and account change. Treat cancellation and expired grants as recoverable. Test a disappearing provider and a large image. Confirm the destination before sharing.
-
-## Website playback
-
-Try protected content in the visible player first. With a supporting runtime, mount the player with `SiteOptions(protectedMedia = true)` in Kotlin or `new SiteOptions(false, null, true)` in Java. Leave it off elsewhere. This option is separate from file previews and autoplay.
-
-The applet WebView can ask the person to allow one protected media identifier request. Both the requesting origin and the top page must match the context’s HTTPS start origin. A request while the page is covered waits for a visible website visit in a resumed window. Popups, mixed permissions and a second simultaneous request are refused. Navigation cancels the pending request. Covering the page or pausing while the prompt is open cancels it too.
-
-Handle refusal without reopening the prompt in a loop. The website, device and account still determine whether playback is available. A preview or a Pause button does not prove the full item plays. Check the item, advancing position and audible output separately.
-
-When the window stops, the runtime pauses WebView or deactivates the GeckoView session and invalidates account proof. Verify that audio actually paused and check the owner again on return. Activity recreation closes the browser. Test rotation during sign-in and playback. See [Kotlin configuration changes](../stacks/kotlin/overview.md#screens-and-back).
-
-Give a persistent player its own context and container so browsing cannot replace its document. If the site needs a window-sized layout, clip the container in native code. Keep the page attached and laid out while waiting for its first frame. Check that messages appear above the player and any open sheet.
-
-Follow the actual item, mute state and playback state. When the site advances, keep the current player size and update the item. During ads leave the site's controls reachable. Never change account settings or fake visibility to keep playing.
-
-An automatic item change can retire [account proof](../website/authentication.md#proof-across-contexts) in the same document. Clear old media metadata and reject late callbacks. Verify the player again before reopening its private observation. If the owner differs or proof fails, explicitly pause and confirm silence. Covering a page or releasing native controls can leave audio running. Check a delayed Play after sign-out and a headset disconnect during navigation.
-
-The site's countdown to the next item can keep running behind the native screen. Pause or cancel it when the native screen controls when to advance.
-
-Check site permission before background or picture-in-picture playback. Without permission, block new starts when leaving the foreground, including delayed callbacks. Check that the player paused. If necessary, repeat an explicit pause within a deadline while the same player is active. Never retry a play/pause toggle.
-
-GeckoView lacks explicit audio mute. In WebView with Kotlin and Java, call `session.setAudioMuted(context, true)` to silence local output when a pause cannot reach every player. Check the result. False means the browser could not confirm the change. Muting covers the mounted site, its popup and outside links until unmount or an explicit unmute. Keep a visible way to restore sound. Never restore it automatically on resume. A new mount starts audible. Keep mute intent in applet state across recreation. If it is set, request mute again after mounting and wait for confirmation before allowing playback. A muted stream can still advance and use data. Request pause separately and never infer remote playback state from this result.
-
-## Page controls
-
-[Kotlin](../stacks/kotlin/overview.md#page-controls) and [Java](../stacks/java/overview.md#page-controls) can place a page inside the applet. React Native and Flutter lack these calls. GeckoView cannot force autoplay. In WebView enable `SiteOptions.autoplay` only when applet controls must start playback without a page gesture. It defaults to false and applies only while the page is in place.
-
-Call `session.place(context, place)` and check the result. False means the request failed. Opening the site or an outside link suspends the current placement. Moksha restores it automatically when the visit closes.
-
-| Place | Behavior |
-| --- | --- |
-| `PagePlace.COVERED` | The applet covers the page. Playback can continue. |
-| `PagePlace.PICTURE` | The page draws in its container. The applet keeps input and commands work. |
-| `PagePlace.TOUCH` | The person uses the page directly. Account checks work but commands are refused. |
-
-Declare only local playback operations in the page module's `controls`. The handler receives an argument object and the document and returns JSON or a promise of JSON. It skips account checks and the action log. Use [browser navigation](../website/browser-contexts.md) to move and a [command](commands.md) to write.

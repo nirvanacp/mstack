@@ -1,5 +1,7 @@
 # Feeds
 
+Declare each feed and its context in moksha.json. Confirm delivery on the first device run. Key UI rows by kind and occurrence. Bind tab, list kind and ID together at read time.
+
 A list publishes stable keys and named fields. A value feed emits one row with the key `value` and a field named `value`, even for `null`. Observe `[0, 1)` and project `value`. For a keyed feed pass the requested key as a nonempty string in `feedKey`. Omit that argument for unkeyed feeds.
 
 Use `feed({ keyed: true, load })` to fetch on demand. The first active watch for a key starts `load(key, signal, feed)`. Other watches for that key share the load. Validate the key before building a URL. Pass `signal` to `fetch` and write through the supplied handle with `feed.publish(rows)` for a list or `feed.set(value)` for a value.
@@ -20,4 +22,4 @@ Budget UTF-8 JSON separately for publication and delivery. By default a list hol
 
 Each row must fit with its metadata in a 32,768-byte snapshot or patch. Check the largest row in a one-row window. Move long details to a separate query. Close idle streams before reaching 32 live subscriptions per client.
 
-If you split a result across feeds, give each part a version, index and part count. Swap in a complete matching set together. During reload keep only [safe, inactive rows](freshness.md).
+If you split a result across feeds, give each part a version, index and part count. Swap in a complete matching set together. During reload keep only [safe, inactive rows](caching.md#freshness).

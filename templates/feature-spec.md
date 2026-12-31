@@ -1,23 +1,11 @@
-# Feature spec
+# Feature brief
 
-Use these prompts in the relevant sections of SPEC.md. Keep only what applies to this applet.
+Use the prompts that help this project.
 
-## User outcome
+- Who is using the applet? What should they accomplish? What falls outside scope?
+- What is the first useful screen, primary action, result and way back? Which supplied designs or [design decisions](design-system.md) apply?
+- What does the [site](website-map.md) support? What does the selected build expose? Which steps need sign-in, permission or a visible website visit?
+- What stays private? What survives interruption? How can someone recover from failure or an uncertain submission?
+- What would demonstrate success on the device?
 
-[Complete or omit if irrelevant.]
-
-## Entry, exit and Back
-
-[Complete or omit if irrelevant.]
-
-## Source and owner of each field
-
-[Complete or omit if irrelevant.]
-
-## Effect and confirmation
-
-[Complete or omit if irrelevant.]
-
-## Acceptance and failure cases
-
-[Complete or omit if irrelevant.]
+For larger projects track distinct journeys, open decisions and [evidence](verification-report.md) in the owner's existing format.

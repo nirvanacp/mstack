@@ -5,19 +5,8 @@ description: Translate a product request into a feasible applet design without e
 
 # Translate a product request into a feasible applet design without editing code
 
-Follow the owner's instructions and [safety rules](../../references/foundations/safety.md).
+Follow the owner’s instructions and [safety rules](../../references/foundations/safety.md).
 
-1. Describe a single journey in the user's words. Map each screen to its source, owner and visible result. Flag writes and permission boundaries.
-2. Check the highest-risk capability first. Split at independently usable outcomes and define a failure case for each. Leave unsupported behavior explicit.
-3. For a new applet or redesign, include the [mobile design](../mstack-design/SKILL.md) in the plan. Specify what people will see and do on each core screen. Give visual quality, interaction and [website visits](../../references/design/direction.md#website-visits) their own acceptance cases alongside functional coverage.
+Describe what someone should be able to do, the [capabilities](../../references/foundations/capabilities.md) and data required, likely failures and how to verify success. Check the riskiest dependency first. For a new experience include [mobile design](../mstack-design/SKILL.md). For a small change a few sentences can suffice.
 
-## Expected result
-
-A scoped plan with acceptance cases and unanswered product decisions. For an authorized documentation update use the [existing spec and checklist](../../references/foundations/project-structure.md). For advice alone return the plan in chat.
-
-## Consult as needed
-
-- [mental model](../../references/foundations/mental-model.md)
-- [capabilities](../../references/foundations/capabilities.md)
-- [product brief](../../templates/product-brief.md)
-- [feature spec](../../templates/feature-spec.md)
+Use the [optional feature prompts](../../templates/feature-spec.md) for complex work. Explain gaps for the selected build. Return advice in chat unless documentation was requested.

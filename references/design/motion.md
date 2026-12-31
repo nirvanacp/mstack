@@ -1,9 +1,13 @@
-# Motion
+# Motion and gestures
 
-Use movement to show relationships. A detail can enter over its parent and reverse on Back. A short fade can distinguish peer views. Avoid animating every feed update or replaying entrance motion on restoration.
+Use motion to explain a change of place, state or ownership. A thumbnail can expand into a viewer and return to the same image. A dense tab can switch immediately with just an indicator change. Prefer the product’s conventions and system transitions. [Compose and Java examples](motion-implementation.md) offer optional starting points.
 
-Respect reduced motion. Test interruption halfway through a transition. Keep only the active destination focusable and ensure navigation state settles exactly once.
+Give immediate feedback. Keep hit targets stable. Honor reduced motion and disabled animation, preserve focus and provide alternatives to gestures. Use system haptics sparingly. Keep navigation and commands independent of animation completion.
 
-Animate the changing content inside the [opaque foreground](../quality/performance.md#paint-each-pixel-once). Leave the mounted root still and full size. Stop offscreen loops and remove a dismissed cover. Compare idle drawing and late frames before keeping blur, crossfades or shared transitions.
+## Gesture ownership
 
-Let scrolling cancel a pending tap. Keep frequent controls reachable and provide a visible alternative to swiping. Respect system haptic settings. A press effect acknowledges touch. Reserve success language and feedback for [confirmed results](../interactions/confirmation.md). Route every perform call through [receipt recovery](../interactions/recovery.md), including scroll and navigation.
+Bind a press to its original item. Let scrolling or a recognized hold cancel a competing tap. Respect system Back edges and child scrolling. Keep one active input target during transitions. A closing overlay must block touches through it and relinquish focus and input on dismissal.
+
+On cancellation restore the starting state. On reversal continue from the current position. Ignore callbacks from superseded transitions. Predictive Back previews the previous state without starting work, then pops once on commit. Drop private frames and cancel gestures immediately on access loss.
+
+Try a reversal, a cancelled gesture and the first tap after dismissal. For a slow transition compare [frame timing and input delay](../quality/performance.md).

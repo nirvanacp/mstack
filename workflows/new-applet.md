@@ -1,7 +1,7 @@
-# New applet
+# Build a new applet
 
-1. [Resolve the theme selection](../skills/mstack-theme/SKILL.md) once. [Discover the first journey](../skills/mstack-discover/SKILL.md). Separate what the site supports from how a person should do it on a phone.
-2. [Plan the applet](../skills/mstack-plan/SKILL.md), including the [mobile design](../skills/mstack-design/SKILL.md). Carry the screen decisions and expected website visits into implementation. Stop here for a plan request.
-3. [Build the untouched starter](../skills/mstack-create/SKILL.md) if needed. Replace its layout as needed. Keep [Moksha Settings](../references/foundations/moksha-settings.md) reachable without sign-in.
-4. [Build one complete journey](new-feature.md) with the planned design. Include the first useful screen, its main action or destination, and the return. Check it with realistic content before reusing its components elsewhere.
-5. [Inspect that journey](../skills/mstack-visual-review/SKILL.md) against the plan. Fix and recheck weak screens and unexpected website visits before expanding. Repeat for each remaining requested journey. Reconcile delivered behavior and open decisions with the owner’s task list. If inspection is blocked, continue independent work and keep visual acceptance open.
+1. Start with the first useful result. [Discover](../skills/mstack-discover/SKILL.md) how the site supports it and check the riskiest dependency early. If live access is missing, use controlled examples and identify what remains unverified.
+2. [Design](../skills/mstack-design/SKILL.md) the main screen, action and return. Use supplied designs and flow descriptions together. [Create the applet](../skills/mstack-create/SKILL.md) or check the existing starter. Keep [Moksha Settings](../references/foundations/moksha-settings.md) reachable before sign-in.
+3. [Implement one complete feature](new-feature.md). A reader should return to the same paragraph. A player should start the selected item and stay stopped after Stop. For a save, confirm the item appears in the saved list.
+4. [Inspect the result](../skills/mstack-visual-review/SKILL.md) with realistic content and a slow response. Refine shared controls as you expand to the remaining journeys. Check alternate ways into the same feature.
+5. [Verify](../skills/mstack-verify/SKILL.md) the final build. Explain how to reproduce it, what works, what still needs a website visit and what remains untested.

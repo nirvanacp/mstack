@@ -4,20 +4,20 @@ Use these prompts in the relevant sections of docs/site.md. Keep only what appli
 
 ## Approved context and starting state
 
-[Complete or omit if irrelevant.]
+Name the approved origin, context, engine, neutral proof route, allowed fixture and consent needed for visits that leave a receipt.
 
 ## Visible step and stable signal
 
-[Complete or omit if irrelevant.]
+For each [write](../references/interactions/commands.md#one-gate-for-website-changes) record the source and date of observations, how the page binds the control to its target, direction and confirmation signals, result evidence and remaining checks. Name any fallback destination and the condition that requires it. Use synthetic values.
 
 ## Fields, identity and limits
 
-[Complete or omit if irrelevant.]
+For each route give its aliases, observed kind and ID binding, selected view, common parent and measured depths. Record the sanitized shape first. List feed declarations, query encoding, stable occurrence keys, owner signals, public fields, pagination and size limits.
 
 ## Failure or challenge
 
-[Complete or omit if irrelevant.]
+How do you distinguish guest, pending proof, notice-only, content error, confirmed empty and changed markup? Give the fresh retry route, deadline, visible handoff and evidence on return.
 
 ## Unknowns to investigate
 
-[Complete or omit if irrelevant.]
+Name the unobserved route or permission, disabled action, safe alternative and observation that would change the decision.
