@@ -11,13 +11,13 @@ Check [installed declarations](../../foundations/sdk-discovery.md) first. These 
 | One object snapshot | [Object subscription](overview.md#object-feeds) when all rows are objects | Subscription closes, document moves or proof changes |
 | Several immutable named pages in a single revision | Share one `BatchReader` across lists per context. Feed it the queries in display order. | Revision, proof or view changes |
 
-Keep display fields only when [merge rules](../../data/ownership.md) permit. Never carry stale access through an omission. Use `retain(ids)` on the owning dispatcher after identifying all retained references, including details and drafts. It preserves active observers. Clear the table and discard its scope on owner loss. The window also remembers rejected rows, so never use a changing permission check as its sole decoder.
+Keep display fields only when [merge rules](../../data/ownership.md) permit. Never carry stale access through an omission. Use `retain(ids)` on the owning dispatcher after identifying all retained references, including details and drafts. It preserves active observers. A remembered flow reconnects to the current cell when collected again within the same owner lifetime. Clear the table and discard its scope on owner loss. Create fresh flows for the next owner, even for the same ID. Old flows stay empty. The window also remembers rejected rows, so never use a changing permission check as its sole decoder.
 
 For batches choose a finite row limit, a small concurrency budget and a per-page deadline. Bound the number of pages in the adapter too. Pass a side-effect-free decoder that can run off the UI thread. The reader closes each subscription, skips cached snapshots and returns ordered results. Null indicates supersession. A closed, incomplete or timed-out read can throw `ClientFailure`. Keep prior authorized rows on failure. Recheck the original revision and proof before applying the result. Cancel the calling scope when leaving. Never treat failure as a successful empty list.
 
 ## Search and navigation
 
-Keep editor text local. Feed `reconcileLatest` a stream including query, attempt and eligibility. Emit empty and ineligible changes too. A false `wanted` discards a request and cannot restart it. Recheck `current()` after a wait and before contacting the document. Use the required `failed` callback for retry UI. Preserve cancellation. Keep writes out of this collector.
+Keep editor text local. Feed `reconcileLatest` a stream including query, attempt and eligibility. Emit empty and ineligible changes too. A false `wanted` discards a request and cannot restart it. Recheck `current()` after a wait and before contacting the document. Use the required `failed` callback for retry UI, including a nested timeout while the request is still current. Cancellation of the request itself does not publish a failure. Keep writes out of this collector.
 
 ```kotlin
 requests.reconcileLatest(
