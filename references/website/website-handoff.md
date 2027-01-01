@@ -16,7 +16,11 @@ On supported builds, open **Page options** on an HTTPS page and choose **Desktop
 
 ## Outside articles and files
 
-For an existing applet, [rebuild](../distribution/building.md) against a runtime with Reader support. Keep the same `openLink` call. WebView opens the link in a separate profile without the site's session or page module. Outside links send no site visibility events. `WebsiteSheet` supplies title, detail, color, accent and a return path. It cannot host a custom applet panel, editor or drag handle. Keep a requested interactive overlay as a separate native step after return and flag the difference for the owner. Never infer a completed action from regained focus.
+For an existing applet, [rebuild](../distribution/building.md) against a runtime with Reader support. WebView opens the link in a separate profile without the site's session or page module. Outside links send no site visibility events. Supply the source title, detail and colors in `WebsiteSheet`. Outside links ignore its return path. Never infer a completed action from regained focus.
+
+Check the [installed SDK](../foundations/sdk-discovery.md) for the four-argument `openLink(context, url, sheet, panel)`. Kotlin and Java applets can supply a `computer.nirvana.moksha.runtime.LinkPanel` for source actions and discussion. Give each visit a new unattached Android view with wrap-content height. Leave the grip and navigation inset to the runtime. Keep long content scrollable within four fifths of the window. Handle `compact(true)` and `compact(false)` as requests to shrink and restore the row. Let `back()` return true only when it closes a layer within the panel. Move text entry back to the applet before showing the keyboard.
+
+Bind controls to the original item. Check the owner again before a private read or action. Remove inaccessible content immediately and release view subscriptions on detach. Keep the source actions available after returning too. An older provider or a retry after a failed visit can show just the ordinary header. Check scroll, Back, reopening another story, large text and the case where the link fails.
 
 On a loaded HTTPS page, choose "Reader view" in "Page options". The runtime formats article text inside the page and supplies text size controls. If it finds no readable article, the original page stays open. Check that Back or "Show original page" restores the page. Close the link and verify the return position in the applet.
 
