@@ -9,7 +9,7 @@ Follow the owner's instructions and [safety rules](../../references/foundations/
 
 1. Pick a gesture and an interruption. Decide what changes locally on the first frame. Keep text, selection, focus, scroll and Back usable during a slow read. Avoid replacing a valid list with a loading screen during refresh. Immediately hide data that loses [access](../../references/data/ownership.md).
 2. Classify the work below. Write down its owner, resource, cancellation boundary and evidence of completion. Include the document and proof generation for private work. Recheck after every wait that permits a change of owner or target.
-3. Choose the [document](../../references/website/browser-contexts.md#choosing-a-document) and [data lifetime](../../references/data/ownership.md). For Kotlin use the [implementation guide](../../references/stacks/kotlin/reactive.md). Other toolkits must check equivalent capabilities in the installed bindings.
+3. Choose the [document](../../references/website/browser-contexts.md#choosing-a-document) and [data lifetime](../../references/data/ownership.md). For Kotlin use the [implementation guide](../../references/stacks/kotlin/reactive.md). For Java Views see [replaceable reads](../../references/stacks/java/overview.md#replaceable-reads). Check the installed bindings for the selected toolkit.
 4. [Measure](../../references/quality/performance.md) and [verify](../../references/quality/verification.md) the normal journey and the interruption. Include a cold miss, a warm return and loss of proof. Show the outcome and remaining gaps.
 
 | Work | When demand changes | What can update the screen |
