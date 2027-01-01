@@ -20,6 +20,8 @@ For an existing applet, [rebuild](../distribution/building.md) against a runtime
 
 Check the [installed SDK](../foundations/sdk-discovery.md) for the four-argument `openLink(context, url, sheet, panel)`. Kotlin and Java applets can supply a `computer.nirvana.moksha.runtime.LinkPanel` for source actions and discussion. Give each visit a new unattached Android view with wrap-content height. Leave the grip and navigation inset to the runtime. Keep long content scrollable within four fifths of the window. Handle `compact(true)` and `compact(false)` as requests to shrink and restore the row. Let `back()` return true only when it closes a layer within the panel. Move text entry back to the applet before showing the keyboard.
 
+With a panel attached, the browser puts its controls above the article. A plain `LinkPanel` resizes the page whenever its height changes. Choose `ExpandableLinkPanel` for a discussion or menu that should overlay the page without moving the article.
+
 A grip tap restores the controls. Dragging down asks the panel to handle Back and otherwise compacts the row. If the SDK offers `ExpandableLinkPanel`, implement `expand()` to open the discussion on an upward drag. Keep it open on repeated drags. Supply an accessible button for the same action.
 
 Return true from `isExpanded()` only while a discussion or menu overlays the article. The runtime reads this during layout, so use a local flag without side effects. A summary can grow as data arrives. Keep it short, allow room for page controls and avoid animating its height because each change can resize the page.
