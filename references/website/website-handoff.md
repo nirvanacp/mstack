@@ -22,6 +22,8 @@ Check the [installed SDK](../foundations/sdk-discovery.md) for the four-argument
 
 Bind controls to the original item. Check the owner again before a private read or action. Remove inaccessible content immediately and release view subscriptions on detach. Keep the source actions available after returning too. An older provider or a retry after a failed visit can show just the ordinary header. Check scroll, Back, reopening another story, large text and the case where the link fails.
 
+When the SDK exposes `openLink(context, url, sheet, panel, readerSize)`, use it for a person's preference to start in Reader view. The size accepts 16 to 30 pixels. Pass zero for normal browsing. A null panel keeps the ordinary header. The browser can still open the normal page if extraction is slow or the page has no suitable article. Do not retry the visit or infer a layout from the return value.
+
 On a loaded HTTPS page, choose "Reader view" in "Page options". The runtime formats article text inside the page and supplies text size controls. If it finds no readable article, the original page stays open. Check that Back or "Show original page" restores the page. Close the link and verify the return position in the applet.
 
 For a PDF download the runtime offers "Open file in browser". Page options show the source host and available filename and size. Check that cancelling keeps the person in the applet.
