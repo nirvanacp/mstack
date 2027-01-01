@@ -8,7 +8,7 @@ For a [keyed feed](../../data/feeds.md), locate the generated query and projecti
 
 ## Object feeds
 
-Check the [installed API](../../foundations/sdk-discovery.md) for `Session.observeObjects`. If every row is an object, replace `session.observe(query, range) { JSONObject(it) }` with `session.observeObjects(query, range)`. Both return a `Subscription<JSONObject>`. The object path skips converting each row to text and back. The subscription fails with `invalidInput` if a row is an array, scalar or JSON null. Keep `observe` for those feeds, custom text decoders and older SDKs.
+Check the [installed API](../../foundations/sdk-discovery.md) for `Session.observeObjects`. For repeated snapshots and named batches [choose a projection first](reactive.md). For a single object-only snapshot you can replace `session.observe(query, range) { JSONObject(it) }` with `session.observeObjects(query, range)`. Both return a `Subscription<JSONObject>`. The object path skips converting each row to text and back. The subscription fails with `invalidInput` if a row is an array, scalar or JSON null. Keep `observe` for those feeds, custom text decoders and older SDKs.
 
 Treat the current state as read-only. A new delivery supplies fresh objects, but collectors of one subscription see the same state. Derive display models off the main thread for expensive conversions. For mixed lists include row kind and occurrence with the row ID. Keep optimistic edits separate and discard a late result after a query or owner change. Close the subscription on exit.
 

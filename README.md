@@ -24,6 +24,8 @@ See [Codex](integrations/codex.md), [Claude Code](integrations/claude-code.md), 
 
 ## Choose a task
 
+For a responsiveness change, start with [one interrupted gesture](skills/mstack-reactive/SKILL.md). A slow search and an interrupted submission have different recovery rules.
+
 Ask for a [feature inventory](skills/mstack-feature-inventory/SKILL.md) to compare a milestone with the current applet. For example, "Feature inventory for Reader and Player. Use the design folder I attached. Show screens and journeys by status in a filterable report." You can also name a folder outside the checkout or supply individual flow documents and images. For an agent without skill discovery, start with "Follow mstack/skills/mstack-feature-inventory/SKILL.md".
 
 For a new applet follow the [complete workflow](workflows/new-applet.md). The optional [feature brief](templates/feature-spec.md) helps plan larger changes.

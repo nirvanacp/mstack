@@ -6,6 +6,12 @@ For startup distinguish first display, useful live content and first enabled act
 
 Trace the delay through the screen, SDK, browser and data source. With permission use [diagnostics](debugging.md) to isolate the cause. Try one change, then measure again with tracing off.
 
+## Check the cost of work moved earlier
+
+For [reactive screens](../../skills/mstack-reactive/SKILL.md), count subscriptions opened and closed, document moves, cancelled requests and duplicate commands. Separate queue time from navigation, proof, read, decode and the first frame with useful content. A frame callback cannot establish that images have painted. Record totals and late frames together. Repeat under the same conditions before claiming an improvement.
+
+For a spare document compare an idle hit, a tap during preparation, a miss and no preview. Include the cost before the tap. Skip or remove the optimization if work delays a more important journey, increases pressure or creates visible side effects.
+
 ## Optional techniques
 
 These techniques are optional. Choose one that addresses a measured problem.

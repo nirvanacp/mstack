@@ -24,3 +24,11 @@ Store names and pictures with their verified subject and owner. A placeholder ne
 Apply the same visibility decision to restored drafts, badges and thumbnails. Keep a single relationship and access record per subject ID inside each owner scope. Rows and saved pages reference the ID. Viewers, sheets and transparent children inherit the parent's restrictions and consult the live record too. On a new denial clear images and stop playback immediately, including a paused frame or small window.
 
 Group copies before publishing an answer. A placeholder inside an identified entry participates even without its own ID. Any denial wins. A missing or conflicting permission leaves access unknown. Test both input orders. For display only, retain a better name, picture or count across omissions within the same subject, owner and document. Apply explicit empty values and zero. Never carry forward omitted block, mute, follow, privacy or safety flags.
+
+## Reactive Kotlin screens
+
+After classifying the fields, [choose a lifetime for each operation](../../skills/mstack-reactive/SKILL.md). See [Kotlin state and reads](../stacks/kotlin/reactive.md) for the APIs.
+
+### Preparing a read on a spare page
+
+Check [whether a second document is justified](../website/browser-contexts.md#choosing-a-document) and the [preview contract](../stacks/kotlin/reactive.md#optional-preview).
