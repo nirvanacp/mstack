@@ -16,9 +16,21 @@ On supported builds, open **Page options** on an HTTPS page and choose **Desktop
 
 ## Outside articles and files
 
-For an existing applet, [rebuild](../distribution/building.md) against a runtime with Reader support. Keep the same `openLink` call. WebView opens the link in a separate profile without the site's session or page module. Outside links send no site visibility events. `WebsiteSheet` supplies title, detail, color, accent and a return path. It cannot host a custom applet panel, editor or drag handle. Keep a requested interactive overlay as a separate native step after return and flag the difference for the owner. Never infer a completed action from regained focus.
+For an existing applet, [rebuild](../distribution/building.md) against a runtime with Reader support. WebView opens the link in a separate profile without the site's session or page module. Outside links send no site visibility events. Supply the source title, detail and colors in `WebsiteSheet`. Outside links ignore its return path. Never infer a completed action from regained focus.
 
-On a loaded HTTPS page, choose "Reader view" in "Page options". The runtime formats article text inside the page and supplies text size controls. If it finds no readable article, the original page stays open. Check that Back or "Show original page" restores the page. Close the link and verify the return position in the applet.
+Check the [installed SDK](../foundations/sdk-discovery.md) for the four-argument `openLink(context, url, sheet, panel)`. Kotlin and Java applets can supply a `computer.nirvana.moksha.runtime.LinkPanel` for source actions and discussion. Give each visit a new unattached Android view with wrap-content height. Leave the grip and navigation inset to the runtime. Keep long content scrollable within four fifths of the window. Handle `compact(true)` and `compact(false)` as requests to shrink and restore the row. Let `back()` return true only when it closes a layer within the panel. Move text entry back to the applet before showing the keyboard.
+
+With a panel attached, the browser puts its controls above the article. A plain `LinkPanel` resizes the page whenever its height changes. Choose `ExpandableLinkPanel` for a discussion or menu that should overlay the page without moving the article.
+
+A grip tap restores the controls. Dragging down asks the panel to handle Back and otherwise compacts the row. If the SDK offers `ExpandableLinkPanel`, implement `expand()` to open the discussion on an upward drag. Keep it open on repeated drags. Supply an accessible button for the same action.
+
+Return true from `isExpanded()` only while a discussion or menu overlays the article. The runtime reads this during layout, so use a local flag without side effects. A summary can grow as data arrives. Keep it short, allow room for page controls and avoid animating its height because each change can resize the page.
+
+Bind controls to the original item. Check the owner again before a private read or action. Remove inaccessible content immediately. Subscribe when the view attaches and release subscriptions on detach. A cancelled or failed visit might never attach the view. Keep the source actions available after returning too. An older provider or a retry after a failed visit can show just the ordinary header. Check scroll, Back, reopening another story, large text and the case where the link fails.
+
+When the SDK exposes `openLink(context, url, sheet, panel, readerSize)`, use it for a person's preference to start in Reader view. The size accepts 16 to 30 pixels. Pass zero for normal browsing. A null panel keeps the ordinary header. The browser can still open the normal page if extraction is slow or the page has no suitable article. Do not retry the visit or infer a layout from the return value.
+
+When the link opens in Reader view, the close button returns to the applet. System Back does the same after any panel dismissal. Use "Show original page" in Page options for the publisher's layout. Also try "Reader view" in Page options on a loaded HTTPS page. The runtime formats article text inside the page and supplies text size controls. If it finds no readable article, the original page stays open. When the person entered Reader view from this menu, Back and the close button restore the page first. Close the link and verify the return position in the applet.
 
 For a PDF download the runtime offers "Open file in browser". Page options show the source host and available filename and size. Check that cancelling keeps the person in the applet.
 
